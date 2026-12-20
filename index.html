@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Educa Mais, vitrine de cursos (protótipo)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{max-width:100%;overflow-x:hidden}
+img,video{max-width:100%}
+@media (max-width:820px){
+section,footer,header,main{padding-left:16px !important;padding-right:16px !important}
+[style*="padding:0 48px"],[style*="padding:18px 48px"],[style*="padding:56px 48px"],[style*="padding:72px 48px"]{padding-left:16px !important;padding-right:16px !important}
+div,section,article,aside,main,button,a,label,input{min-width:0 !important}
+[style*="width:1200px"],[style*="width:1240px"],[style*="width:1100px"],[style*="width:1000px"],[style*="width:860px"],[style*="width:1440px"]{width:100% !important;max-width:100% !important}
+[style*="flex:0 0 2"],[style*="flex:0 0 3"],[style*="flex:1 1 3"],[style*="flex:1 1 4"],[style*="flex:1 1 6"]{flex:1 1 100% !important}
+header{flex-wrap:wrap !important;gap:10px !important}
+.nav{order:5;width:100%;flex-wrap:nowrap !important;overflow-x:auto;gap:18px !important;padding-bottom:6px;white-space:nowrap}
+h1{font-size:34px !important;line-height:1.1 !important}
+h2{font-size:26px !important;line-height:1.15 !important}
+.nav a{flex:none}
+header button,header a.btn{padding:10px 14px !important;font-size:14px !important;flex:none !important}
+header [style*="gap:12px"]{flex-wrap:wrap}
+.hide-m{display:none !important}
+}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#0A1F1A;background:#F7F5EF}
+h1,h2,h3{font-family:'Sora','Inter',sans-serif;margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.nav a:hover{color:#12B76A}
+html{scroll-behavior:smooth}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(10,31,26,.16)}
+.chip{transition:all .25s ease}
+.chip:hover{border-color:#12B76A;transform:translateY(-2px)}
+.btn{transition:transform .25s ease,filter .25s ease,box-shadow .25s ease}
+.btn:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 10px 22px rgba(18,183,106,.35)}
+.nav a{transition:color .25s ease}
+details{transition:box-shadow .25s ease,border-color .25s ease}
+details:hover{box-shadow:0 8px 22px rgba(10,31,26,.08)}
+details[open]{border-color:#12B76A !important}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+:focus-visible{outline:3px solid #F5B83D;outline-offset:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes floaty2{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(-1deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,183,106,.55)}70%{box-shadow:0 0 0 16px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes bar{from{width:0}to{width:var(--w)}}
+.up1{animation:fadeUp .8s ease .05s both}.up2{animation:fadeUp .8s ease .2s both}.up3{animation:fadeUp .8s ease .35s both}.up4{animation:fadeUp .8s ease .5s both}
+.fl1{animation:floaty 5s ease-in-out infinite}.fl2{animation:floaty 6.5s ease-in-out infinite .8s}.fl3{animation:floaty 5.5s ease-in-out infinite 1.6s}
+.cert{animation:floaty2 7s ease-in-out infinite}
+.track{display:flex;gap:14px;width:max-content;animation:marquee 45s linear infinite}
+.track:hover{animation-play-state:paused}
+.pulse{animation:pulse 2.2s ease-out infinite}
+.glow{animation:glow 4s ease-in-out infinite}
+.pb{animation:bar 2.4s ease .6s both}
+@keyframes cslide{0%,24%{transform:translateX(0)}33%,57%{transform:translateX(-33.3333%)}66%,90%{transform:translateX(-66.6667%)}100%{transform:translateX(0)}}
+@keyframes dotA{0%,24%{opacity:1}33%,90%{opacity:.35}100%{opacity:1}}
+@keyframes dotB{0%,24%{opacity:.35}33%,57%{opacity:1}66%,100%{opacity:.35}}
+@keyframes dotC{0%,57%{opacity:.35}66%,90%{opacity:1}100%{opacity:.35}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes drift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(320%) skewX(-18deg)}}
+@keyframes revealIn{from{opacity:0;transform:translateY(34px) scale(.98)}to{opacity:1;transform:none}}
+.slides{animation:cslide 12s ease-in-out infinite}
+.dotA{animation:dotA 12s ease-in-out infinite}.dotB{animation:dotB 12s ease-in-out infinite}.dotC{animation:dotC 12s ease-in-out infinite}
+.hd{animation:slideDown .7s ease both}
+.drift{background-size:220% 220%;animation:drift 9s ease-in-out infinite alternate}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:0;left:0;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:shine 4.5s ease-in-out infinite}
+@supports (animation-timeline: view()){
+section h2,section .card,#como section>div>div>div,details,.rv{animation:revealIn linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+@media (prefers-reduced-motion: reduce){.slides,.dotA,.dotB,.dotC,.hd,.drift,.shine::after,section h2,section .card,details,.rv{animation:none !important}}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.up1,.up2,.up3,.up4,.fl1,.fl2,.fl3,.cert,.track,.pulse,.glow,.pb{animation:none}}
+</style>
+</helmet>
+<div style="width:100%;max-width:1440px;margin:0 auto;background:#F7F5EF">
+
+<div style="background:#F5B83D;color:#0A1F1A;text-align:center;padding:10px 20px;font-size:14px;font-weight:600">PROTÓTIPO DE PROPOSTA · nada está publicado · os cursos e preços vêm da loja atual</div>
+
+<header class="hd" style="position:sticky;top:0;z-index:20;background:rgba(10,31,26,.94);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:16px 48px">
+<a href="#topo" onClick="{{goTop}}" style="display:flex;align-items:center;gap:12px">
+<span style="width:40px;height:40px;border-radius:10px;background:#12B76A;color:#06231A;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:18px">A+</span>
+<span style="display:flex;flex-direction:column;line-height:1.15"><strong style="font-family:'Sora',sans-serif;font-size:18px">Educa Mais</strong><span style="font-size:12px;color:#9FB8AE">Araújo Representações</span></span>
+</a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:26px;font-size:15px;font-weight:500">
+<a href="#catalogo" onClick="{{navCursos}}">Cursos</a><a href="#busca" onClick="{{goFree}}">Cursos grátis</a><a href="#busca" onClick="{{navBusca}}">Categorias</a><a href="#certificado" onClick="{{goCert}}">Certificado</a><a href="#blog" onClick="{{navBlog}}">Blog</a><a href="#duvidas" onClick="{{navDuvidas}}">Dúvidas</a>
+</nav>
+<div style="display:flex;align-items:center;gap:12px">
+<div style="position:relative"><button class="btn" onClick="{{togglePop}}" aria-label="Abrir carrinho e pacotes" style="background:transparent;border:1.5px solid #2A6B4A;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.5 11h10l2-8H6.5M9 20a1 1 0 100-2 1 1 0 000 2zM17 20a1 1 0 100-2 1 1 0 000 2z"/></svg>Carrinho <strong style="background:#12B76A;color:#06231A;border-radius:999px;padding:1px 8px">{{cartCount}}</strong></button>
+<sc-if value="{{showPop}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;right:0;top:calc(100% + 14px);width:320px;background:#fff;color:#0A1F1A;border:1px solid #D9D4C3;border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.3);padding:14px;display:flex;flex-direction:column;gap:12px;animation:fadeUp .25s ease both">
+<div style="display:flex;border:1px solid #E3DFD2;border-radius:8px;overflow:hidden"><button onClick="{{tabCert}}" style="flex:1;border:0;padding:12px 6px;font-weight:800;font-size:13px;letter-spacing:.03em;background:{{pcBg}};color:{{pcFg}}">CERTIFICADOS</button><button onClick="{{tabCursos}}" style="flex:1;border:0;padding:12px 6px;font-weight:800;font-size:13px;letter-spacing:.03em;background:{{puBg}};color:{{puFg}}">CURSOS</button></div>
+<span style="font-size:14px;line-height:1.5;color:#2A3A35">{{popText}}</span>
+<button class="btn" onClick="{{promoGo}}" style="background:#0B7A55;color:#fff;border:0;font-weight:700;padding:13px;border-radius:8px;font-size:15px">Página de Promoção</button>
+<button class="btn" onClick="{{openCart}}" style="background:#0A1F1A;color:#fff;border:0;font-weight:700;padding:11px;border-radius:8px;font-size:14px">Ver meu carrinho ({{cartCount}})</button>
+</div>
+</sc-if></div>
+<button class="btn" onClick="{{openLogin}}" style="background:linear-gradient(120deg,#0B7A55,#B88A12);color:#fff;border:0;font-weight:700;padding:12px 20px;border-radius:12px;font-size:15px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Área do aluno</button>
+<a class="btn" href="#contato" style="background:#12B76A;color:#06231A;font-weight:700;padding:12px 20px;border-radius:999px;font-size:15px">Falar no WhatsApp</a>
+</div>
+</header>
+
+<sc-if value="{{showHome}}" hint-placeholder-val="{{true}}">
+<section id="topo" style="position:relative;overflow:hidden;background-color:#0A1F1A;background-image:radial-gradient(circle at 78% 30%,rgba(18,183,106,.28),transparent 45%),radial-gradient(circle at 5% 100%,rgba(245,184,61,.14),transparent 40%),radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px);background-size:auto,auto,26px 26px;color:#fff;padding:56px 48px 72px">
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;max-width:1200px;margin:0 auto">
+<div class="up1" style="flex:1 1 480px;display:flex;flex-direction:column;gap:22px">
+<span style="align-self:flex-start;background:#12301F;color:#7CE8B0;border:1px solid #1E5A3C;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600">Cursos online com certificado na hora</span>
+<h1 style="font-size:clamp(34px,4.6vw,58px);line-height:1.05;font-weight:800">Estude no seu ritmo. <span style="color:#12B76A">Certifique-se hoje.</span></h1>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#CFE3DA;max-width:560px">Mais de 240 cursos livres em vídeo para atualizar o currículo, fechar horas complementares e crescer na carreira. Pague com Pix ou cartão, acesso liberado no mesmo dia.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn pulse" href="#busca" onClick="{{navBusca}}" style="background:#12B76A;color:#06231A;font-weight:700;padding:16px 28px;border-radius:12px;font-size:17px">Buscar meu curso</a><a class="btn" href="#busca" onClick="{{goFree}}" style="background:transparent;color:#fff;border:1.5px solid #2A6B4A;font-weight:700;padding:15px 24px;border-radius:12px;font-size:17px">Ver cursos grátis</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;padding-top:6px">
+<div><strong style="font-family:'Sora',sans-serif;font-size:28px;display:block">+240</strong><span style="font-size:14px;color:#9FB8AE">cursos livres</span></div>
+<div><strong style="font-family:'Sora',sans-serif;font-size:28px;display:block">100%</strong><span style="font-size:14px;color:#9FB8AE">online, em vídeo</span></div>
+<div><strong style="font-family:'Sora',sans-serif;font-size:28px;display:block">7 dias</strong><span style="font-size:14px;color:#9FB8AE">para cancelar</span></div>
+</div>
+</div>
+<div class="up2" style="flex:1 1 360px;max-width:520px;position:relative;height:440px">
+<div class="glow" style="position:absolute;left:8%;top:10%;width:84%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(18,183,106,.45),transparent 65%)"></div>
+<div style="position:absolute;left:4%;top:34px;width:84%;height:340px;border-radius:28px;overflow:hidden;border:4px solid #1E5A3C;box-shadow:0 28px 60px rgba(0,0,0,.45)">
+<img src="2154a4489bfae44d7fd40ced92b97d01.jpg" alt="Mulher estudando em um notebook, foto ilustrativa" style="width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(6,21,15,.75),transparent)"></div>
+<div style="position:absolute;left:16px;bottom:14px;right:16px;display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:#12B76A;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#06231A"/></svg></span><span style="font-size:14px;font-weight:600;color:#fff">Estude quando e onde quiser</span></div>
+</div>
+<div class="fl1" style="position:absolute;right:-6px;top:0;background:#fff;color:#0A1F1A;border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px rgba(0,0,0,.35);display:flex;align-items:center;gap:12px">
+<span style="width:38px;height:38px;border-radius:50%;background:#12B76A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+<span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:15px">Certificado na hora</strong><span style="font-size:12px;color:#44605A">PDF com código único</span></span>
+</div>
+<div class="fl2" style="position:absolute;left:-10px;top:178px;background:#F5B83D;color:#2A1D00;border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px rgba(0,0,0,.35)">
+<div style="font-size:12px;font-weight:700">CURSO LIVRE</div>
+<div style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px">Marketing Digital</div>
+<div style="font-size:20px;font-weight:800;margin-top:2px">R$ 139,99</div>
+</div>
+<div class="fl3" style="position:absolute;right:10px;bottom:6px;background:#0A1F1A;border:1px solid #1E5A3C;color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px rgba(0,0,0,.35)">
+<div style="font-size:12px;font-weight:700;color:#7CE8B0">ESPECIALIZAÇÃO EAD</div>
+<div style="font-size:15px;font-weight:600;max-width:190px;line-height:1.25">Atendimento na Unidade Básica de Saúde</div>
+<div style="font-size:13px;color:#9FB8AE;margin-top:2px">800h · R$ 1.799</div>
+</div>
+</div>
+</div>
+</section>
+<section id="video" style="background:#F7F5EF;padding:56px 48px"><div style="max-width:1000px;margin:0 auto;text-align:center">
+<div style="display:inline-block;background:#D6EFE2;color:#0A3A2A;font-weight:800;font-size:13px;letter-spacing:.08em;padding:7px 14px;border-radius:999px">VEJA EM 40 SEGUNDOS</div>
+<h2 style="font-family:Sora,sans-serif;font-weight:800;font-size:40px;line-height:1.15;margin:16px 0 10px;color:#0A1F1A">Sem tempo? Entenda em um minuto</h2>
+<p style="font-size:18px;color:#44605A;margin:0 0 28px">Horas complementares, curso grátis, só o certificado: veja como funciona.</p>
+<div style="position:relative"><video id="vid" controls muted loop preload="auto" playsinline poster="e10d741d5b74dfe895f5251ecece8f0a.jpg" src="69772451a2648c8ce99f5635ed85fd6c.mp4" style="width:100%;border-radius:22px;box-shadow:0 26px 60px rgba(10,31,26,.28);background:#0A1F1A"></video><button id="vidsom" onClick="{{toggleSound}}" style="position:absolute;left:18px;top:18px;background:rgba(10,31,26,.85);color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer">Ativar o som</button></div>
+</div></section>
+
+<div style="background:#12B76A;color:#06231A;padding:14px 0;overflow:hidden" aria-hidden="true">
+<div class="track">
+<sc-for list="{{ticker}}" as="t" hint-placeholder-count="10"><span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:14px">{{t}}<span style="width:6px;height:6px;border-radius:50%;background:#06231A;display:inline-block"></span></span></sc-for>
+<sc-for list="{{ticker}}" as="t" hint-placeholder-count="10"><span style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:14px">{{t}}<span style="width:6px;height:6px;border-radius:50%;background:#06231A;display:inline-block"></span></span></sc-for>
+</div>
+</div>
+
+<div style="background:#fff;border-bottom:1px solid #E3DFD2;padding:16px 48px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;align-items:center;font-size:14px;color:#44605A">
+<strong style="color:#0A1F1A">Transparência:</strong>
+<span>Cursos livres, de qualificação profissional, em conformidade com a LDB (Lei 9.394/96).</span>
+<span>Não são graduação, extensão nem pós-graduação.</span>
+<span>O certificado exige conclusão do curso.</span>
+</div>
+
+<section id="busca" style="background:linear-gradient(180deg,#E3F4EA,#F7F5EF);padding:48px 48px 4px;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;left:30px;top:50px;width:120px;height:100px;background-image:radial-gradient(#9CCFB5 2px,transparent 2.5px);background-size:20px 20px;opacity:.7"></div>
+<div aria-hidden="true" style="position:absolute;right:30px;top:60px;width:120px;height:100px;background-image:radial-gradient(#9CCFB5 2px,transparent 2.5px);background-size:20px 20px;opacity:.7"></div>
+<div style="position:relative;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px">
+<p class="up1" style="margin:0;font-size:22px;color:#44605A;text-align:center">Mais de <strong style="color:#0B7A55">240 cursos</strong> para impulsionar seu conhecimento</p>
+<div class="up2" style="position:relative;z-index:30;width:100%;max-width:860px;background:#fff;border:1.5px solid #CFE8DA;border-radius:20px;padding:9px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(11,122,85,.12)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-left:14px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input aria-label="Buscar curso pelo nome" placeholder="Digite o nome do curso que você procura" value="{{query}}" onInput="{{onSearch}}" style="flex:1;border:0;outline:0;padding:14px 6px;font-size:17px;font-family:inherit;min-width:0;color:#0A1F1A;background:transparent">
+<a class="btn" href="#catalogo" style="flex:none;background:#0B7A55;color:#fff;font-weight:700;padding:15px 30px;border-radius:12px;font-size:16px">Buscar</a>
+<sc-if value="{{showSug}}" hint-placeholder-val="{{false}}">
+<div role="listbox" style="position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #D9D4C3;border-radius:14px;box-shadow:0 18px 40px rgba(10,31,26,.18);overflow:hidden;animation:fadeUp .2s ease both">
+<sc-for list="{{sugs}}" as="u" hint-placeholder-count="5">
+<button onClick="{{u.pick}}" style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#fff;border:0;border-bottom:1px solid #EEF0EA;padding:14px 20px;font-size:16px;color:#0A1F1A"><span style="font-weight:600">{{u.name}}</span><span style="font-size:12px;color:#0B7A55;font-weight:700;white-space:nowrap">{{u.tag}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div class="up3" style="width:100%;background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(10,31,26,.08);display:flex;flex-wrap:wrap;overflow:hidden">
+<sc-for list="{{trust}}" as="t" hint-placeholder-count="5">
+<div style="flex:1 1 200px;display:flex;align-items:center;gap:14px;padding:20px 24px;border-right:1px solid #EEF0EA">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{t.d}}"/></svg>
+<span style="display:flex;flex-direction:column;line-height:1.25"><strong style="font-size:17px;font-family:'Sora',sans-serif">{{t.title}}</strong><span style="font-size:13px;color:#6B7F78">{{t.text}}</span></span>
+</div>
+</sc-for>
+</div>
+<div class="up4" style="width:100%;display:flex;gap:12px;overflow-x:auto;padding:6px 4px 16px;scrollbar-width:thin">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+<button class="chip" onClick="{{c.pick}}" style="flex:none;display:flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;border:1.5px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px rgba(10,31,26,.06)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"/></svg>{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="catalogo" style="padding:28px 48px 56px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800;display:flex;align-items:center;gap:12px"><svg width="30" height="30" viewBox="0 0 24 24" fill="#12B76A" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z"/></svg>{{listTitle}}</h2>
+<p style="margin:10px 0 24px;font-size:17px;color:#44605A">{{resultText}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<sc-for list="{{courses}}" as="k" hint-placeholder-count="8">
+<article class="card" style="flex:1 1 340px;max-width:460px;background:#fff;border:1px solid #E3DFD2;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;overflow:hidden;color:#fff;aspect-ratio:3/2">
+<div class="slides" style="display:flex;width:300%;height:100%;animation-delay:{{k.delay}}">
+<div style="order:3;position:relative;width:33.3333%;flex:none;height:100%;background:{{k.cover}};display:flex;flex-direction:column;justify-content:space-between">
+<div style="position:absolute;left:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.10)"></div>
+<div style="position:absolute;right:-20px;top:30px;width:110px;height:110px;border-radius:50%;border:14px solid rgba(255,255,255,.12)"></div>
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:14px;top:34px;width:96px;height:96px;opacity:.92"><path d="{{k.icon}}"/></svg>
+<div style="position:absolute;left:0;right:0;bottom:0;top:35%;background:linear-gradient(to top,rgba(6,21,15,.88),rgba(6,21,15,0))"></div>
+<span style="position:relative;margin:14px 0 0 14px;align-self:flex-start;background:rgba(255,255,255,.2);padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.05em">{{k.tag}}</span>
+<div aria-hidden="true" style="position:relative;margin:0;padding:0 16px 14px;font-size:19px;line-height:1.2;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.4)">{{k.name}}</div>
+</div>
+<div style="order:1;position:relative;width:33.3333%;flex:none;height:100%;background:#0A1F1A">
+<img src="{{k.photo}}" alt="Pessoa estudando online, foto ilustrativa" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(6,21,15,.35),rgba(6,21,15,0) 45%)"></div>
+<span style="position:absolute;left:14px;top:14px;background:rgba(255,255,255,.22);padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.05em">{{k.tag}}</span>
+</div>
+<div aria-hidden="true" style="order:2;position:relative;width:33.3333%;flex:none;height:100%;background:{{k.cover2}};padding:16px 18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:9px">
+<div style="position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10)"></div>
+<span style="position:relative;font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.85">O QUE VOCÊ RECEBE</span>
+<span style="position:relative;display:flex;gap:9px;align-items:center;font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7CE8B0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>{{k.p1}}</span>
+<span style="position:relative;display:flex;gap:9px;align-items:center;font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7CE8B0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>{{k.p2}}</span>
+<span style="position:relative;display:flex;gap:9px;align-items:center;font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7CE8B0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>{{k.p3}}</span>
+</div>
+</div>
+<div aria-hidden="true" style="position:absolute;right:14px;top:18px;display:flex;gap:6px;pointer-events:none"><span class="dotA" style="width:18px;height:5px;border-radius:3px;background:#fff;animation-delay:{{k.delay}}"></span><span class="dotB" style="width:18px;height:5px;border-radius:3px;background:#fff;animation-delay:{{k.delay}}"></span><span class="dotC" style="width:18px;height:5px;border-radius:3px;background:#fff;animation-delay:{{k.delay}}"></span></div>
+</div>
+<div style="padding:0 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between">
+<span style="align-self:center;margin-top:-17px;position:relative;z-index:2;background:#0B7A55;color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;box-shadow:0 6px 14px rgba(10,31,26,.25);white-space:nowrap">{{k.chip}}</span>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;color:#44605A;border-bottom:2px solid #12B76A;align-self:flex-start;padding-bottom:1px">{{k.tagLow}}</span>
+<h3 style="margin:0;font-size:19px;line-height:1.25;font-weight:700">{{k.name}}</h3>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0B7A55;margin-top:2px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>CURSO ON-LINE</span>
+</div>
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-size:22px;font-family:'Sora',sans-serif">{{k.price}}</strong><span style="font-size:12px;color:#6B7F78">{{k.priceNote}}</span></div>
+<div style="display:flex;gap:8px">
+<button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button>
+<button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<div style="background:#fff;border:1px dashed #C9C4B2;border-radius:18px;padding:36px;text-align:center;color:#44605A">Nenhum curso com esse nome. Fale com a equipe: a gente encontra para você.</div>
+</sc-if>
+<p style="margin:26px 0 0;font-size:14px;color:#6B7F78">Mostramos uma parte do catálogo no protótipo. A versão final traz os 1.890 produtos, com busca e filtros.</p>
+</section>
+
+<section style="padding:0 48px 56px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(26px,2.8vw,36px);font-weight:800;display:flex;align-items:center;gap:12px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM2 20h20"/></svg>Top melhores cursos de Informática</h2>
+<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:22px">
+<sc-for list="{{topInfo}}" as="k" hint-placeholder-count="3">
+<article class="card" style="flex:1 1 320px;max-width:380px;background:#fff;border:1px solid #E3DFD2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;aspect-ratio:3/2;background:#0A1F1A"><img src="{{k.photo}}" alt="Foto ilustrativa do curso" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:12px;top:12px;background:#F5B83D;color:#2A1D00;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;font-family:'Sora',sans-serif">{{k.rank}}</span></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#44605A;border-bottom:2px solid #12B76A;align-self:flex-start">{{k.tagLow}}</span><h3 style="font-size:18px;line-height:1.25">{{k.name}}</h3><span style="font-size:13px;color:#6B7F78">{{k.chip}}</span></div>
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-size:20px;font-family:'Sora',sans-serif">{{k.price}}</strong><span style="font-size:12px;color:#6B7F78">{{k.priceNote}}</span></div>
+<div style="display:flex;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button></div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="padding:0 48px 56px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(26px,2.8vw,36px);font-weight:800;display:flex;align-items:center;gap:12px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg>Top melhores cursos de Administração</h2>
+<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:22px">
+<sc-for list="{{topAdm}}" as="k" hint-placeholder-count="3">
+<article class="card" style="flex:1 1 320px;max-width:380px;background:#fff;border:1px solid #E3DFD2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;aspect-ratio:3/2;background:#0A1F1A"><img src="{{k.photo}}" alt="Foto ilustrativa do curso" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:12px;top:12px;background:#F5B83D;color:#2A1D00;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;font-family:'Sora',sans-serif">{{k.rank}}</span></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#44605A;border-bottom:2px solid #12B76A;align-self:flex-start">{{k.tagLow}}</span><h3 style="font-size:18px;line-height:1.25">{{k.name}}</h3><span style="font-size:13px;color:#6B7F78">{{k.chip}}</span></div>
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-size:20px;font-family:'Sora',sans-serif">{{k.price}}</strong><span style="font-size:12px;color:#6B7F78">{{k.priceNote}}</span></div>
+<div style="display:flex;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button></div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="padding:0 48px 56px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(26px,2.8vw,36px);font-weight:800;display:flex;align-items:center;gap:12px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 100-6M21 20c0-2-1.5-3.5-4-4"/></svg>Top melhores cursos de Desenvolvimento humano</h2>
+<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:22px">
+<sc-for list="{{topHum}}" as="k" hint-placeholder-count="3">
+<article class="card" style="flex:1 1 320px;max-width:380px;background:#fff;border:1px solid #E3DFD2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+<div style="position:relative;aspect-ratio:3/2;background:#0A1F1A"><img src="{{k.photo}}" alt="Foto ilustrativa do curso" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:12px;top:12px;background:#F5B83D;color:#2A1D00;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;font-family:'Sora',sans-serif">{{k.rank}}</span></div>
+<div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#44605A;border-bottom:2px solid #12B76A;align-self:flex-start">{{k.tagLow}}</span><h3 style="font-size:18px;line-height:1.25">{{k.name}}</h3><span style="font-size:13px;color:#6B7F78">{{k.chip}}</span></div>
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-size:20px;font-family:'Sora',sans-serif">{{k.price}}</strong><span style="font-size:12px;color:#6B7F78">{{k.priceNote}}</span></div>
+<div style="display:flex;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button></div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="modelos" style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Dois jeitos de estudar</h2>
+<p style="margin:10px 0 28px;font-size:17px;color:#44605A">Escolha o que cabe no seu bolso e no seu objetivo.</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<div class="card" style="flex:1 1 440px;background:linear-gradient(135deg,#0A1F1A,#0B7A55);color:#fff;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<span style="align-self:flex-start;background:#F5B83D;color:#2A1D00;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px">CURSO GRÁTIS</span>
+<h3 style="font-size:26px;line-height:1.15">Matricule-se e estude sem pagar nada</h3>
+<p style="margin:0;font-size:16px;line-height:1.65;color:#CFE3DA">Você faz o curso inteiro de graça. Só paga se quiser o certificado para imprimir ou receber em casa, pelos Correios. Valor do certificado: <strong style="color:#fff">R$ [INSERIR]</strong>.</p>
+<span style="font-size:13px;color:#9FB8AE">Quais cursos serão grátis: [INSERIR], a definir com o Araújo e a plataforma.</span>
+<button class="btn" onClick="{{goFree}}" style="align-self:flex-start;background:#12B76A;color:#06231A;border:0;font-weight:700;padding:14px 26px;border-radius:12px;font-size:16px;margin-top:6px">Ver cursos grátis</button>
+</div>
+<div class="card" style="flex:1 1 440px;background:#fff;border:1.5px solid #12B76A;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<span style="align-self:flex-start;background:#D6EFE2;color:#0A3A2A;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px">CERTIFICADO INCLUSO</span>
+<h3 style="font-size:26px;line-height:1.15">Cursos de carga horária complementar</h3>
+<p style="margin:0;font-size:16px;line-height:1.65;color:#44605A">Você paga uma vez, estuda no seu ritmo e o certificado em PDF já está incluso, sem custo extra ao concluir. Bom para fechar horas complementares (confirme a regra da sua faculdade).</p>
+<strong style="color:#0B7A55;font-size:18px">A partir de R$ 139,99</strong>
+<button class="btn" onClick="{{goAll}}" style="align-self:flex-start;background:#0A1F1A;color:#fff;border:0;font-weight:700;padding:14px 26px;border-radius:12px;font-size:16px;margin-top:6px">Ver todos os cursos</button>
+</div>
+</div>
+</section>
+
+<section id="objetivos" style="padding:72px 48px 24px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">O que você precisa agora?</h2>
+<p style="margin:10px 0 28px;font-size:17px;color:#44605A">Escolha pelo seu objetivo. A gente leva você aos cursos certos.</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
+<button class="card" onClick="{{g.pick}}" style="flex:1 1 240px;text-align:left;background:#fff;border:1px solid #E3DFD2;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;color:#0A1F1A">
+<span style="width:52px;height:52px;border-radius:14px;background:{{g.bg}};display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.d}}"/></svg></span>
+<strong style="font-family:'Sora',sans-serif;font-size:19px">{{g.title}}</strong>
+<span style="font-size:15px;line-height:1.5;color:#44605A">{{g.text}}</span>
+<span style="font-size:14px;font-weight:700;color:#0B7A55">Ver cursos</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section id="como" style="background:#0A1F1A;color:#fff;padding:72px 48px">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Do cadastro ao certificado em 4 passos</h2>
+<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:32px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<div style="flex:1 1 240px;background:#12301F;border:1px solid #1E5A3C;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px">
+<span style="font-family:'Sora',sans-serif;font-size:34px;font-weight:800;color:#12B76A">{{s.n}}</span>
+<strong style="font-family:'Sora',sans-serif;font-size:19px">{{s.title}}</strong>
+<span style="font-size:15px;line-height:1.55;color:#CFE3DA">{{s.text}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Curso livre ou especialização? Entenda a diferença</h2>
+<p style="margin:10px 0 28px;font-size:17px;color:#44605A">Clareza antes da compra evita frustração depois.</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<div style="flex:1 1 360px;background:#fff;border:1px solid #E3DFD2;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px">
+<strong style="font-family:'Sora',sans-serif;font-size:22px">Curso livre</strong>
+<span style="font-size:15px;line-height:1.6;color:#44605A">Qualificação e atualização profissional, em vídeo. Certificado digital em PDF ao concluir 100% das aulas. Serve para currículo e, quando a sua faculdade aceita, para horas complementares. Por não ser curso regulamentado, não exige portaria.</span>
+<strong style="color:#0B7A55">A partir de R$ 139,99</strong>
+</div>
+<div style="flex:1 1 360px;background:#fff;border:1px solid #E3DFD2;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px">
+<strong style="font-family:'Sora',sans-serif;font-size:22px">Especialização EAD</strong>
+<span style="font-size:15px;line-height:1.6;color:#44605A">Carga horária maior (560 a 800 horas), trilha com vídeo-aulas, simulados e atividades, e 12 meses de acesso. Antes de contratar, confira por escrito qual instituição certifica e que validade o certificado tem.</span>
+<strong style="color:#0B7A55">Ex.: R$ 1.799 (Atendimento em UBS, 800h)</strong>
+</div>
+</div>
+</section>
+
+<section style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">O que os alunos dizem</h2>
+<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:24px">
+<div style="flex:1 1 300px;border:1.5px dashed #C9C4B2;border-radius:18px;padding:24px;color:#6B7F78;line-height:1.6">[INSERIR depoimento real de aluno, com nome e curso]</div>
+<div style="flex:1 1 300px;border:1.5px dashed #C9C4B2;border-radius:18px;padding:24px;color:#6B7F78;line-height:1.6">[INSERIR depoimento real de aluno, com nome e curso]</div>
+<div style="flex:1 1 300px;border:1.5px dashed #C9C4B2;border-radius:18px;padding:24px;color:#6B7F78;line-height:1.6">[INSERIR depoimento real de aluno, com nome e curso]</div>
+</div>
+<p style="margin:14px 0 0;font-size:14px;color:#6B7F78">Só entram avaliações reais, de alunos reais, com autorização.</p>
+</section>
+
+<section style="background:#F0F2EC;padding:64px 48px;margin-bottom:72px">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800;text-align:center;margin-bottom:34px">Garantia de educação com transparência</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div class="card" style="flex:1 1 320px;background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:22px;display:flex;gap:16px"><span style="flex:none;width:52px;height:52px;border-radius:14px;background:#F0F5EE;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E4F9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><div style="display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Sora',sans-serif;font-size:20px;color:#1E4F9E">Instituição e parcerias</strong><span style="font-size:15px;line-height:1.6;color:#44605A">Quem emite o certificado e quais são as parcerias da plataforma: [CONFIRMAR e INSERIR]. Só entra aqui o que for comprovado.</span></div></div>
+<div class="card" style="flex:1 1 320px;background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:22px;display:flex;gap:16px"><span style="flex:none;width:52px;height:52px;border-radius:14px;background:#F0F5EE;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A1F1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><div style="display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Sora',sans-serif;font-size:20px;color:#0A1F1A">Sobre nossos cursos</strong><span style="font-size:15px;line-height:1.6;color:#44605A">Cursos online, livres e de nível básico, focados no aprimoramento profissional. Não equivalem a curso de nível superior, e o título do curso não implica formação profissional.</span></div></div>
+<div class="card" style="flex:1 1 320px;background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:22px;display:flex;gap:16px"><span style="flex:none;width:52px;height:52px;border-radius:14px;background:#F0F5EE;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></svg></span><div style="display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Sora',sans-serif;font-size:20px;color:#8A6A1F">Base legal</strong><span style="font-size:15px;line-height:1.6;color:#44605A">Curso livre de qualificação profissional, conforme a LDB (Lei 9.394/96). Detalhes e decreto aplicável: [CONFIRMAR com a plataforma].</span></div></div>
+<div class="card" style="flex:1 1 320px;background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:22px;display:flex;gap:16px"><span style="flex:none;width:52px;height:52px;border-radius:14px;background:#F0F5EE;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg></span><div style="display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Sora',sans-serif;font-size:20px;color:#8A6A1F">Compromisso</strong><span style="font-size:15px;line-height:1.6;color:#44605A">O certificado só é emitido após a conclusão e o cumprimento da carga horária do curso.</span></div></div>
+<div class="card" style="flex:1 1 320px;background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:22px;display:flex;gap:16px"><span style="flex:none;width:52px;height:52px;border-radius:14px;background:#F0F5EE;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v12H5zM9 20l3-3 3 3M8 9h8M8 12h5"/></svg></span><div style="display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Sora',sans-serif;font-size:20px;color:#0B7A55">Certificação</strong><span style="font-size:15px;line-height:1.6;color:#44605A">Certificado digital com código único, que qualquer pessoa confere no site. Assinatura eletrônica e validação: [CONFIRMAR].</span></div></div>
+<div class="card" style="flex:1 1 320px;background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:22px;display:flex;gap:16px"><span style="flex:none;width:52px;height:52px;border-radius:14px;background:#F0F5EE;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM9 8h6"/></svg></span><div style="display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Sora',sans-serif;font-size:20px;color:#C0392B">Aprendizado</strong><span style="font-size:15px;line-height:1.6;color:#44605A">Cursos pensados para quem quer crescer na carreira, no seu ritmo, com vídeo-aulas e suporte para tirar dúvidas.</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="blog" style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Acontece na Educa Mais</h2>
+<p style="margin:10px 0 28px;font-size:17px;color:#44605A">Dicas de estudo, carreira e certificados. Pautas de exemplo: os textos finais serão escritos antes de ir ao ar.</p>
+<div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+<div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;background:#fff;border:1px solid #D9D4C3;border-radius:12px;overflow:hidden"><input aria-label="Pesquisar assunto no blog" placeholder="Pesquisar assunto" value="{{bq}}" onInput="{{onBlogSearch}}" style="flex:1;border:0;outline:0;padding:14px 16px;font-size:16px;font-family:inherit;min-width:0"><span style="background:#0B7A55;color:#fff;font-weight:700;padding:14px 22px;display:flex;align-items:center">Pesquisar</span></div>
+<sc-for list="{{posts}}" as="b" hint-placeholder-count="4">
+<article class="card" style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:18px">
+<img src="{{b.img}}" alt="Foto ilustrativa da postagem" style="flex:0 0 260px;max-width:100%;height:160px;object-fit:cover;border-radius:10px;display:block">
+<div style="flex:1 1 280px;display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="align-self:flex-start;font-size:11px;font-weight:700;background:#FDF0D0;color:#5A3F00;padding:3px 9px;border-radius:999px">EXEMPLO DE PAUTA</span>
+<h3 style="font-size:20px;line-height:1.25;color:#0B5E42">{{b.title}}</h3>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#44605A">{{b.text}}</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;flex-wrap:wrap"><span style="font-size:13px;color:#6B7F78">Postado por <strong style="color:#0B7A55">Educa Mais</strong> em [INSERIR data]</span><span style="background:#0B7A55;color:#fff;font-weight:600;padding:9px 20px;border-radius:8px;font-size:14px">Ver mais</span></div>
+</div>
+</article>
+</sc-for>
+</div>
+<aside style="flex:1 1 280px;min-width:0">
+<h3 style="font-size:26px;font-weight:700;margin-bottom:14px">Principais postagens</h3>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{postsSide}}" as="p" hint-placeholder-count="5">
+<div style="display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid #E3DFD2"><div style="min-width:0"><div style="font-size:16px;line-height:1.35;color:#2A3A35">{{p.title}}</div><div style="font-size:13px;color:#6B7F78;margin-top:4px">[INSERIR data]</div></div><img src="{{p.img}}" alt="" style="flex:none;width:96px;height:56px;object-fit:cover;border-radius:6px"></div>
+</sc-for>
+</div>
+</aside>
+</div>
+</section>
+
+<section id="duvidas" style="padding:0 48px 72px;max-width:900px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800;margin-bottom:24px">Perguntas frequentes</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<details style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px 22px"><summary style="font-weight:600;font-size:17px">Quando recebo o acesso?</summary><p style="margin:12px 0 0;color:#44605A;line-height:1.6">Com Pix ou cartão, a liberação é automática após a aprovação do pagamento, qualquer dia e horário.</p></details>
+<details style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px 22px"><summary style="font-weight:600;font-size:17px">Como emito o certificado?</summary><p style="margin:12px 0 0;color:#44605A;line-height:1.6">Ao completar 100% das aulas (ou passar na avaliação final, quando o curso tem), você gera o certificado em PDF na hora. Cada um tem código único, e qualquer instituição pode conferir a autenticidade no site.</p></details>
+<details style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px 22px"><summary style="font-weight:600;font-size:17px">Por quanto tempo tenho acesso?</summary><p style="margin:12px 0 0;color:#44605A;line-height:1.6">Durante o período do plano contratado. Nele, você revê as aulas quantas vezes quiser. Depois, é preciso renovar.</p></details>
+<details style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px 22px"><summary style="font-weight:600;font-size:17px">Posso cancelar?</summary><p style="margin:12px 0 0;color:#44605A;line-height:1.6">Sim, em até 7 dias corridos após a aprovação, pelo formulário de contato, como prevê o Código de Defesa do Consumidor.</p></details>
+<details style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px 22px"><summary style="font-weight:600;font-size:17px">Posso parcelar?</summary><p style="margin:12px 0 0;color:#44605A;line-height:1.6">O parcelamento vale apenas no cartão de crédito. O Pix é pago à vista.</p></details>
+<details style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px 22px"><summary style="font-weight:600;font-size:17px">Curso livre é reconhecido pelo MEC?</summary><p style="margin:12px 0 0;color:#44605A;line-height:1.6">Não. Cursos livres são de qualificação profissional e não passam por autorização ou reconhecimento do MEC. Também não substituem graduação, extensão ou pós-graduação, nem dão habilitação técnica.</p></details>
+<details style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px 22px"><summary style="font-weight:600;font-size:17px">Como sei que o certificado é válido?</summary><p style="margin:12px 0 0;color:#44605A;line-height:1.6">Cada certificado tem código único e pode ser conferido no site. [CONFIRMAR com a plataforma se há assinatura eletrônica verificável]. Em caso de estorno ou cancelamento, o código é invalidado.</p></details>
+<details style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px 22px"><summary style="font-weight:600;font-size:17px">Meu certificado vale como hora complementar?</summary><p style="margin:12px 0 0;color:#44605A;line-height:1.6">Depende da regra da sua faculdade. Confirme com a coordenação do seu curso antes de comprar. A nossa equipe ajuda a escolher.</p></details>
+</div>
+</section>
+
+<section style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Estude do seu jeito</h2>
+<p style="margin:10px 0 24px;font-size:17px;color:#44605A">No computador ou no celular, em casa ou no intervalo do trabalho. Fotos ilustrativas.</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<div class="card" style="flex:1 1 300px;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3"><img src="ae190b301ce93167a5735053689c8eba.jpg" alt="Homem estudando em notebook na sala, foto ilustrativa" style="width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(to top,rgba(6,21,15,.85),transparent);color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:18px">Em casa, no seu ritmo</div></div>
+<div class="card" style="flex:1 1 300px;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3"><img src="e417d2192cbd7136a18ed0f5d6c16ef5.jpg" alt="Jovem de fones de ouvido anotando, foto ilustrativa" style="width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(to top,rgba(6,21,15,.85),transparent);color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:18px">Com vídeo-aulas e anotações</div></div>
+<div class="card" style="flex:1 1 300px;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3"><img src="237fe15c4c7610860df12e436edc21f5.jpg" alt="Pessoa digitando no notebook ao lado de um caderno, foto ilustrativa" style="width:100%;height:100%;object-fit:cover;display:block"><div style="position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(to top,rgba(6,21,15,.85),transparent);color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:18px">Até o certificado na mão</div></div>
+</div>
+</section>
+
+<section style="padding:0 0 0;margin-bottom:0">
+<div style="background:linear-gradient(120deg,#B88A12,#4C7A22 55%,#3F6B1F);color:#fff;text-align:center;padding:34px 20px;position:relative"><h2 style="font-size:clamp(20px,2.6vw,32px);font-weight:800;letter-spacing:.01em">BUSQUE TAMBÉM POR CURSOS LIVRES GRATUITOS COM AS PALAVRAS</h2><span aria-hidden="true" style="position:absolute;left:50%;bottom:-16px;margin-left:-16px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:16px solid #4C7A22"></span></div>
+<div style="max-width:1100px;margin:0 auto;padding:44px 48px 56px;display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:center">
+<sc-for list="{{words}}" as="w" hint-placeholder-count="20"><button class="chip" onClick="{{w.pick}}" style="background:#fff;border:1.5px solid #4C7A22;color:#3F6B1F;border-radius:999px;padding:6px 14px;font-size:16px">{{w.label}}</button></sc-for>
+</div>
+</section>
+
+</sc-if>
+
+<sc-if value="{{showCert}}" hint-placeholder-val="{{false}}">
+<div style="max-width:1200px;margin:0 auto;padding:18px 48px 0"><button class="btn" onClick="{{goTop}}" style="background:#fff;border:1.5px solid #0A1F1A;color:#0A1F1A;font-weight:700;padding:10px 18px;border-radius:10px;font-size:14px">← Voltar para os cursos</button></div>
+<section id="certificado" style="padding:0 0 72px">
+<div style="background:linear-gradient(120deg,#0B7A55,#12B76A);color:#fff;text-align:center;padding:34px 20px;position:relative"><h2 style="font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:.02em">NOSSO CERTIFICADO</h2><span aria-hidden="true" style="position:absolute;left:50%;bottom:-18px;margin-left:-18px;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:18px solid #12B76A"></span></div>
+<div style="max-width:1200px;margin:0 auto;padding:56px 48px 0">
+<p style="margin:0 0 30px;font-size:17px;line-height:1.6;color:#44605A;max-width:760px">Terminou as aulas? Gere o PDF em um clique. É assim que o aluno recebe: frente com os dados dele e verso com o conteúdo estudado. Modelo ilustrativo; o documento real segue o padrão da plataforma [CONFIRMAR].</p>
+<div style="display:flex;flex-wrap:wrap;gap:36px">
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:24px;font-weight:800;color:#0A3A2A;text-align:center">CERTIFICADO FRENTE</h3>
+<div class="cert" style="position:relative;background:#FFFDF6;border:2px solid #C9A24A;border-radius:6px;padding:10px;box-shadow:0 24px 50px rgba(10,31,26,.22)">
+<div style="position:relative;overflow:hidden;border:4px double #C9A24A;padding:28px 30px 22px;min-height:470px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:46px;height:46px;border-radius:12px;background:#12B76A;color:#06231A;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:20px">A+</span><span style="font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:#3A3A2A">Educa Mais</span></div>
+<div style="font-family:Georgia,serif;font-size:clamp(40px,5vw,60px);font-weight:700;font-style:italic;color:#5C5236;line-height:1">Certificado</div>
+<p style="margin:0;font-size:13.5px;letter-spacing:.05em;line-height:1.95;text-align:justify;text-transform:uppercase;color:#2A2A20">Certificamos que <u>nome do aluno</u>, portador(a) do RG nº <u>000000000</u>, inscrito(a) no CPF nº <u>000.000.000-00</u>, concluiu o curso <u>nome do curso</u>, na modalidade online, no período de <u>dd/mm/aaaa</u> a <u>dd/mm/aaaa</u>, perfazendo carga horária total de <u>xx horas</u>.</p>
+<p style="margin:0;font-size:11px;color:#6B5<span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:82%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:94%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:66%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:86%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:72%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:90%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:60%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:78%;margin:0 0 7px"></span>E;line-height:1.5">Curso livre de qualificação profissional. Não substitui graduação nem pós-graduação.</p>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:auto;gap:12px">
+<span style="font-size:11px;color:#6B5<span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:82%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:94%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:66%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:86%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:72%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:90%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:60%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:78%;margin:0 0 7px"></span>E;text-align:left;border-top:1px solid #6B5<span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:82%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:94%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:66%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:86%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:72%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:90%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:60%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:78%;margin:0 0 7px"></span>E;padding-top:6px;min-width:150px">Assinatura da instituição<br>[INSERIR]</span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#6B5<span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:82%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:94%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:66%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:86%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:72%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:90%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:60%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:78%;margin:0 0 7px"></span>E"><span style="display:block;width:52px;height:52px;background:repeating-conic-gradient(#0A1F1A 0 25%,#fff 0 50%) 0 0/13px 13px;border:3px solid #0A1F1A;box-sizing:border-box"></span><span>Código: XXXX-XXXX</span></span>
+</div>
+<span aria-hidden="true" style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-24deg);font-family:'Sora',sans-serif;font-size:clamp(64px,9vw,112px);font-weight:800;letter-spacing:.08em;color:rgba(214,60,40,.15);pointer-events:none">MODELO</span>
+</div></div></div>
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:24px;font-weight:800;color:#0A3A2A;text-align:center">CERTIFICADO VERSO</h3>
+<div class="cert" style="position:relative;background:#fff;border:2px solid #12B76A;border-radius:6px;padding:10px;box-shadow:0 24px 50px rgba(10,31,26,.22);animation-delay:-3s">
+<div style="position:relative;overflow:hidden;padding:28px 30px 22px;min-height:470px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><div style="font-family:Georgia,serif;font-size:20px;font-weight:700;border-bottom:2px solid #0A1F1A;display:inline-block;padding-bottom:2px">NOME DO CURSO</div><div style="font-family:Georgia,serif;font-size:13px;font-weight:700;margin-top:12px">CONTEÚDO PROGRAMÁTICO</div></div><span style="display:block;width:70px;height:70px;background:repeating-conic-gradient(#0A1F1A 0 25%,#fff 0 50%) 0 0/14px 14px;border:3px solid #0A1F1A;box-sizing:border-box"></span></div>
+<div style="display:flex;gap:22px;margin-top:6px"><div style="flex:1"><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:88%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:70%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:92%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:64%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:80%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:76%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:90%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:58%;margin:0 0 7px"></span></div><div style="flex:1"><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:82%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:94%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:66%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:86%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:72%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:90%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:60%;margin:0 0 7px"></span><span style="display:block;height:5px;border-radius:3px;background:#B9B3A0;width:78%;margin:0 0 7px"></span></div></div>
+<div style="margin-top:auto;display:flex;justify-content:flex-end"><div style="text-align:right;font-size:12px;line-height:1.5;color:#2A2A20"><strong style="font-size:15px">Instituição emissora</strong><br>[CONFIRMAR razão social e CNPJ]<br>[INSERIR endereço]</div></div>
+<span aria-hidden="true" style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-24deg);font-family:'Sora',sans-serif;font-size:clamp(64px,9vw,112px);font-weight:800;letter-spacing:.08em;color:rgba(214,60,40,.15);pointer-events:none">MODELO</span>
+</div></div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:30px;font-size:16px;font-weight:500">
+<span style="display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border-radius:50%;background:#12B76A;display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Curso livre, sem reconhecimento do MEC</span>
+<span style="display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border-radius:50%;background:#12B76A;display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Carga horária e conteúdo no verso</span>
+<span style="display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border-radius:50%;background:#12B76A;display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Código e QR para conferir a autenticidade</span>
+</div>
+</div>
+</section>
+
+<section style="padding:64px 48px 40px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:8px">Peça o seu certificado</h2>
+<p style="margin:0 0 24px;font-size:16px;color:#44605A">Nos cursos grátis, você estuda sem pagar e só escolhe o certificado no fim. Nos cursos pagos, o certificado digital já vem incluso.</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<div class="card" style="flex:1 1 440px;background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><img src="2154a4489bfae44d7fd40ced92b97d01.jpg" alt="Foto ilustrativa" style="width:110px;height:140px;object-fit:cover;border-radius:10px;flex:none"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 200px"><span style="font-size:11px;font-weight:700;color:#0B7A55;letter-spacing:.06em">CERTIFICADO</span><h3 style="font-size:24px">DIGITAL</h3><span style="font-size:12px;color:#6B7F78">APENAS</span><strong style="font-size:24px;font-family:'Sora',sans-serif;color:#0B7A55">R$ [INSERIR]</strong><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:#44605A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Download logo após a conclusão</span><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:#44605A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Assinatura eletrônica do coordenador [CONFIRMAR]</span><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:#44605A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Verificação por código no site</span></div></div>
+<a class="btn" href="#contato" style="text-align:center;background:#0B7A55;color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em;padding:14px;border-radius:8px">SOLICITAR CERTIFICADO DIGITAL</a>
+</div>
+<div class="card" style="flex:1 1 440px;background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><img src="2154a4489bfae44d7fd40ced92b97d01.jpg" alt="Foto ilustrativa" style="width:110px;height:140px;object-fit:cover;border-radius:10px;flex:none"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 200px"><span style="font-size:11px;font-weight:700;color:#0B7A55;letter-spacing:.06em">CERTIFICADO</span><h3 style="font-size:24px">IMPRESSO</h3><span style="font-size:12px;color:#6B7F78">APENAS</span><strong style="font-size:24px;font-family:'Sora',sans-serif;color:#0B7A55">R$ [INSERIR]</strong><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:#44605A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Impresso em papel de qualidade [CONFIRMAR]</span><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:#44605A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Enviado pelos Correios, prazo [INSERIR]</span><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:#44605A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Também disponível a versão digital</span></div></div>
+<a class="btn" href="#contato" style="text-align:center;background:#0B7A55;color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em;padding:14px;border-radius:8px">SOLICITAR CERTIFICADO IMPRESSO</a>
+</div>
+</div>
+<p style="margin:14px 0 0;font-size:12px;color:#6B7F78;line-height:1.6">Valores, prazos e regras de emissão: a definir com o Araújo e a plataforma. Em caso de cancelamento ou estorno, o código do certificado é invalidado.</p>
+</section>
+
+<section style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
+<div style="position:relative;overflow:hidden;background:#0A1F1A;background-image:radial-gradient(circle at 90% 10%,rgba(245,184,61,.35),transparent 45%),radial-gradient(circle at 0% 100%,rgba(18,183,106,.3),transparent 45%);color:#fff;border-radius:24px;padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+<span class="shine" style="align-self:flex-start;background:#F5B83D;color:#2A1D00;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px">COMBO DE CERTIFICADOS</span>
+<h2 style="font-size:clamp(34px,4.4vw,56px);font-weight:800;line-height:1.02">LEVE <span style="color:#12B76A">[X]</span><br>E PAGUE <span style="color:#F5B83D">[Y]</span></h2>
+<p style="margin:0;color:#CFE3DA;font-size:17px;line-height:1.6">Ideal para quem precisa fechar várias horas de uma vez. Regra e valores a definir com o representante.</p>
+<div style="display:flex;align-items:end;gap:18px;margin:4px 0">
+<span style="font-size:14px;color:#9FB8AE">De<br><s>R$ [INSERIR]</s></span>
+<span style="width:1px;height:36px;background:#1E5A3C"></span>
+<span style="font-size:14px;color:#9FB8AE">Por apenas<br><strong style="font-family:'Sora',sans-serif;font-size:30px;color:#fff">R$ [INSERIR]</strong></span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
+<div style="flex:1 1 130px;background:rgba(255,255,255,.07);border:1px solid #1E5A3C;border-radius:14px;padding:14px;text-align:center"><strong style="font-family:'Sora',sans-serif;font-size:24px;color:#12B76A">[X]</strong><div style="font-size:13px;color:#CFE3DA">certificados dos cursos que você escolher</div></div>
+<div style="flex:1 1 130px;background:rgba(255,255,255,.07);border:1px solid #1E5A3C;border-radius:14px;padding:14px;text-align:center"><strong style="font-family:'Sora',sans-serif;font-size:24px;color:#12B76A">[X]</strong><div style="font-size:13px;color:#CFE3DA">declarações de autenticidade [A CONFIRMAR]</div></div>
+<div style="flex:1 1 130px;background:rgba(255,255,255,.07);border:1px solid #1E5A3C;border-radius:14px;padding:14px;text-align:center"><strong style="font-family:'Sora',sans-serif;font-size:24px;color:#12B76A">[X]</strong><div style="font-size:13px;color:#CFE3DA">e-books de apoio [A CONFIRMAR]</div></div>
+</div>
+</div>
+<a class="btn pulse" href="#contato" style="background:#12B76A;color:#06231A;font-weight:700;padding:16px 28px;border-radius:999px;font-size:16px">Quero saber do combo</a>
+</div>
+</section>
+
+<section style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Concluiu o curso? Peça mais do que o certificado</h2>
+<p style="margin:10px 0 28px;font-size:17px;color:#44605A">Itens que modelos de sucesso oferecem. Cada um precisa ser confirmado com a plataforma.</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<sc-for list="{{perks}}" as="p" hint-placeholder-count="4">
+<div class="card" style="flex:1 1 240px;background:#fff;border:1px solid #E3DFD2;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;font-size:11px;font-weight:700;background:#FDF0D0;color:#5A3F00;padding:4px 10px;border-radius:999px">A CONFIRMAR</span>
+<strong style="font-family:'Sora',sans-serif;font-size:19px">{{p.title}}</strong>
+<span style="font-size:15px;line-height:1.55;color:#44605A">{{p.text}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-bottom:56px">
+<div style="background:linear-gradient(120deg,#4C7A22,#B88A12);color:#fff;text-align:center;padding:16px 20px;font-weight:800;letter-spacing:.03em;font-size:15px">CERTIFICADO COM DECLARAÇÃO DE AUTENTICIDADE</div>
+<div style="max-width:1000px;margin:0 auto;padding:32px 48px 0;display:flex;flex-direction:column;gap:14px">
+<strong style="color:#0B7A55;font-size:14px;letter-spacing:.04em">RECEBA O CERTIFICADO POR E-MAIL E EM SUA CASA</strong>
+<p style="margin:0;font-size:15px;line-height:1.7;color:#44605A">O certificado digital chega por e-mail, com código para conferência no site. O certificado impresso segue pelos Correios. A forma de assinatura (eletrônica ou manuscrita) e o prazo de envio: [CONFIRMAR com a plataforma]. Ao adquirir um certificado, o aluno ganha:</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><div style="flex:1 1 200px;background:#fff;border:1px solid #E3DFD2;border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><strong>Segurança</strong></div><div style="flex:1 1 200px;background:#fff;border:1px solid #E3DFD2;border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><strong>Agilidade</strong></div><div style="flex:1 1 200px;background:#fff;border:1px solid #E3DFD2;border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><strong>Eficiência</strong></div><div style="flex:1 1 200px;background:#fff;border:1px solid #E3DFD2;border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v12H5zM9 20l3-3 3 3M8 9h8M8 12h5"/></svg><strong>Autenticidade</strong></div></div>
+</div>
+</section>
+
+<section id="usos" style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Onde usar o seu certificado</h2>
+<p style="margin:10px 0 28px;font-size:17px;color:#44605A">Seis usos comuns. Em alguns, a aceitação depende da regra de quem avalia.</p>
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<sc-for list="{{uses}}" as="u" hint-placeholder-count="6">
+<div class="card" style="flex:1 1 340px;background:#fff;border:1px solid #E3DFD2;border-radius:18px;padding:24px;display:flex;gap:16px">
+<span style="flex:none;width:48px;height:48px;border-radius:14px;background:#D6EFE2;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A3A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{u.d}}"/></svg></span>
+<div style="display:flex;flex-direction:column;gap:6px"><strong style="font-family:'Sora',sans-serif;font-size:18px">{{u.title}}</strong><span style="font-size:15px;line-height:1.55;color:#44605A">{{u.text}}</span></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+</sc-if>
+
+<sc-if value="{{showAluno}}" hint-placeholder-val="{{false}}">
+<div id="aluno-topo" style="background:#F1F5F0;padding:22px 0 64px">
+<div style="max-width:1240px;margin:0 auto;padding:0 28px;display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
+<aside style="flex:0 0 230px;background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(10,31,26,.07)">
+<div style="display:flex;align-items:center;gap:12px;padding:6px 6px 14px;border-bottom:1px solid #E7ECE4"><span style="width:44px;height:44px;border-radius:50%;background:#B88A12;color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center">{{alInitial}}</span><span style="font-weight:700;font-size:15px;line-height:1.2;word-break:break-word">{{alName}}</span></div>
+<button class="btn" onClick="{{alGoHome}}" style="text-align:left;border:1px solid #D7DFD3;background:{{navBg1}};color:{{navFg1}};padding:12px 14px;border-radius:10px;font-weight:600;font-size:15px">Minhas matrículas</button>
+<button class="btn" onClick="{{alGoCerts}}" style="text-align:left;border:1px solid #D7DFD3;background:{{navBg2}};color:{{navFg2}};padding:12px 14px;border-radius:10px;font-weight:600;font-size:15px">Meus certificados</button>
+<button class="btn" onClick="{{alLogout}}" style="text-align:left;border:1px solid #F0C9C2;background:#FDF1EF;color:#B3261E;padding:12px 14px;border-radius:10px;font-weight:700;font-size:15px">Sair</button>
+</aside>
+<main style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FFF7DD;border:1px solid #F0DC9A;border-radius:12px;padding:10px 16px;font-size:14px;color:#5A4600">Área de demonstração: os cursos, as notas e o pagamento são exemplos. Valores marcados com [INSERIR] serão definidos.</div>
+<sc-if value="{{showMsg}}" hint-placeholder-val="{{false}}"><div style="background:#E3F4EA;border:1px solid #9AD9B8;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;color:#0A3A2A">{{alMsg}}</div></sc-if>
+
+<sc-if value="{{vHome}}" hint-placeholder-val="{{true}}">
+<div style="position:relative;overflow:hidden;background:linear-gradient(115deg,#0A2E22 0%,#0B7A55 55%,#B88A12 130%);color:#fff;border-radius:22px;padding:30px 34px;display:flex;flex-wrap:wrap;gap:26px;align-items:center;box-shadow:0 18px 44px rgba(10,31,26,.25)">
+<div aria-hidden="true" style="position:absolute;left:-60px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,61,.35),transparent 65%)"></div>
+<div style="position:relative;flex:1 1 300px;min-width:260px">
+<span style="display:inline-flex;gap:8px;align-items:center;background:#F5B83D;color:#2A1D00;font-weight:800;font-size:12px;letter-spacing:.08em;padding:7px 14px;border-radius:999px">PROMOÇÃO EXCLUSIVA · TEMPO LIMITADO</span>
+<div style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(34px,4.4vw,50px);line-height:1.05;margin:14px 0 8px">LEVE [X],<br><span style="color:#F5B83D">PAGUE [Y]</span></div>
+<div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap"><span style="font-size:16px;text-decoration:line-through;color:#B9D3C8">De R$ [INSERIR]</span><span style="font-size:30px;font-weight:800">R$ [INSERIR]</span></div>
+<button class="btn pulse" onClick="{{goCert}}" style="margin-top:16px;background:#fff;color:#0A3A2A;border:0;font-weight:800;padding:15px 30px;border-radius:999px;font-size:17px;box-shadow:0 10px 24px rgba(0,0,0,.3)">Quero aproveitar →</button>
+<div style="font-size:12px;color:#C9DED3;margin-top:10px">Regra e valores do combo: [INSERIR]</div>
+</div>
+<div style="position:relative;flex:1 1 280px;min-width:250px;display:flex;flex-direction:column;gap:14px;border-left:1px solid rgba(255,255,255,.2);padding-left:24px">
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div style="line-height:1.25"><strong style="font-size:16px">Certificado digital</strong><div style="font-size:13px;color:#D6E8DF">PDF com código para conferir</div></div></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div style="line-height:1.25"><strong style="font-size:16px">Emissão online</strong><div style="font-size:13px;color:#D6E8DF">Rápida, sem sair de casa</div></div></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div style="line-height:1.25"><strong style="font-size:16px">Pix ou cartão</strong><div style="font-size:13px;color:#D6E8DF">Pague do jeito que preferir</div></div></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div style="line-height:1.25"><strong style="font-size:16px">Estude no seu ritmo</strong><div style="font-size:13px;color:#D6E8DF">No celular ou no computador</div></div></div>
+</div>
+<div aria-hidden="true" style="position:relative;flex:0 1 300px;min-width:240px;height:230px">
+<div style="position:absolute;right:70px;top:0px;width:210px;height:150px;border-radius:8px;background:#FFFDF6;border:4px double #C9A24A;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-8deg);z-index:1;opacity:1;padding:12px;text-align:center"><div style="font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:26px;color:#5C5236;line-height:1">Certificado</div><div style="font-size:9px;color:#6B5B2E;margin-top:6px;line-height:1.5">Certificamos que <b>NOME DO ALUNO</b><br>concluiu o curso, carga horária XX h</div><div style="margin:8px auto 0;width:60px;height:6px;border-radius:3px;background:#E2CF9B"></div><div style="position:absolute;left:0;right:0;top:44%;font-weight:900;font-size:22px;color:rgba(184,138,18,.22);transform:rotate(-14deg);letter-spacing:.1em">MODELO</div></div><div style="position:absolute;right:30px;top:36px;width:210px;height:150px;border-radius:8px;background:#FFFDF6;border:4px double #C9A24A;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(2deg);z-index:2;opacity:1;padding:12px;text-align:center"><div style="font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:26px;color:#5C5236;line-height:1">Certificado</div><div style="font-size:9px;color:#6B5B2E;margin-top:6px;line-height:1.5">Certificamos que <b>NOME DO ALUNO</b><br>concluiu o curso, carga horária XX h</div><div style="margin:8px auto 0;width:60px;height:6px;border-radius:3px;background:#E2CF9B"></div><div style="position:absolute;left:0;right:0;top:44%;font-weight:900;font-size:22px;color:rgba(184,138,18,.22);transform:rotate(-14deg);letter-spacing:.1em">MODELO</div></div><div style="position:absolute;right:0px;top:74px;width:210px;height:150px;border-radius:8px;background:#FFFDF6;border:4px double #C9A24A;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(10deg);z-index:3;opacity:1;padding:12px;text-align:center"><div style="font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:26px;color:#5C5236;line-height:1">Certificado</div><div style="font-size:9px;color:#6B5B2E;margin-top:6px;line-height:1.5">Certificamos que <b>NOME DO ALUNO</b><br>concluiu o curso, carga horária XX h</div><div style="margin:8px auto 0;width:60px;height:6px;border-radius:3px;background:#E2CF9B"></div><div style="position:absolute;left:0;right:0;top:44%;font-weight:900;font-size:22px;color:rgba(184,138,18,.22);transform:rotate(-14deg);letter-spacing:.1em">MODELO</div></div>
+<img src="2154a4489bfae44d7fd40ced92b97d01.jpg" alt="" style="position:absolute;left:0;bottom:-30px;width:120px;height:150px;object-fit:cover;border-radius:60px 60px 14px 14px;border:3px solid #F5B83D;z-index:3">
+</div>
+</div>
+<div style="background:#E6F2FA;border-radius:12px;padding:12px 16px;font-size:14px;color:#0A3A55;line-height:1.5"><strong>Cursos livres.</strong> Não são graduação nem pós-graduação e não dão habilitação profissional. O certificado comprova a conclusão e a carga horária do curso.</div>
+<h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px">Minhas matrículas</h2>
+<sc-for list="{{enrolled}}" as="e" hint-placeholder-count="2">
+<article style="background:#fff;border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;gap:18px;box-shadow:0 8px 24px rgba(10,31,26,.07)">
+<img src="{{e.img}}" alt="" style="flex:0 0 220px;width:220px;height:150px;object-fit:cover;border-radius:14px">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:10px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="background:{{e.tagBg}};color:{{e.tagFg}};font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px">{{e.tag}}</span><span style="font-size:14px;color:#44605A;font-weight:600">{{e.hours}} horas</span></div>
+<h3 style="font-family:'Sora',sans-serif;font-weight:800;font-size:21px;line-height:1.2">{{e.title}}</h3>
+<div style="font-size:14px;color:#44605A"><strong>{{e.status}}</strong></div>
+<div style="height:22px;border-radius:11px;background:#E3E8E0;overflow:hidden"><div style="height:100%;width:{{e.bar}};background:linear-gradient(90deg,#12B76A,#7CE8B0);color:#06231A;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap">{{e.pct}}% estudado</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button class="btn" onClick="{{e.study}}" style="background:#0B7A55;color:#fff;border:0;font-weight:700;padding:11px 22px;border-radius:10px;font-size:15px">{{e.studyLabel}}</button>
+<button class="btn" onClick="{{e.exam}}" style="opacity:{{e.examOp}};background:#2B7BE0;color:#fff;border:0;font-weight:700;padding:11px 22px;border-radius:10px;font-size:15px">Fazer avaliação</button>
+<button class="btn" onClick="{{e.cert}}" style="opacity:{{e.certOp}};background:#B88A12;color:#fff;border:0;font-weight:700;padding:11px 22px;border-radius:10px;font-size:15px">Certificado</button>
+</div></div></article>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{vStudy}}" hint-placeholder-val="{{false}}">
+<button class="btn" onClick="{{alGoHome}}" style="align-self:flex-start;background:#fff;border:1.5px solid #0A1F1A;color:#0A1F1A;font-weight:700;padding:9px 16px;border-radius:10px;font-size:14px">← Minhas matrículas</button>
+<div style="background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 8px 24px rgba(10,31,26,.07)">
+<h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px;line-height:1.2;color:#0B7A55">{{cTitle}}</h2>
+<div style="margin:14px 0 6px;font-size:14px;font-weight:700;color:#44605A">Capítulos</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="btn" onClick="{{t.pick}}" style="background:{{t.bg}};color:{{t.fg}};border:1.5px solid {{t.bd}};font-weight:700;padding:9px 16px;border-radius:999px;font-size:14px">{{t.label}}</button></sc-for>
+</div>
+<div style="margin:16px 0 4px;height:22px;border-radius:11px;background:#E3E8E0;overflow:hidden"><div style="height:100%;width:{{cBar}};background:linear-gradient(90deg,#12B76A,#7CE8B0);color:#06231A;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap">{{cPct}}% estudado</div></div>
+<h3 style="font-family:'Sora',sans-serif;font-weight:800;font-size:24px;margin:22px 0 10px">{{chTitle}}</h3>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.7;color:#1E2E29">
+<sc-for list="{{paras}}" as="p" hint-placeholder-count="3"><p>{{p.text}}</p></sc-for>
+</div>
+<div style="margin-top:22px;background:#F1F5F0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:600;color:#0A3A2A">Leia todo o material com atenção. Ao final, há uma avaliação de múltipla escolha com 10 questões. A nota mínima para pedir o certificado é 8.</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+<button class="btn" onClick="{{pdfDemo}}" style="background:#fff;border:1.5px solid #0B7A55;color:#0B7A55;font-weight:700;padding:12px 20px;border-radius:10px;font-size:15px">Ler em PDF</button>
+<button class="btn" onClick="{{prevCh}}" style="opacity:{{prevOp}};background:#E3E8E0;color:#0A1F1A;border:0;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px">‹ Anterior</button>
+<button class="btn" onClick="{{nextCh}}" style="opacity:{{nextOp}};background:#0B7A55;color:#fff;border:0;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px">Próximo ›</button>
+<button class="btn" onClick="{{goExam}}" style="opacity:{{examOpS}};background:#2B7BE0;color:#fff;border:0;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px">Fazer avaliação</button>
+</div></div>
+</sc-if>
+
+<sc-if value="{{vQuiz}}" hint-placeholder-val="{{false}}">
+<button class="btn" onClick="{{backStudy}}" style="align-self:flex-start;background:#fff;border:1.5px solid #0A1F1A;color:#0A1F1A;font-weight:700;padding:9px 16px;border-radius:10px;font-size:14px">← Voltar ao conteúdo</button>
+<div style="background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 8px 24px rgba(10,31,26,.07)">
+<h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px;line-height:1.2;color:#2B7BE0">Avaliação · {{cTitle}}</h2>
+<p style="margin:8px 0 18px;font-size:15px;color:#44605A">10 questões de múltipla escolha, valendo 1 ponto cada. Nota mínima para pedir o certificado: <strong>8</strong>. Se quiser, você pode refazer para subir a nota.</p>
+<div style="position:sticky;top:0;z-index:5;background:#fff;padding:10px 0 12px;margin-bottom:4px;border-bottom:1px solid #E3E8E0">
+<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px"><span>{{answered}} de 10 respondidas</span><span style="color:#B3261E">{{quizMissing}}</span></div>
+<div style="height:20px;border-radius:10px;background:#E3E8E0;overflow:hidden"><div style="height:100%;width:{{quizBar}};background:linear-gradient(90deg,#2B7BE0,#12B76A);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap;transition:width .35s ease">{{quizPct}}%</div></div></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{qrows}}" as="r" hint-placeholder-count="10">
+<div style="display:{{r.qDisp}};margin-top:14px;font-weight:800;font-size:18px;line-height:1.4">{{r.qText}}</div>
+<button onClick="{{r.pick}}" style="display:{{r.oDisp}};gap:12px;align-items:center;text-align:left;background:{{r.bg}};border:2px solid {{r.bd}};border-radius:12px;padding:12px 16px;font-size:16px;color:#0A1F1A"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#0A1F1A;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px">{{r.letter}}</span><span>{{r.label}}</span></button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px"><button class="btn" onClick="{{submitQuiz}}" style="background:#0B7A55;color:#fff;border:0;font-weight:800;padding:14px 30px;border-radius:12px;font-size:17px">Finalizar avaliação</button><span style="font-size:14px;color:#44605A">{{answered}} de 10 respondidas</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{vResult}}" hint-placeholder-val="{{false}}">
+<div style="background:#fff;border-radius:18px;padding:34px 28px;box-shadow:0 8px 24px rgba(10,31,26,.07);text-align:center">
+<div style="font-size:14px;font-weight:800;letter-spacing:.08em;color:#44605A">SUA NOTA</div>
+<div style="font-family:'Sora',sans-serif;font-weight:800;font-size:84px;line-height:1.1;color:{{scoreColor}}">{{scoreText}}</div>
+<div style="font-size:20px;font-weight:700;margin-top:6px">{{resultTitle}}</div>
+<p style="max-width:560px;margin:10px auto 0;font-size:16px;line-height:1.6;color:#44605A">{{resultText}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px">
+<button class="btn" onClick="{{toCert}}" style="display:{{passDisp}};background:#B88A12;color:#fff;border:0;font-weight:800;padding:14px 26px;border-radius:12px;font-size:16px">Solicitar certificado</button>
+<button class="btn" onClick="{{retry}}" style="background:#2B7BE0;color:#fff;border:0;font-weight:800;padding:14px 26px;border-radius:12px;font-size:16px">{{retryLabel}}</button>
+<button class="btn" onClick="{{backStudy}}" style="background:#E3E8E0;color:#0A1F1A;border:0;font-weight:700;padding:14px 26px;border-radius:12px;font-size:16px">Rever o conteúdo</button>
+</div></div>
+</sc-if>
+
+<sc-if value="{{vCert}}" hint-placeholder-val="{{false}}">
+<button class="btn" onClick="{{alGoHome}}" style="align-self:flex-start;background:#fff;border:1.5px solid #0A1F1A;color:#0A1F1A;font-weight:700;padding:9px 16px;border-radius:10px;font-size:14px">← Minhas matrículas</button>
+<div style="background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 8px 24px rgba(10,31,26,.07)">
+<h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px;line-height:1.2">Seu certificado · {{cTitle}}</h2>
+<p style="margin:8px 0 6px;font-size:16px;color:#2A3A35;line-height:1.6">{{certIntro}}</p>
+<sc-if value="{{certOpen}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:16px">
+<button onClick="{{pickDigital}}" style="flex:1 1 280px;text-align:left;background:{{dgBg}};border:2.5px solid {{dgBd}};border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px">PDF digital</strong><span style="font-size:14px;color:#44605A;line-height:1.5">Baixe aqui mesmo na plataforma ou receba no seu e-mail.</span><strong style="font-size:17px;color:#0B7A55">{{digitalPrice}}</strong></button>
+<button onClick="{{pickPrint}}" style="flex:1 1 280px;text-align:left;background:{{prBg}};border:2.5px solid {{prBd}};border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px">Impresso em casa</strong><span style="font-size:14px;color:#44605A;line-height:1.5">Você recebe o certificado impresso pelos Correios, além do PDF digital.</span><strong style="font-size:17px;color:#0B7A55">{{printPrice}}</strong></button>
+</div>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="btn" onClick="{{payNow}}" style="background:#12B76A;color:#06231A;border:0;font-weight:800;padding:15px 30px;border-radius:12px;font-size:17px">{{payLabel}}</button><span style="font-size:14px;color:#44605A">{{payNote}}</span></div>
+</sc-if>
+<sc-if value="{{certPaid}}" hint-placeholder-val="{{false}}">
+<div style="margin-top:18px;border:2px solid #C9A24A;border-radius:14px;background:#FFFDF6;padding:26px 20px;text-align:center">
+<div style="font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:44px;color:#5C5236">Certificado</div>
+<p style="font-size:16px;line-height:1.7;margin-top:8px">Certificamos que <strong style="border-bottom:2px solid #C9A24A;padding:0 8px">{{alName}}</strong> concluiu o curso <strong>{{cTitle}}</strong>, com carga horária de <strong>{{cHours}} horas</strong>, com nota <strong>{{bestText}}</strong>.</p>
+<div style="margin-top:10px;font-family:monospace;font-size:14px;color:#6B5B2E">Código de verificação: A1B2-C3D4 (exemplo)</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px"><button class="btn" onClick="{{dlDemo}}" style="background:#0B7A55;color:#fff;border:0;font-weight:700;padding:13px 24px;border-radius:10px;font-size:16px">Baixar PDF</button><button class="btn" onClick="{{mailDemo}}" style="background:#2B7BE0;color:#fff;border:0;font-weight:700;padding:13px 24px;border-radius:10px;font-size:16px">Enviar para o meu e-mail</button></div>
+<sc-if value="{{certPrint}}" hint-placeholder-val="{{false}}"><div style="margin-top:14px;background:#FDF0D0;border-radius:12px;padding:12px 16px;font-size:15px;color:#5A3F00">Envio pelos Correios: pedimos seu endereço depois do pagamento. Prazo e rastreio: [INSERIR].</div></sc-if>
+</sc-if>
+<div style="margin-top:22px;border-top:1px solid #E3E8E0;padding-top:16px;font-size:14px;line-height:1.7;color:#44605A">
+<strong>Antes de pedir, saiba:</strong><br>
+• Curso livre não é graduação, extensão nem pós-graduação, e não dá habilitação profissional.<br>
+• O certificado só é emitido depois de estudar todo o conteúdo e ser aprovado na avaliação.<br>
+• Se o certificado serve como hora complementar, quem decide é a sua faculdade. Confirme antes.
+</div></div>
+</sc-if>
+
+<sc-if value="{{vCerts}}" hint-placeholder-val="{{false}}">
+<h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px">Meus certificados</h2>
+<sc-for list="{{certRows}}" as="c" hint-placeholder-count="2">
+<div style="background:#fff;border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(10,31,26,.07)"><div><strong style="font-size:18px">{{c.title}}</strong><div style="font-size:14px;color:#44605A;margin-top:4px">{{c.status}}</div></div><button class="btn" onClick="{{c.open}}" style="opacity:{{c.op}};background:#B88A12;color:#fff;border:0;font-weight:700;padding:11px 22px;border-radius:10px;font-size:15px">{{c.label}}</button></div>
+</sc-for>
+</sc-if>
+</main></div></div>
+</sc-if>
+
+<section id="contato" class="drift" style="background:linear-gradient(120deg,#12B76A,#7CE8B0,#12B76A,#0E9F6E);padding:64px 48px;text-align:center">
+<h2 style="font-size:clamp(28px,3.2vw,42px);font-weight:800;color:#06231A;max-width:760px;margin:0 auto">Não achou o curso? A gente ajuda você a escolher.</h2>
+<p style="margin:14px auto 26px;font-size:18px;color:#0A2E22;max-width:560px">Conte seu objetivo e receba a indicação certa, sem compromisso.</p>
+<a class="btn" href="#contato" style="display:inline-block;background:#0A1F1A;color:#fff;font-weight:700;padding:16px 32px;border-radius:999px;font-size:17px">Chamar no WhatsApp [INSERIR número]</a>
+</section>
+
+<footer style="background:#263A17;color:#E8F0E2;font-size:15px;line-height:1.7">
+<div style="max-width:1200px;margin:0 auto;padding:48px 48px 36px;display:flex;flex-wrap:wrap;gap:36px">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:10px">
+<strong style="font-family:'Sora',sans-serif;font-size:24px;border-bottom:2px solid #6DBE2F;align-self:flex-start;padding-bottom:6px">Educa Mais</strong>
+<strong style="font-size:20px">Araújo Representações LTDA</strong>
+<span>CNPJ 35.804.837/0001-78<br>[INSERIR endereço e cidade]</span>
+<span style="color:#C5D3BD">Trabalhamos para mudar a vida de pessoas como você, com base em qualidade, confiabilidade e agilidade nos nossos serviços.</span>
+</div>
+<div style="flex:1 1 220px;display:flex;flex-direction:column;gap:12px"><h3 style="font-size:24px;border-bottom:2px solid #6DBE2F;display:inline-block;padding-bottom:6px;align-self:flex-start">Métodos de pagamento</h3>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<span style="display:flex;align-items:center;gap:10px;background:#fff;color:#0A1F1A;border-radius:10px;padding:12px 18px;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12B76A" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l5 5-5 5-5-5zM12 12l5 5-5 5-5-5z"/></svg>Pix</span>
+<span style="display:flex;align-items:center;gap:10px;background:#fff;color:#0A1F1A;border-radius:10px;padding:12px 18px;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>Cartão</span>
+</div>
+<span style="font-size:13px;color:#C5D3BD">Parcelamento somente no cartão de crédito.</span></div>
+<div style="flex:2 1 560px"><h3 style="font-size:24px;border-bottom:2px solid #6DBE2F;display:inline-block;padding-bottom:6px;margin-bottom:6px">Páginas mais acessadas</h3>
+<div style="display:flex;flex-wrap:wrap"><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Autenticação de certificado</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos grátis com certificado</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos de normas regulamentadoras</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos para sua empresa</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Onde usar seu certificado de curso</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos de educação continuada</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Seja um instrutor</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos para horas complementares</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos de alfabetização e letramento</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Declaração de autenticidade</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">10 vantagens em fazer um curso online</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos área de pedagogia</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Como verificar se seu certificado é válido</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos para atividades complementares</a><a href="#catalogo" onClick="{{navCursos}}" style="flex:1 1 30%;min-width:210px;text-align:center;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:#E8F0E2;padding:20px 8px;border-bottom:1px solid #35502A">Cursos online com certificado</a></div></div>
+</div>
+<div style="background:#2E2A24;padding:20px 48px;text-align:center;font-size:14px;position:relative">2026 © Educa Mais · Araújo Representações. Todos os direitos reservados. <span style="color:#8FD05A">Normas institucionais</span> | <span style="color:#8FD05A">Política de privacidade</span> | <span style="color:#8FD05A">Termos de serviços</span> | <span style="color:#8FD05A">Legislação de cursos livres</span> <a href="#topo" style="position:absolute;right:16px;top:10px;background:#000;color:#fff;font-size:12px;font-weight:700;padding:8px 12px;border-radius:6px 6px 0 0">▲ TOPO</a></div>
+</footer>
+
+<sc-if value="{{showDetail}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeAll}}" style="position:fixed;inset:0;z-index:60;background:rgba(6,21,15,.72);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto">
+<div onClick="{{stop}}" style="background:#F7F5EF;border-radius:24px;max-width:900px;width:100%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:fadeUp .35s ease both">
+<div style="position:relative;background:{{d.cover}};color:#fff;padding:32px 32px 28px;display:flex;flex-direction:column;gap:12px;min-height:170px;justify-content:flex-end;overflow:hidden">
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:28px;top:18px;width:130px;height:130px;opacity:.35"><path d="{{d.icon}}"/></svg>
+<button onClick="{{closeAll}}" aria-label="Fechar" style="position:absolute;right:16px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0A1F1A;font-size:22px;font-weight:700">×</button>
+<span style="position:relative;align-self:flex-start;background:rgba(255,255,255,.2);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.05em">{{d.tag}}</span>
+<h2 style="position:relative;font-size:clamp(24px,3.2vw,34px);font-weight:800;line-height:1.1;max-width:640px">{{d.name}}</h2>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;padding:28px 32px 32px">
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px;min-width:0">
+<div><strong style="font-family:'Sora',sans-serif;font-size:18px">Sobre o curso</strong><p style="margin:8px 0 0;font-size:16px;line-height:1.65;color:#44605A">{{d.desc}}</p></div>
+<div><strong style="font-family:'Sora',sans-serif;font-size:18px">O que você vai estudar</strong>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+<sc-for list="{{d.content}}" as="t" hint-placeholder-count="4"><span style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{t}}</span></sc-for>
+</div></div>
+<div><strong style="font-family:'Sora',sans-serif;font-size:18px">Para quem é</strong><p style="margin:8px 0 0;font-size:16px;line-height:1.65;color:#44605A">{{d.audience}}</p></div>
+<div><strong style="font-family:'Sora',sans-serif;font-size:18px">Como funciona</strong>
+<ol style="margin:8px 0 0;padding-left:20px;color:#44605A;font-size:15px;line-height:1.7"><li>Você paga por Pix ou cartão.</li><li>O acesso é liberado na Área do Aluno (na hora, com Pix ou cartão).</li><li>Você assiste às aulas no seu ritmo, quantas vezes quiser, durante o período do plano.</li><li>Ao concluir 100% das aulas (ou passar na avaliação, se o curso tiver), gera o certificado em PDF.</li></ol></div>
+<div><strong style="font-family:'Sora',sans-serif;font-size:18px">Certificado</strong><p style="margin:8px 0 0;font-size:15px;line-height:1.65;color:#44605A">Digital, em PDF, com seu nome, carga horária e código único para conferência. {{d.certNote}}</p></div>
+<div><strong style="font-family:'Sora',sans-serif;font-size:18px">Pagamento e cancelamento</strong><p style="margin:8px 0 0;font-size:15px;line-height:1.65;color:#44605A">Parcelamento somente no cartão de crédito. Cancelamento em até 7 dias corridos após a aprovação, pelo formulário de contato.</p></div>
+</div>
+<div style="flex:1 1 240px;max-width:100%;align-self:flex-start;background:#fff;border:1px solid #E3DFD2;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px">
+<span style="font-size:13px;color:#6B7F78">Valor</span>
+<strong style="font-family:'Sora',sans-serif;font-size:34px">{{d.price}}</strong>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#44605A;border-top:1px solid #E3DFD2;padding-top:12px"><span>Carga horária: <strong style="color:#0A1F1A">{{d.hours}}</strong></span><span>Formato: <strong style="color:#0A1F1A">100% online</strong></span><span>Nível: <strong style="color:#0A1F1A">{{d.level}}</strong></span></div>
+<button class="btn" onClick="{{d.add}}" style="background:{{d.btnBg}};color:{{d.btnFg}};border:0;font-weight:700;padding:14px;border-radius:12px;font-size:16px">{{d.btnText}}</button>
+<button class="btn" onClick="{{openCart}}" style="background:#0A1F1A;color:#fff;border:0;font-weight:700;padding:13px;border-radius:12px;font-size:15px">Ver meu carrinho</button>
+<a class="btn" href="#contato" onClick="{{closeAll}}" style="text-align:center;border:1.5px solid #0A1F1A;font-weight:700;padding:12px;border-radius:12px;font-size:15px">Tirar dúvida no WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showCart}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeAll}}" style="position:fixed;inset:0;z-index:70;background:rgba(6,21,15,.6);display:flex;justify-content:flex-end">
+<aside onClick="{{stop}}" style="width:100%;max-width:440px;height:100%;background:#F7F5EF;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.4);animation:fadeUp .3s ease both">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid #E3DFD2"><strong style="font-family:'Sora',sans-serif;font-size:22px">Seu carrinho</strong><button onClick="{{closeAll}}" aria-label="Fechar carrinho" style="width:40px;height:40px;border-radius:50%;border:0;background:#E9E5D6;font-size:22px;font-weight:700">×</button></div>
+<div style="flex:1;overflow:auto;padding:16px 24px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{false}}"><div style="text-align:center;color:#6B7F78;padding:40px 10px;line-height:1.6">Seu carrinho está vazio. Escolha um curso e clique em "Adicionar".</div></sc-if>
+<sc-for list="{{cartItems}}" as="ci" hint-placeholder-count="2">
+<div style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between">
+<div style="min-width:0"><strong style="font-size:15px;line-height:1.3;display:block">{{ci.name}}</strong><span style="font-size:14px;color:#0B7A55;font-weight:700">{{ci.price}}</span></div>
+<button onClick="{{ci.remove}}" style="flex:none;background:transparent;border:1px solid #D9D4C3;border-radius:8px;padding:7px 10px;font-size:13px;color:#44605A">Remover</button>
+</div>
+</sc-for>
+</div>
+<div style="padding:20px 24px;border-top:1px solid #E3DFD2;display:flex;flex-direction:column;gap:10px;background:#fff">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="color:#44605A">Total</span><strong style="font-family:'Sora',sans-serif;font-size:26px">{{cartTotal}}</strong></div>
+<span style="font-size:13px;color:#6B7F78">{{cartNote}}</span>
+<a class="btn" href="#contato" onClick="{{closeAll}}" style="text-align:center;background:#12B76A;color:#06231A;font-weight:700;padding:15px;border-radius:12px;font-size:16px">Finalizar pelo WhatsApp [INSERIR número]</a>
+<button class="btn" onClick="{{closeAll}}" style="background:transparent;border:1.5px solid #0A1F1A;font-weight:700;padding:12px;border-radius:12px;font-size:15px">Continuar vendo cursos</button>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{showLogin}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeAll}}" style="position:fixed;inset:0;z-index:80;background:rgba(6,21,15,.78);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto">
+<div onClick="{{stop}}" style="background:#F9FAF7;border-radius:26px;max-width:1000px;width:100%;overflow:hidden;display:flex;flex-wrap:wrap;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:fadeUp .35s ease both">
+<div style="flex:1 1 360px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0A1F1A,#0B7A55);min-height:360px;display:flex;align-items:center;justify-content:center;padding:30px">
+<div aria-hidden="true" class="glow" style="position:absolute;left:10%;top:15%;width:80%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(245,184,61,.5),transparent 65%)"></div>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;color:#fff">
+<div style="display:flex"><img src="2154a4489bfae44d7fd40ced92b97d01.jpg" alt="" style="width:150px;height:190px;object-fit:cover;border-radius:90px 90px 24px 24px;border:4px solid #F5B83D"><img src="ae190b301ce93167a5735053689c8eba.jpg" alt="" style="width:150px;height:190px;object-fit:cover;border-radius:90px 90px 24px 24px;border:4px solid #12B76A;margin-left:-26px;margin-top:26px"></div>
+<strong style="font-family:'Sora',sans-serif;font-size:22px;line-height:1.25">Sua sala de aula, no celular ou no computador</strong>
+<span style="font-size:14px;color:#CFE3DA">Fotos ilustrativas</span>
+</div>
+</div>
+<div style="flex:1 1 380px;padding:40px 36px;display:flex;flex-direction:column;gap:14px;justify-content:center;position:relative">
+<button onClick="{{closeAll}}" aria-label="Fechar" style="position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#E9E5D6;font-size:22px;font-weight:700">×</button>
+<h2 style="font-size:28px;font-weight:800;line-height:1.15;color:#6B6410;text-align:center">{{loginTitle}}</h2>
+<sc-if value="{{showSignup}}" hint-placeholder-val="{{false}}"><label style="display:flex;border:1px solid #C9D3E6;border-left:4px solid #0B7A55;background:#E9F0FF;border-radius:6px;overflow:hidden"><input type="text" onInput="{{onName}}" placeholder="Seu nome" aria-label="Nome" style="flex:1;border:0;outline:0;background:transparent;padding:16px;font-size:16px;font-family:inherit"></label></sc-if>
+<label style="display:flex;border:1px solid #C9D3E6;border-left:4px solid #0B7A55;background:#E9F0FF;border-radius:6px;overflow:hidden"><input type="email" placeholder="Seu e-mail" aria-label="E-mail" style="flex:1;border:0;outline:0;background:transparent;padding:16px;font-size:16px;font-family:inherit;min-width:0"><span style="background:#7A7410;color:#fff;width:56px;display:flex;align-items:center;justify-content:center;font-weight:700">@</span></label>
+<label style="display:flex;border:1px solid #C9D3E6;border-left:4px solid #0B7A55;background:#E9F0FF;border-radius:6px;overflow:hidden"><input type="password" placeholder="Sua senha" aria-label="Senha" style="flex:1;border:0;outline:0;background:transparent;padding:16px;font-size:16px;font-family:inherit;min-width:0"><span style="background:#7A7410;color:#fff;width:56px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></label>
+<span style="text-align:right;font-size:14px;color:#2A3A35">Clique aqui se esqueceu sua senha!</span>
+<button class="btn" onClick="{{doLogin}}" style="background:linear-gradient(120deg,#8A8110,#5B7A1E);color:#fff;border:0;font-weight:700;font-size:18px;padding:16px;border-radius:8px">{{loginBtn}}</button>
+<div style="text-align:center;font-size:15px;color:#2A3A35">Acesse usando<br><strong style="font-size:20px;letter-spacing:.12em;color:#4285F4">Google</strong></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button onClick="{{toggleSignup}}" style="border:1px solid #AAA;background:#EEE;border-radius:6px;padding:10px 16px;font-size:15px">{{signupToggle}}</button><button onClick="{{closeAll}}" style="border:1px solid #AAA;background:#EEE;border-radius:6px;padding:10px 16px;font-size:15px">← Voltar</button></div>
+<span style="font-size:12px;color:#6B7F78;text-align:center;line-height:1.5">Tela de demonstração: nenhum dado é salvo. O login de verdade fica na plataforma de cursos.</span>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { page: 'home', cat: 'top', q: '', bq: '', cart: [], detail: null, cartOpen: false, login: false, signup: false, logged: false, stuName: '', al: { view: 'home', c: 0, ch: 0, seen: [[0,0,0],[0,0,0]], ans: Array(10).fill(-1), score: null, best: [null,null], paid: [false,false], ctype: 'digital', msg: '' }, sugOpen: false, pop: false, popTab: 'cert' };
+    if (typeof window !== 'undefined' && !window.__vidAuto) {
+      window.__vidAuto = true;
+      let userPaused = false;
+      const check = () => {
+        const v = document.getElementById('vid');
+        if (!v) return;
+        if (!v.__bound) {
+          v.__bound = true;
+          v.addEventListener('pause', () => { if (!v.__auto) userPaused = true; v.__auto = false; });
+          v.addEventListener('play', () => { userPaused = false; });
+        }
+        const r = v.getBoundingClientRect(), h = window.innerHeight || 800;
+        const vis = Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0)) / (r.height || 1);
+        if (vis > 0.5 && v.paused && !userPaused) { v.muted = v.muted; const pr = v.play(); if (pr && pr.catch) pr.catch(() => { v.muted = true; v.play().catch(() => {}); }); }
+        else if (vis < 0.1 && !v.paused) { v.__auto = true; v.pause(); }
+      };
+      window.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      setInterval(check, 700);
+      window.__vidSound = () => { const v = document.getElementById('vid'); const b = document.getElementById('vidsom'); if (!v) return; v.muted = !v.muted; if (!v.muted && v.paused) v.play().catch(() => {}); if (b) b.textContent = v.muted ? 'Ativar o som' : 'Silenciar'; };
+    }
+  }
+  renderVals() {
+    const mk = (cat, names, price) => names.map((n) => ({ name: n, cat: cat, price: price }));
+    const all = [].concat(
+      mk('info', ['Formatando Arquivos com Word 2016','Google ADS','Criar Fanpage no Facebook','Auxiliar de Escritório','Conhecendo o Windows 10','Introdução ao E-commerce','Governo Eletrônico','Introdução ao PHP','Apresentações no PowerPoint','Redes','Marketing Digital','Configurando Roteador'], 'R$ 139,99'),
+      [{ name: '3D Studio Max Básico', cat: 'info', price: 'R$ 139,90', meta: '40 horas' }],
+      mk('humano', ['Recepcionista','Liderança','Operador de Caixa','Comunicação Interpessoal','Sucesso Profissional','Inteligência Emocional','Etiqueta à Mesa','Etiqueta Social','Como Conhecer o Cliente','Telefonista','Gestão em Call Center','Gestão de Conflitos'], 'R$ 139,99'),
+      mk('adm', ['Construção Civil','Gestão de Qualidade','Mapas Mentais','Excelência ao Cliente','Almoxarifado','Apresentação de Sucesso','Arquivologia','Introdução à NR5','Atendimento de Excelência','Comunicação Assertiva','Conflito com o Cliente','Controle de Projetos'], 'R$ 139,99'),
+      [{ name: '4 P\u2019s do Marketing', cat: 'adm', price: 'R$ 139,99', meta: '40 horas' }, { name: '8 P\u2019s do Marketing', cat: 'adm', price: 'R$ 139,99', meta: '40 horas' }],
+      mk('artes', ['Animação e Lazer','Básico Découpage','Ludicidade e Fantoches','Fotografia Avançado'], 'R$ 139,99'),
+      [{ name: 'Especialização em Atendimento na Unidade Básica de Saúde', cat: 'pos', price: 'R$ 1.799,00', meta: '800 horas · 12 meses', hoursTxt: '800 horas', access: '12 meses de acesso', desc: 'Prepara para atuar nas UBS, em qualquer especialidade da saúde ou na equipe técnico-administrativa. Público-alvo: quem é graduado em qualquer área. Conteúdo feito por mestres, doutores e especialistas, com vídeo-aulas, trilha de aprendizagem, e-books, slides, simulados, podcasts e atividades avaliativas.', content: ['Introdução à EAD','Pensamento científico','Farmácia clínica e atenção farmacêutica','Regulação, controle, avaliação e auditoria em saúde','Organização da atenção básica: saúde da mulher, da criança e do adolescente','Organização da atenção básica: saúde do homem, adulto e idoso','Gerenciamento de perigos e riscos à saúde (GPRS)','Controle e prevenção de infecção hospitalar','Política de saúde','Educação das relações étnico-raciais'], level: 'Especialização EAD (confirmar certificação)' }],
+      mk('pos', ['Especialização em Arbitragem e Mediação','Especialização em Compliance','Especialização em Direito Administrativo','Especialização em Direito Aduaneiro','Especialização em Direito Ambiental','Especialização em Direito Civil e Processual','Especialização em Direito Contratual','Especialização em Direito de Família e Sucessões','Especialização em Direito Digital','Especialização em Direito do Trabalho','Especialização em Direito dos Novos Negócios','Especialização em Direito Educacional'], 'Consulte').map((x) => ({ ...x, meta: '560 horas' }))
+    );
+    const look = {
+      info: { tag: 'INFORMÁTICA', bg: '#12301F', fg: '#7CE8B0' },
+      humano: { tag: 'DESENVOLVIMENTO HUMANO', bg: '#F5B83D', fg: '#3A2A00' },
+      adm: { tag: 'ADMINISTRAÇÃO E NEGÓCIOS', bg: '#D6EFE2', fg: '#0A3A2A' },
+      artes: { tag: 'ARTES E ENTRETENIMENTO', bg: '#FBE3D3', fg: '#5A2A10' },
+      pos: { tag: 'ESPECIALIZAÇÃO EAD', bg: '#0A1F1A', fg: '#F5B83D' }
+    };
+    const s = this.state;
+    const q = (s.q || '').toLowerCase().trim();
+    const topNames = ['Marketing Digital','Liderança','Google ADS','Inteligência Emocional','Atendimento de Excelência','Introdução ao PHP'];
+    const freeNames = ['Conhecendo o Windows 10','Mapas Mentais','Etiqueta Social','Introdução ao E-commerce','Comunicação Interpessoal','Básico Découpage'];
+    const B = { ads:'24ae265066dcbfeca123d5a7407e8e18.jpg', archive:'aa522ae6f3db0105a1aef0308f616d86.jpg', callcenter:'ca0cc2c3e79eecec43c09ec23eb87359.jpg', cashier:'6988d55a0beb62f58bef8cc4f932641f.jpg', communication:'b5f058b6359e3bc04508c31a6f5cdbc4.jpg', construction:'f511a5738844703d33a3c8788404e7fc.jpg', craft:'f651600857d894656863a41d4436ef65.jpg', customer:'921fafc18627aec1eb96119599108786.jpg', d3:'b209a662608b18e67630821336f505f4.jpg', ecommerce:'c69801c6019805c84f670ed40eac5a80.jpg', emotional:'dae2d3bad3cc67274c927067bbb52ed9.jpg', etiquette:'a4be85642c488b438a0376f351a8d881.jpg', health:'f4dbb67a8ef32bb5b4b4ce9e4e50530f.jpg', law:'96e6387a7e93e42685fec73ee31e4f83.jpg', leadership:'0fa69891b9a7464b7af23e636f0b8201.jpg', mindmap:'a687040cfadb9900d7667cd09d0ed540.jpg', network:'afa519faf7ad4e78445be83c9583617d.jpg', office:'02db74cf94dedf54da12150323158ed1.jpg', photography:'e4cc7d90abbab647c570d8341d77d427.jpg', php:'c8cfa578f9e46d693c641e040f497014.jpg', presentation:'9b80130daff51f40e07bcdf10b6cde61.jpg', projects:'41fcb6c9d943e073c05b1e0116a7e914.jpg', puppets:'557424d5f1183bfabb47519714a0f175.jpg', quality:'0288f75634dfbfc09f00c26f38da906d.jpg', reception:'74e50e13c2451d7713304bb31d42e029.jpg', social:'5d9831105071b4a58be3dd9514db68e6.jpg', warehouse:'bee669f013ac9b1651e13fc71b09331a.jpg', word:'e282421ee343fb20c1582ae877215aa7.jpg' };
+    const topicRules = [
+      [/word|arquivos/i,'word'],[/google ads|marketing/i,'ads'],[/fanpage|facebook/i,'social'],[/escrit/i,'office'],[/windows/i,'word'],[/governo/i,'law'],
+      [/e-commerce/i,'ecommerce'],[/php/i,'php'],[/powerpoint|apresenta/i,'presentation'],[/redes|roteador/i,'network'],[/3d/i,'d3'],
+      [/recepcion/i,'reception'],[/lideran/i,'leadership'],[/caixa/i,'cashier'],[/assertiva|interpessoal|conflitos/i,'communication'],[/sucesso profissional|projetos/i,'projects'],
+      [/emocional/i,'emotional'],[/etiqueta/i,'etiquette'],[/cliente|excel.ncia|atendimento de/i,'customer'],[/telefon|call center/i,'callcenter'],
+      [/constru|nr5/i,'construction'],[/qualidade/i,'quality'],[/mapas/i,'mindmap'],[/almox/i,'warehouse'],[/arquivologia/i,'archive'],
+      [/anima|d.coupage/i,'craft'],[/fantoche/i,'puppets'],[/fotografia/i,'photography'],[/unidade b.sica|ubs/i,'health'],[/especializa/i,'law']
+    ];
+    const photoFor = (name) => { for (let i = 0; i < topicRules.length; i++) { if (topicRules[i][0].test(name)) return '' + B[topicRules[i][1]]; } return '' + B.word; };
+    const shown = all.filter((c) => (s.cat === 'todos' || (s.cat === 'top' && topNames.indexOf(c.name) >= 0) || (s.cat === 'free' && freeNames.indexOf(c.name) >= 0) || s.cat === c.cat) && (!q || c.name.toLowerCase().indexOf(q) >= 0));
+    let idxOf = 0;
+    const build = (c) => {
+      const inCart = s.cart.indexOf(c.name) >= 0;
+      const free = freeNames.indexOf(c.name) >= 0;
+      const l = look[c.cat];
+      const covers = {
+        info: 'linear-gradient(135deg,#0B3B2A,#12B76A)',
+        humano: 'linear-gradient(135deg,#6B3300,#E08A00)',
+        adm: 'linear-gradient(135deg,#0A2E4A,#2F9E8F)',
+        artes: 'linear-gradient(135deg,#7A1F3D,#E86A5C)',
+        pos: 'linear-gradient(135deg,#0A1F1A,#2B5C9E)'
+      };
+      const icons = [
+        [/php|redes|roteador|windows|office|e-commerce/i, 'M12 5a2 2 0 100-4 2 2 0 000 4zM5 21a2 2 0 100-4 2 2 0 000 4zM19 21a2 2 0 100-4 2 2 0 000 4zM12 5v6M12 11l-7 6M12 11l7 6'],
+        [/marketing|ads|fanpage|apresenta/i, 'M3 11v2l11 5V6zM17 9a4 4 0 010 6'],
+        [/word|arquivo|escrit|arquivolog/i, 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6'],
+        [/comunica|conflito|cliente|conhecer/i, 'M4 5h16v11H9l-5 4z'],
+        [/call center|telefon|atendimento|recepcion/i, 'M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM20 14h-3v5h3z'],
+        [/lider|sucesso|gest|qualidade|projetos|caixa/i, 'M4 20V10M10 20V4M16 20v-7M22 20H2'],
+        [/emocional|mapas|mente/i, 'M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z'],
+        [/etiqueta|pessoa/i, 'M16 11a4 4 0 10-8 0 4 4 0 008 0zM4 21c0-4 4-6 8-6s8 2 8 6'],
+        [/constru|nr5|almox/i, 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v21'],
+        [/foto/i, 'M4 8h4l2-3h4l2 3h4v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z'],
+        [/anima|decoup|d.coupage|ludic|fantoche/i, 'M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-5-4-11-8-11z'],
+        [/3d/i, 'M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7'],
+        [/sa.de|ubs/i, 'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z'],
+        [/direito|arbitragem|compliance|contrat|aduane|ambiental|administrativo|fam.lia|digital|trabalho|neg.cios|educacional|civil/i, 'M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z']
+      ];
+      let ic = 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5';
+      for (let i = 0; i < icons.length; i++) { if (icons[i][0].test(c.name)) { ic = icons[i][1]; break; } }
+      return {
+        cover: covers[c.cat], icon: ic,
+        chip: (free ? 'Curso grátis' : c.cat === 'pos' ? 'Especialização' : 'Curso livre') + ' | ' + (c.hoursTxt || (c.meta && /hora/.test(c.meta) ? c.meta.split(' · ')[0] : 'vídeo-aulas')),
+        tagLow: free ? 'Curso grátis de' : l.tag.charAt(0) + l.tag.slice(1).toLowerCase(),
+        priceNote: free ? 'Certificado opcional: R$ [INSERIR]' : '',
+        cover2: covers[c.cat].replace('135deg', '315deg'),
+        open: () => this.setState({ detail: c.name, cartOpen: false }),
+        hours: c.hoursTxt || (c.meta && /hora/.test(c.meta) ? c.meta.split(' · ')[0] : '[INSERIR carga horária]'),
+        level: c.level || 'Curso livre (básico)',
+        desc: c.desc || (c.cat === 'pos' ? 'Especialização EAD com vídeo-aulas, simulados e atividades avaliativas. Instituição certificadora e ementa completa: [INSERIR].' : 'Curso livre de qualificação profissional, 100% online, em vídeo-aulas. Descrição completa do curso: [INSERIR].'),
+        content: c.content || ['[INSERIR conteúdo programático do curso]'],
+        audience: c.cat === 'pos' ? 'Para quem tem graduação e busca aprofundar-se em ' + l.tag.toLowerCase() + '. Confirme os requisitos de matrícula: [INSERIR].' : 'Para quem busca qualificação e atualização profissional em ' + l.tag.toLowerCase() + ', quer reforçar o currículo ou fechar horas complementares (confirme a regra da sua faculdade).',
+        certNote: c.cat === 'pos' ? 'Instituição certificadora e validade: [INSERIR, confirmar por escrito].' : 'Curso livre, sem reconhecimento do MEC.',
+        photo: photoFor(c.name),
+        delay: '-' + ((idxOf++ % 7) * 1.7).toFixed(1) + 's',
+        p1: c.cat === 'pos' ? 'Vídeo-aulas e simulados' : 'Vídeo-aulas',
+        p2: c.cat === 'pos' ? 'Trilha de aprendizagem' : 'Certificado em PDF na hora',
+        p3: c.cat === 'pos' ? 'Atividades avaliativas' : 'Estude no seu ritmo',
+        name: c.name, price: free ? 'Grátis' : c.price, tag: l.tag, bg: l.bg, fg: l.fg, initial: c.name.replace(/^(Especialização em |Básico |Introdução ao |Introdução à )/, '').charAt(0),
+        art: 'radial-gradient(circle at 88% 12%,rgba(255,255,255,.22) 0 34px,transparent 35px),radial-gradient(circle at 0% 100%,rgba(255,255,255,.14) 0 60px,transparent 61px),' + l.bg,
+        meta: c.meta || 'Curso livre · vídeo-aulas',
+        btnText: inCart ? 'Adicionado' : (free ? 'Começar grátis' : c.price === 'Consulte' ? 'Pedir valor' : 'Adicionar'),
+        btnBg: inCart ? '#D6EFE2' : '#12B76A', btnFg: '#06231A',
+        add: () => this.setState({ cart: inCart ? s.cart.filter((n) => n !== c.name) : s.cart.concat([c.name]) })
+      };
+    };
+    const courses = shown.map(build);
+    const topOf = (names) => names.map((n) => all.find((x) => x.name === n)).filter(Boolean).map((x, i) => Object.assign(build(x), { rank: '#' + (i + 1) }));
+    const norm = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const sugList = (s.sugOpen && q.length > 0) ? all.filter((c) => norm(c.name).indexOf(norm(q)) >= 0).slice(0, 6).map((c) => ({ name: c.name, tag: look[c.cat].tag, pick: () => { this.setState({ q: c.name, cat: 'todos', detail: c.name, sugOpen: false }); setTimeout(() => { const el = document.getElementById('catalogo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); }, 80); } })) : [];
+    const al = s.al;
+    const upd = (patch) => this.setState({ al: Object.assign({}, this.state.al, patch) });
+    const toAl = (patch) => { this.setState({ page: 'aluno', login: false, cartOpen: false, detail: null, al: Object.assign({ msg: '' }, this.state.al, patch) }); setTimeout(() => { const el = document.getElementById('aluno-topo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); }, 80); };
+    const markSeen = (c, k) => { const sn = this.state.al.seen.map((r) => r.slice()); sn[c][k] = 1; return sn; };
+    const CR = [
+      { title: 'Curso livre de Liderança', hours: 10, kind: 'free', img: '' + B.leadership,
+        ch: [
+          { t: 'O que é liderar', p: ['Liderar é influenciar pessoas na direção de um objetivo comum. Quem lidera não precisa ter o cargo mais alto: precisa ser capaz de mostrar o caminho e fazer o grupo querer andar nele.', 'Chefiar e liderar são coisas diferentes. O chefe se apoia no cargo e manda. O líder se apoia na confiança: explica o porquê das tarefas, dá exemplo e reconhece o esforço de cada um.', 'A autoridade de um líder cresce quando ele cumpre o que promete, trata todos com respeito e assume a responsabilidade quando algo dá errado.'] },
+          { t: 'Comunicação e feedback', p: ['Comunicar bem é falar com clareza e também ouvir. Na escuta ativa, você presta atenção sem interromper e confirma o que entendeu antes de responder.', 'O feedback é a conversa que ajuda alguém a melhorar. Para funcionar, ele precisa ser específico, acontecer perto do fato e falar do comportamento, não da pessoa. Em vez de "você é desorganizado", diga "as três entregas desta semana saíram depois do prazo".', 'Feche a conversa combinando o próximo passo: o que vai mudar, até quando e como vocês vão conferir.'] },
+          { t: 'Delegar e acompanhar', p: ['Delegar é repassar uma tarefa junto com a autonomia para fazê-la. Não é largar o problema nas mãos de alguém.', 'Ao delegar, explique o objetivo, o prazo e o que é um bom resultado. Combine como será o acompanhamento, sem controlar cada passo.', 'Quando o trabalho sai bem, reconheça em público. Quando sai mal, converse em particular e procure entender o que faltou: informação, tempo ou apoio.'] }
+        ],
+        q: [
+          { q: 'Qual é a melhor definição de liderança?', o: ['Dar ordens e cobrar resultados', 'Influenciar pessoas na direção de um objetivo comum', 'Ocupar o cargo mais alto da equipe', 'Fazer tudo sozinho para garantir a qualidade', 'Evitar conflitos a qualquer custo'], a: 1 },
+          { q: 'Um bom feedback deve ser:', o: ['Genérico e feito na frente de todos', 'Focado no caráter da pessoa', 'Específico, perto do fato e focado no comportamento', 'Dado só no fim do ano', 'Sempre longo e por escrito'], a: 2 },
+          { q: 'Ao delegar uma tarefa, o líder deve:', o: ['Repassar sem explicar nada', 'Definir objetivo e prazo e combinar o acompanhamento', 'Controlar cada passo do trabalho', 'Delegar só o que não é importante', 'Assumir sozinho a culpa pelos erros'], a: 1 },
+          { q: 'A autoridade de um líder vem principalmente de:', o: ['Medo da equipe', 'Tempo de casa', 'Confiança construída no dia a dia', 'Tom de voz alto', 'Sorte'], a: 2 },
+          { q: 'A escuta ativa consiste em:', o: ['Pensar na resposta enquanto o outro fala', 'Concordar com tudo', 'Ouvir só o que interessa', 'Prestar atenção sem interromper e confirmar o que entendeu', 'Anotar apenas os erros'], a: 3 },
+          { q: 'Qual frase é um feedback focado no comportamento?', o: ['"Você é desorganizado"', '"Você nunca se esforça"', '"As três entregas desta semana saíram depois do prazo"', '"Todo mundo aqui é assim"', '"Você não leva jeito"'], a: 2 },
+          { q: 'Ao final de uma conversa de feedback, o ideal é:', o: ['Combinar o próximo passo, o prazo e como conferir', 'Encerrar sem combinar nada', 'Pedir desculpas pelo feedback', 'Repetir a crítica', 'Mudar de assunto'], a: 0 },
+          { q: 'Quando um trabalho delegado sai mal, o líder deve:', o: ['Expor a pessoa para a equipe', 'Retirar toda a autonomia', 'Ignorar o ocorrido', 'Concluir que a pessoa não serve', 'Conversar em particular e entender o que faltou'], a: 4 },
+          { q: 'Chefiar e liderar são diferentes porque o líder:', o: ['Se apoia apenas no cargo', 'Nunca cobra resultados', 'Se apoia na confiança e explica o porquê das tarefas', 'Evita decisões', 'Trabalha sempre sozinho'], a: 2 },
+          { q: 'Quando o resultado de um trabalho é bom, o líder deve:', o: ['Guardar o elogio para o fim do ano', 'Dizer que foi sorte', 'Pedir mais sem comentar nada', 'Comparar a pessoa com os colegas', 'Reconhecer o esforço em público'], a: 4 }
+        ] },
+      { title: 'Curso livre de Atendimento de Excelência', hours: 10, kind: 'incl', img: '' + B.customer,
+        ch: [
+          { t: 'O primeiro contato', p: ['A primeira impressão se forma em poucos segundos. Cumprimente, identifique-se e mostre que está disponível para ajudar. O tom de voz e a postura dizem tanto quanto as palavras.', 'No atendimento por mensagem vale o mesmo: responda com um cumprimento, diga seu nome e pergunte como pode ajudar, em vez de mandar uma resposta seca.', 'Antes de falar do produto, ouça o que a pessoa precisa. Quem se sente ouvido confia mais.'] },
+          { t: 'Entender a necessidade', p: ['Use perguntas abertas, que não se respondem só com sim ou não. Elas mostram o que o cliente de fato precisa: "O que você está buscando?" diz mais que "Você quer o plano A?".', 'Ouça sem interromper e repita com suas palavras o que entendeu. Isso evita erro e mostra empatia.', 'Anote os pontos principais. Assim o cliente não precisa repetir a história a cada pessoa que o atende.'] },
+          { t: 'Resolver e encantar', p: ['O melhor atendimento resolve o problema no primeiro contato. Se não for possível, explique o que será feito e dê um prazo honesto.', 'Diante de uma reclamação, ouça até o fim, reconheça o problema e proponha uma solução. Discutir para provar que está certo nunca resolve.', 'Depois de resolver, volte ao cliente para saber se ficou tudo certo. Esse cuidado é o que faz a pessoa voltar e indicar.'] }
+        ],
+        q: [
+          { q: 'No primeiro contato, a melhor atitude é:', o: ['Responder sem olhar para o cliente', 'Cumprimentar, identificar-se e mostrar disposição para ajudar', 'Pedir que espere sem avisar', 'Falar só do produto', 'Evitar contato visual'], a: 1 },
+          { q: 'As perguntas abertas servem para:', o: ['Receber só respostas de sim ou não', 'Entender melhor o que o cliente precisa', 'Encerrar o atendimento mais rápido', 'Pressionar a compra', 'Evitar reclamações'], a: 1 },
+          { q: 'Diante de uma reclamação, o mais indicado é:', o: ['Discutir para provar que está certo', 'Passar a culpa para outro setor', 'Ouvir, reconhecer o problema e propor uma solução', 'Ignorar até o cliente desistir', 'Prometer o que não pode cumprir'], a: 2 },
+          { q: 'Os prazos de atendimento devem ser:', o: ['Prometidos mais curtos só para agradar', 'Honestos e cumpridos', 'Omitidos do cliente', 'Mudados sem aviso', 'Iguais para qualquer situação'], a: 1 },
+          { q: 'No atendimento por mensagem, o recomendado é:', o: ['Mandar uma resposta seca', 'Cumprimentar, dizer seu nome e perguntar como pode ajudar', 'Responder só com emojis', 'Esperar o cliente insistir', 'Copiar e colar sem ler'], a: 1 },
+          { q: 'Repetir com suas palavras o que o cliente disse serve para:', o: ['Ganhar tempo', 'Encerrar o assunto', 'Confirmar que entendeu e mostrar empatia', 'Mostrar que você sabe mais', 'Evitar anotações'], a: 2 },
+          { q: 'Anotar os pontos principais do atendimento ajuda porque:', o: ['Enche o relatório', 'Dispensa o retorno ao cliente', 'Evita resolver o problema', 'O cliente não precisa repetir a história a cada atendente', 'Aumenta o preço'], a: 3 },
+          { q: 'O melhor atendimento é aquele que:', o: ['Resolve o problema já no primeiro contato, sempre que possível', 'Transfere o cliente para outro setor', 'Demora para conferir tudo', 'Responde só no fim do dia', 'Evita o cliente'], a: 0 },
+          { q: 'Depois de resolver o problema, o ideal é:', o: ['Esquecer o cliente', 'Cobrar um elogio', 'Arquivar sem registro', 'Mudar o prazo combinado', 'Voltar ao cliente para saber se ficou tudo certo'], a: 4 },
+          { q: 'O tom de voz e a postura no atendimento:', o: ['Não importam', 'Só importam por telefone', 'Só importam para gerentes', 'Substituem a solução do problema', 'Dizem tanto quanto as palavras'], a: 4 }
+        ] }
+    ];
+    const pctOf = (c) => Math.round(al.seen[c].reduce((a, b) => a + b, 0) / 3 * 100);
+    const fmt = (n) => Number(n).toFixed(1).replace('.', ',');
+    const PASS = 8;
+    const cur = CR[al.c];
+    const bestOf = (c) => al.best[c];
+    const approved = (c) => bestOf(c) !== null && bestOf(c) >= PASS;
+    const openStudy = (c, k) => toAl({ view: 'study', c: c, ch: k, seen: markSeen(c, k), msg: '' });
+    const openExam = (c) => { if (pctOf(c) < 100) { upd({ msg: 'Termine 100% da leitura para liberar a avaliação.' }); return; } toAl({ view: 'quiz', c: c, ans: Array(10).fill(-1), msg: '' }); };
+    const openCert = (c) => { if (!approved(c)) { upd({ msg: 'Tire pelo menos 8 na avaliação para solicitar o certificado.' }); return; } toAl({ view: 'cert', c: c, msg: '' }); };
+    const enrolled = CR.map((c, i) => {
+      const pc = pctOf(i); const b = bestOf(i);
+      const st = pc < 100 ? (pc === 0 ? 'Você ainda não começou' : 'Estudando: continue de onde parou') : (b === null ? 'Leitura concluída. Falta a avaliação' : (b >= PASS ? 'Aprovado com nota ' + fmt(b) : 'Nota ' + fmt(b) + ': refaça para chegar a 8'));
+      return { title: c.title, img: c.img, hours: c.hours, tag: c.kind === 'free' ? 'CURSO GRÁTIS' : 'CERTIFICADO INCLUSO', tagBg: c.kind === 'free' ? '#F5B83D' : '#D6EFE2', tagFg: c.kind === 'free' ? '#2A1D00' : '#0A3A2A', pct: pc, bar: Math.max(pc, 8) + '%', status: st, studyLabel: pc > 0 ? 'Continuar' : 'Estudar', study: () => openStudy(i, 0), exam: () => openExam(i), examOp: pc === 100 ? 1 : 0.45, cert: () => openCert(i), certOp: approved(i) ? 1 : 0.45 };
+    });
+    const tabs = cur.ch.map((t, k) => ({ label: (k + 1) + '. ' + t.t, bg: k === al.ch ? '#0B7A55' : '#fff', fg: k === al.ch ? '#fff' : '#0A1F1A', bd: k === al.ch ? '#0B7A55' : '#D7DFD3', pick: () => openStudy(al.c, k) }));
+    const paras = cur.ch[al.ch].p.map((t) => ({ text: t }));
+    const qrows = [];
+    cur.q.forEach((qq, qi) => {
+      qrows.push({ qDisp: 'block', oDisp: 'none', qText: (qi + 1) + '. ' + qq.q, letter: '', label: '', bg: '#fff', bd: '#fff', pick: () => {} });
+      qq.o.forEach((ot, oi) => { const on = al.ans[qi] === oi; qrows.push({ qDisp: 'none', oDisp: 'flex', qText: '', letter: 'ABCDE'.charAt(oi), label: ot, bg: on ? '#D6EFE2' : '#fff', bd: on ? '#0B7A55' : '#E3DFD2', pick: () => { const a = this.state.al.ans.slice(); a[qi] = oi; upd({ ans: a }); } }); });
+    });
+    const answered = al.ans.filter((x) => x >= 0).length;
+    const score = al.score;
+    const passedNow = score !== null && score >= PASS;
+    const free = cur.kind === 'free';
+    const printSel = al.ctype === 'print';
+    const needPay = free || printSel;
+    const paidNow = al.paid[al.c];
+    const certRows = CR.map((c, i) => ({ title: c.title, status: approved(i) ? 'Aprovado com nota ' + fmt(bestOf(i)) : 'Ainda não aprovado', label: al.paid[i] ? 'Ver certificado' : 'Solicitar', op: approved(i) ? 1 : 0.45, open: () => openCert(i) }));
+    const alNameV = (s.stuName || '').trim() || 'Aluno de exemplo';
+    const aluno = {
+      showAluno: s.page === 'aluno', alName: alNameV, alInitial: alNameV.charAt(0).toUpperCase(),
+      navBg1: (al.view === 'certs') ? '#fff' : '#E3F4EA', navFg1: '#0A1F1A', navBg2: (al.view === 'certs') ? '#E3F4EA' : '#fff', navFg2: '#0A1F1A',
+      alGoHome: () => toAl({ view: 'home', msg: '' }), alGoCerts: () => toAl({ view: 'certs', msg: '' }),
+      alLogout: () => { this.setState({ logged: false, page: 'home' }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60); },
+      showMsg: !!al.msg, alMsg: al.msg,
+      vHome: al.view === 'home', vStudy: al.view === 'study', vQuiz: al.view === 'quiz', vResult: al.view === 'result', vCert: al.view === 'cert', vCerts: al.view === 'certs',
+      enrolled: enrolled, tabs: tabs, paras: paras, qrows: qrows, certRows: certRows,
+      cTitle: cur.title, cHours: cur.hours, cPct: pctOf(al.c), cBar: Math.max(pctOf(al.c), 8) + '%', chTitle: (al.ch + 1) + '. ' + cur.ch[al.ch].t,
+      pdfDemo: () => upd({ msg: 'Na plataforma de verdade, este botão baixa o material do curso em PDF.' }),
+      prevCh: () => { if (al.ch > 0) openStudy(al.c, al.ch - 1); }, prevOp: al.ch > 0 ? 1 : 0.4,
+      nextCh: () => { if (al.ch < 2) openStudy(al.c, al.ch + 1); }, nextOp: al.ch < 2 ? 1 : 0.4,
+      goExam: () => openExam(al.c), examOpS: pctOf(al.c) === 100 ? 1 : 0.45,
+      backStudy: () => openStudy(al.c, al.ch),
+      answered: answered, quizPct: answered * 10, quizBar: Math.max(answered * 10, 6) + '%', quizMissing: answered === 10 ? 'Tudo respondido. Pode finalizar!' : 'Faltam ' + (10 - answered),
+      submitQuiz: () => { if (answered < 10) { upd({ msg: 'Responda as 10 questões para finalizar.' }); return; } let ok = 0; cur.q.forEach((qq, qi) => { if (al.ans[qi] === qq.a) ok++; }); const sc = ok; const bs = al.best.slice(); bs[al.c] = (bs[al.c] === null || sc > bs[al.c]) ? sc : bs[al.c]; toAl({ view: 'result', score: sc, best: bs, msg: '' }); },
+      scoreText: score === null ? '' : fmt(score), scoreColor: passedNow ? '#0B7A55' : '#B3261E',
+      resultTitle: passedNow ? 'Aprovado(a)!' : 'Quase lá',
+      resultText: passedNow ? 'Você atingiu a nota mínima de 8. Pode pedir o certificado agora ou refazer a avaliação para tentar uma nota maior.' : 'A nota mínima para pedir o certificado é 8. Reveja o conteúdo e tente de novo, quantas vezes quiser.',
+      passDisp: passedNow ? 'inline-block' : 'none', retryLabel: passedNow ? 'Refazer para subir a nota' : 'Tentar de novo',
+      retry: () => toAl({ view: 'quiz', ans: Array(10).fill(-1), msg: '' }),
+      toCert: () => openCert(al.c),
+      certIntro: paidNow ? 'Pronto! Seu certificado está liberado.' : (free ? 'Estudar e ser aprovado é de graça. Para receber o certificado, há uma taxa. Escolha como quer recebê-lo.' : 'O certificado digital já está incluso no seu curso. Se quiser, peça também a versão impressa.'),
+      certOpen: !paidNow, certPaid: paidNow, certPrint: paidNow && printSel,
+      dgBg: !printSel ? '#E3F4EA' : '#fff', dgBd: !printSel ? '#0B7A55' : '#E3DFD2', prBg: printSel ? '#E3F4EA' : '#fff', prBd: printSel ? '#0B7A55' : '#E3DFD2',
+      digitalPrice: free ? 'Taxa do certificado: R$ [INSERIR]' : 'Incluso no curso',
+      printPrice: 'Taxa: R$ [INSERIR] + frete: R$ [INSERIR]',
+      pickDigital: () => upd({ ctype: 'digital' }), pickPrint: () => upd({ ctype: 'print' }),
+      payLabel: needPay ? 'Pagar com Pix ou cartão' : 'Emitir certificado digital',
+      payNote: needPay ? 'Pagamento de demonstração: nada é cobrado.' : 'Sem custo para este curso.',
+      payNow: () => { const pd = al.paid.slice(); pd[al.c] = true; upd({ paid: pd, msg: needPay ? 'Demonstração: aqui abriria o pagamento por Pix ou cartão. Pedido marcado como pago.' : 'Certificado digital emitido.' }); },
+      bestText: al.best[al.c] === null ? '' : fmt(al.best[al.c]),
+      dlDemo: () => upd({ msg: 'Na plataforma de verdade, o PDF do certificado é baixado aqui.' }),
+      mailDemo: () => upd({ msg: 'Na plataforma de verdade, o certificado é enviado para o e-mail do aluno.' }),
+      showSignup: s.signup, loginTitle: s.signup ? 'Criar sua conta' : 'Bem-vindo à Área do Aluno', loginBtn: s.signup ? 'Criar conta' : 'Fazer login', signupToggle: s.signup ? 'Já tenho conta' : 'Criar nova conta',
+      toggleSignup: () => this.setState({ signup: !this.state.signup }),
+      onName: (e) => this.setState({ stuName: e.target.value }),
+      doLogin: () => { this.setState({ logged: true }); toAl({ view: 'home', msg: '' }); }
+    };
+    const catDefs = [['top','Mais procurados','M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z'],['todos','Todos os cursos','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['free','Cursos grátis','M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0'],['info','Informática','M4 5h16v11H4zM2 20h20'],['humano','Desenvolvimento humano','M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 100-6M21 20c0-2-1.5-3.5-4-4'],['adm','Administração','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],['artes','Artes','M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-5-4-11-8-11z'],['pos','Especializações EAD','M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5']];
+    const cats = catDefs.map((d) => {
+      const on = s.cat === d[0];
+      return { label: d[1], d: d[2], bg: on ? '#0B7A55' : '#fff', fg: on ? '#fff' : '#0A1F1A', border: on ? '#0B7A55' : '#E3DFD2', pick: () => this.setState({ cat: d[0], q: '' }) };
+    });
+    const jump = (id) => { setTimeout(() => { const el = document.getElementById(id); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); }, 80); };
+    const go = (cat, q2) => () => { this.setState({ page: 'home', cat: cat, q: q2 || '' }); jump('catalogo'); };
+    const goals = [
+      { d: 'M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z', bg: '#7CE8B0', title: 'Fechar horas complementares', text: 'Cursos curtos em vídeo para completar a carga que a faculdade pede.', pick: go('info') },
+      { d: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6', bg: '#F5B83D', title: 'Atualizar o currículo', text: 'Certificados em atendimento, liderança, comunicação e marketing.', pick: go('humano') },
+      { d: 'M4 20V10M10 20V4M16 20v-7M22 20H2', bg: '#D6EFE2', title: 'Crescer no trabalho', text: 'Gestão, qualidade, projetos e atendimento de excelência.', pick: go('adm') },
+      { d: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5', bg: '#FBE3D3', title: 'Fazer uma especialização', text: 'Trilhas de 560 a 800 horas em Direito e Saúde, 100% EAD.', pick: go('pos') }
+    ];
+    const steps = [
+      { n: '01', title: 'Escolha o curso', text: 'Busque pelo nome ou pelo seu objetivo.' },
+      { n: '02', title: 'Pague do seu jeito', text: 'Pix ou cartão (com parcelamento).' },
+      { n: '03', title: 'Estude quando puder', text: 'Acesso liberado na Área do Aluno, no celular ou no computador.' },
+      { n: '04', title: 'Gere o certificado', text: 'Concluiu 100%? O PDF sai na hora, com código de autenticidade.' }
+    ];
+    const num = (p) => { if (/gr[aá]tis/i.test(String(p))) return 0; const v = parseFloat(String(p).replace(/[^\d,]/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+    const money = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const byName = {}; all.forEach((c) => { byName[c.name] = { price: freeNames.indexOf(c.name) >= 0 ? 'Grátis' : c.price }; });
+    const cartItems = s.cart.map((n) => ({ name: n, price: (byName[n] || {}).price || '', remove: () => this.setState({ cart: s.cart.filter((x) => x !== n) }) }));
+    let total = 0, pend = 0;
+    cartItems.forEach((i) => { const v = num(i.price); if (v === null) pend++; else total += v; });
+    const dcourse = all.find((x) => x.name === s.detail);
+    const dsel = dcourse ? build(dcourse) : null;
+    const dEmpty = { name: '', tag: '', cover: '', icon: '', price: '', desc: '', content: [], audience: '', certNote: '', hours: '', level: '', btnText: '', btnBg: '#12B76A', btnFg: '#06231A', add: () => {} };
+    return {
+      showDetail: !!dsel && !s.cartOpen && !s.login, showLogin: s.login, d: dsel || dEmpty,
+      showCart: s.cartOpen, cartItems: cartItems, cartEmpty: cartItems.length === 0,
+      cartTotal: money(total), cartNote: pend ? pend + ' item(ns) sem valor definido ficam fora do total. Confirmamos no atendimento.' : 'Valores da loja atual. Pagamento pelo WhatsApp ou na plataforma, a definir.',
+      openCart: () => this.setState({ cartOpen: true, login: false, pop: false }),
+      togglePop: () => this.setState({ pop: !s.pop }),
+      tabCert: () => this.setState({ popTab: 'cert' }), tabCursos: () => this.setState({ popTab: 'cursos' }),
+      showPop: s.pop, pcBg: s.popTab === 'cert' ? '#FDEEE8' : '#C8380C', pcFg: s.popTab === 'cert' ? '#C8380C' : '#fff', puBg: s.popTab === 'cursos' ? '#C8380C' : '#FDEEE8', puFg: s.popTab === 'cursos' ? '#fff' : '#C8380C',
+      popText: s.popTab === 'cert' ? 'Leve vários certificados e pague menos. Acesse a página de promoção e veja o combo. Regra e valores: [INSERIR].' : 'Pacote de cursos: escolha vários cursos de uma vez e ganhe desconto. Regra e valores: [INSERIR].',
+      promoGo: () => { if (s.popTab === 'cert') { this.setState({ page: 'cert', pop: false }); setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); } else { this.setState({ page: 'home', cat: 'todos', q: '', pop: false }); setTimeout(() => { const el = document.getElementById('catalogo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); }, 80); } },
+      openLogin: () => { if (this.state.logged) { toAl({ view: 'home', msg: '' }); } else { this.setState({ login: true, cartOpen: false, detail: null }); } },
+      goFree: () => { this.setState({ page: 'home', cat: 'free', q: '' }); jump('catalogo'); },
+      goCert: () => { this.setState({ page: 'cert', cartOpen: false, detail: null, login: false }); setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); },
+      goTop: () => { this.setState({ page: 'home' }); setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); },
+      navCursos: () => { this.setState({ page: 'home' }); jump('catalogo'); },
+      navBusca: () => { this.setState({ page: 'home' }); jump('busca'); },
+      navBlog: () => { this.setState({ page: 'home' }); jump('blog'); },
+      navDuvidas: () => { this.setState({ page: 'home' }); jump('duvidas'); },
+      showHome: s.page === 'home', showCert: s.page === 'cert', ...aluno,
+      goAll: () => { this.setState({ page: 'home', cat: 'todos', q: '' }); jump('catalogo'); },
+      onBlogSearch: (e) => this.setState({ bq: e.target.value }), bq: s.bq,
+      words: ['Marketing','Digital','Liderança','Atendimento','Comunicação','Gestão','Qualidade','Projetos','Informática','Word','Office','PowerPoint','Redes','PHP','E-commerce','Recepcionista','Etiqueta','Fotografia','Saúde','Direito'].map((w) => ({ label: w, pick: () => { this.setState({ page: 'home', q: w, cat: 'todos' }); jump('catalogo'); } })),
+      topInfo: topOf(['Google ADS','Introdução ao PHP','Apresentações no PowerPoint']),
+      topAdm: topOf(['Gestão de Qualidade','Atendimento de Excelência','Controle de Projetos']),
+      topHum: topOf(['Liderança','Inteligência Emocional','Comunicação Interpessoal']),
+      closeAll: () => this.setState({ cartOpen: false, detail: null, login: false, pop: false }),
+      stop: (e) => e.stopPropagation(),
+      cartCount: s.cart.length, query: s.q, onSearch: (e) => this.setState({ q: e.target.value, cat: 'todos', sugOpen: true }),
+      toggleSound: () => { if (window.__vidSound) window.__vidSound(); },
+      showSug: sugList.length > 0, sugs: sugList,
+      uses: [
+        { d: 'M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z', title: 'Horas complementares', text: 'Comprove atividades complementares na faculdade. Confirme antes com a coordenação.' },
+        { d: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6', title: 'Currículo', text: 'Mostre habilidades e qualificações extras para recrutadores.' },
+        { d: 'M4 20V10M10 20V4M16 20v-7M22 20H2', title: 'Crescer no trabalho', text: 'Apresente novas competências ao pedir promoção ou aumento.' },
+        { d: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5', title: 'Educação continuada', text: 'Registre a sua participação em programas de aprendizado.' },
+        { d: 'M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z', title: 'Concursos públicos', text: 'Em alguns editais, vale como título. Depende de cada edital: confira o seu.' },
+        { d: 'M3 5h18v12H3zM8 21h8M12 17v4', title: 'Títulos para professores', text: 'Pode servir de comprovação em algumas redes. Confirme a regra da sua.' }
+      ],
+      perks: [
+        { title: 'Certificado digital e impresso', text: 'Em PDF na hora. A versão impressa, se a plataforma oferecer, chega em casa.' },
+        { title: 'Declaração de autenticidade', text: 'Um documento que confirma que o certificado é verdadeiro, útil para quem exige comprovação.' },
+        { title: 'E-books de apoio', text: 'Materiais para estudar e para montar um bom currículo.' },
+        { title: 'Carteirinha de estudante', text: 'Identificação do aluno disponível para baixar.' }
+      ],
+      ticker: ['Marketing Digital','Liderança','Google ADS','Inteligência Emocional','Gestão de Qualidade','Introdução ao PHP','Comunicação Assertiva','Fotografia Avançado','Direito Digital','Atendimento de Excelência'],
+      goals: goals, cats: cats, courses: courses, steps: steps, empty: courses.length === 0,
+      listTitle: { top: 'Mais procurados', todos: 'Todos os cursos', free: 'Cursos grátis', info: 'Informática', humano: 'Desenvolvimento humano', adm: 'Administração e negócios', artes: 'Artes e entretenimento', pos: 'Especializações EAD' }[s.cat] || 'Cursos',
+      resultText: courses.length + ' cursos nesta seleção. Preços reais da loja atual.' + (s.cat === 'free' ? ' Quais cursos serão grátis e o valor do certificado: [INSERIR], a definir com o Araújo.' : ''),
+      trust: [
+        { d: 'M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM9 8h6', title: '+240 cursos', text: 'livres, em várias áreas' },
+        { d: 'M5 4h14v12H5zM9 20l3-3 3 3M8 9h8M8 12h5', title: 'Certificado', text: 'em PDF, na hora' },
+        { d: 'M4 5h16v11H4zM2 20h20', title: '100% online', text: 'estude no seu ritmo' },
+        { d: 'M3 6h18v12H3zM3 10h18', title: 'Pix ou cartão', text: 'pague do seu jeito' },
+        { d: 'M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z', title: '7 dias', text: 'para cancelar' }
+      ],
+      posts: [
+        { img: '' + B.office, title: 'Como usar o certificado de curso livre nas horas complementares', text: 'Entenda o que a faculdade costuma pedir, como guardar o PDF e por que vale confirmar a regra com a coordenação antes de comprar.' },
+        { img: '' + B.word, title: '5 motivos para fazer um curso online', text: 'Estudar no seu horário, rever as aulas e ganhar certificado sem sair de casa: veja quando o curso online faz sentido para você.' },
+        { img: '' + B.customer, title: 'Atendimento ao cliente: o que quem contrata procura', text: 'Comunicação clara, calma com conflito e empatia contam pontos na entrevista. Veja como mostrar isso no currículo.' },
+        { img: '' + B.ads, title: 'Marketing digital para quem está começando', text: 'Por onde começar: redes sociais, anúncios e e-commerce, em passos curtos e sem termos difíceis.' }
+      ].filter((b) => !s.bq || b.title.toLowerCase().indexOf(s.bq.toLowerCase().trim()) >= 0),
+      postsSide: [
+        { img: '' + B.etiquette, title: 'Etiqueta profissional: a primeira impressão' },
+        { img: '' + B.mindmap, title: 'Mapas mentais para estudar melhor' },
+        { img: '' + B.leadership, title: 'Liderança: por onde começar' },
+        { img: '' + B.projects, title: 'Como organizar seus projetos' },
+        { img: '' + B.network, title: 'Redes: o básico que todo mundo usa' }
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
