@@ -84,6 +84,7 @@ section h2,section .card,#como section>div>div>div,details,.rv{animation:revealI
 }
 @media (prefers-reduced-motion: reduce){.slides,.dotA,.dotB,.dotC,.hd,.drift,.shine::after,section h2,section .card,details,.rv{animation:none !important}}
 @media (prefers-reduced-motion: reduce){.card{transition:none}.up1,.up2,.up3,.up4,.fl1,.fl2,.fl3,.cert,.track,.pulse,.glow,.pb{animation:none}}
+@media print { body * { visibility: hidden !important; } #decl-doc, #decl-doc * { visibility: visible !important; } #decl-doc { position: absolute !important; left: 0; top: 0; width: 100% !important; box-shadow: none !important; border-top: 8px solid #0B7A55 !important; } }
 </style>
 </helmet>
 <div style="width:100%;max-width:1440px;margin:0 auto;background:#F7F5EF">
@@ -747,6 +748,7 @@ section h2,section .card,#como section>div>div>div,details,.rv{animation:revealI
 </sc-for>
 </sc-if>
 
+<sc-if value="{{vDecl}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:10px;flex-wrap:wrap"><button onClick="{{declBack}}" style="background:#fff;border:1.5px solid #0A1F1A;color:#0A1F1A;font-weight:700;padding:10px 18px;border-radius:10px;font-size:14px">← Minhas matrículas</button><button onClick="{{declPrint}}" style="background:#0B7A55;color:#fff;border:0;font-weight:800;padding:11px 22px;border-radius:10px;font-size:15px">Imprimir ou salvar em PDF</button></div><div id="decl-doc" style="background:#fff;border:1px solid #E3DFD2;border-top:8px solid #0B7A55;border-radius:10px;padding:40px 44px;box-shadow:0 12px 30px rgba(10,31,26,.08);display:flex;flex-direction:column;gap:18px;color:#1E2E29;font-size:16px;line-height:1.75;position:relative;overflow:hidden"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:12px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" aria-label="Cursa Aí"><rect width="64" height="64" rx="16" fill="#12B76A"/><path d="M23 14H41A10 10 0 0 1 51 24V34A10 10 0 0 1 41 44H31L21 53V44H23A10 10 0 0 1 13 34V24A10 10 0 0 1 23 14Z" fill="#fff"/><path d="M24 30l6 6 11-12" fill="none" stroke="#0B7A55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="15" r="6.5" fill="#FDB022"/></svg><span style="font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:#0A3A2A">Cursa Aí</span></div><span style="font-size:13px;color:#6B7F78">Código {{declCode}}</span></div><h2 style="margin:6px 0 0;font-family:Georgia,serif;font-size:30px;letter-spacing:.06em;text-align:center;color:#0A3A2A">DECLARAÇÃO DE MATRÍCULA</h2><p style="margin:0;text-align:justify">Declaramos, para os devidos fins, que <strong>{{declName}}</strong>, CPF ***.456.789-**, está matriculado(a) no <strong>{{declTitle}}</strong>, curso livre na modalidade online, com carga horária de <strong>{{declHours}} horas</strong>, desde {{declSince}}. Situação do estudo: <strong>{{declStatus}}</strong>. Acesso ao material: até [INSERIR prazo de acesso].</p><p style="margin:0;text-align:justify;font-size:14px;color:#44605A">O curso é livre, sem reconhecimento do MEC, e não substitui graduação, curso técnico ou pós-graduação. A carga horária corresponde ao tempo estimado de estudo, com leitura, atividades e avaliação. Esta declaração comprova a matrícula e não equivale a certificado de conclusão.</p><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:14px"><span style="font-size:14px;color:#44605A">[INSERIR cidade], {{declDate}}</span><div style="text-align:center;min-width:240px"><div style="border-top:1px solid #0A1F1A;padding-top:6px;font-size:13px;line-height:1.4"><strong>[INSERIR nome do(a) pedagogo(a)]</strong><br>Coordenação pedagógica · [INSERIR registro]<br>[CONFIRMAR razão social e CNPJ]</div></div></div><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);font-family:'Sora',sans-serif;font-size:110px;font-weight:800;letter-spacing:.08em;color:rgba(214,60,40,.10);pointer-events:none">MODELO</span></div></sc-if>
 <sc-if value="{{vNormas}}" hint-placeholder-val="{{false}}">
 <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px">Termos e normas</h2>
 <div style="background:#FFF7DD;border:1px solid #F0DC9A;border-radius:12px;padding:12px 16px;font-size:14px;color:#5A4600;line-height:1.5">Modelo de regras para o nosso site. Antes de ir ao ar, o texto final precisa de revisão jurídica e dos dados reais da empresa.</div>
@@ -816,6 +818,7 @@ section h2,section .card,#como section>div>div>div,details,.rv{animation:revealI
 <div style="flex:1 1 240px;max-width:100%;align-self:flex-start;background:#fff;border:1px solid #E3DFD2;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px">
 <span style="font-size:13px;color:#6B7F78">Valor</span>
 <strong style="font-family:'Sora',sans-serif;font-size:34px">{{d.price}}</strong>
+<sc-if value="{{d.showHours}}" hint-placeholder-val="{{false}}"><div style="border-top:1px solid #E3DFD2;padding-top:12px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:14px;color:#0A1F1A">Escolha a carga horária</strong><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{d.hoursOpts}}" as="ho" hint-placeholder-count="3"><button onClick="{{ho.pick}}" style="background:{{ho.bg}};color:{{ho.fg}};border:1.5px solid #0B7A55;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;cursor:pointer">{{ho.label}}</button></sc-for></div><span style="font-size:12.5px;color:#6B7F78;line-height:1.45">{{d.hoursNote}}</span></div></sc-if>
 <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#44605A;border-top:1px solid #E3DFD2;padding-top:12px"><span>Carga horária: <strong style="color:#0A1F1A">{{d.hours}}</strong></span><span>Formato: <strong style="color:#0A1F1A">100% online</strong></span><span>Nível: <strong style="color:#0A1F1A">{{d.level}}</strong></span></div>
 <button class="btn" onClick="{{d.add}}" style="background:{{d.btnBg}};color:{{d.btnFg}};border:0;font-weight:700;padding:14px;border-radius:12px;font-size:16px">{{d.btnText}}</button>
 <button class="btn" onClick="{{openCart}}" style="background:#0A1F1A;color:#fff;border:0;font-weight:700;padding:13px;border-radius:12px;font-size:15px">Ver meu carrinho</button>
@@ -881,7 +884,7 @@ section h2,section .card,#como section>div>div>div,details,.rv{animation:revealI
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { page: 'home', cat: 'top', q: '', bq: '', cart: [], detail: null, cartOpen: false, login: false, signup: false, logged: false, stuName: '', al: { view: 'home', c: 0, ch: 0, seen: [Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),[0,0,0]], ans: Array(10).fill(-1), score: null, best: Array(13).fill(null), paid: Array(13).fill(false), ctype: 'digital', msg: '' }, sugOpen: false, pop: false, popTab: 'cert', lg: '', regQ: '', regRes: '', cvName: '', cvC: 0 };
+    this.state = { page: 'home', cat: 'top', q: '', bq: '', cart: [], detail: null, cartOpen: false, login: false, signup: false, logged: false, stuName: '', al: { view: 'home', c: 0, ch: 0, seen: [Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),[0,0,0]], ans: Array(10).fill(-1), score: null, best: Array(13).fill(null), paid: Array(13).fill(false), ctype: 'digital', msg: '' }, sugOpen: false, pop: false, popTab: 'cert', lg: '', regQ: '', regRes: '', cvName: '', cvC: 0, hsel: {} };
     try { const vq = new URLSearchParams(window.location.search).get('validar'); if (vq) { this.state.lg = 'val'; this.state.regQ = vq; this.state.regRes = vq.toUpperCase() === 'CA-DEMO-0001' ? 'Registro válido (exemplo de demonstração): certificado de Educação Inclusiva: Fundamentos, 10 horas.' : 'Registro não encontrado. Confira o número e tente de novo.'; } } catch (e) {}
     if (typeof window !== 'undefined' && !window.__vidAuto) {
       window.__vidAuto = true;
@@ -945,6 +948,8 @@ class Component extends DCLogic {
       const inCart = s.cart.indexOf(c.name) >= 0;
       const free = freeNames.indexOf(c.name) >= 0;
       const l = look[c.cat];
+      const hOpts = c.cat === 'pos' ? [] : (free ? [10, 20, 30] : [40, 60, 80]);
+      const hCur = hOpts.length ? ((s.hsel && s.hsel[c.name]) || hOpts[0]) : 0;
       const covers = {
         info: 'linear-gradient(135deg,#0B3B2A,#12B76A)',
         humano: 'linear-gradient(135deg,#6B3300,#E08A00)',
@@ -977,7 +982,9 @@ class Component extends DCLogic {
         priceNote: free ? 'Certificado opcional: R$ 39,90' : '',
         cover2: covers[c.cat].replace('135deg', '315deg'),
         open: () => this.setState({ detail: c.name, cartOpen: false }),
-        hours: c.hoursTxt || (c.meta && /hora/.test(c.meta) ? c.meta.split(' · ')[0] : '[INSERIR carga horária]'),
+        hoursOpts: hOpts.map((hh) => ({ label: hh + ' h', bg: hh === hCur ? '#0B7A55' : '#fff', fg: hh === hCur ? '#fff' : '#0A1F1A', pick: () => this.setState({ hsel: Object.assign({}, this.state.hsel, { [c.name]: hh }) }) })), showHours: hOpts.length > 0,
+        hoursNote: free ? 'Todo o estudo é grátis, em qualquer carga horária. O certificado (opcional) mostra a carga que você escolher.' : 'O certificado digital já vem incluso e mostra a carga horária escolhida. O valor é o mesmo.',
+        hours: hCur ? hCur + ' horas' : (c.hoursTxt || (c.meta && /hora/.test(c.meta) ? c.meta.split(' · ')[0] : '[INSERIR carga horária]')),
         level: c.level || 'Curso livre (básico)',
         desc: c.desc || (c.cat === 'pos' ? 'Especialização EAD com material completo, simulados e atividades avaliativas. Instituição certificadora e ementa completa: [INSERIR].' : 'Curso livre de qualificação profissional, 100% online, em material de leitura. Descrição completa do curso: [INSERIR].'),
         content: c.content || ['[INSERIR conteúdo programático do curso]'],
@@ -1048,11 +1055,11 @@ class Component extends DCLogic {
     const enrolled = CR.map((c, i) => {
       const pc = pctOf(i); const b = bestOf(i);
       const st = pc < 100 ? (pc === 0 ? 'Você ainda não começou' : 'Estudando: continue de onde parou') : (b === null ? 'Leitura concluída. Falta a avaliação' : (b >= PASS ? 'Aprovado com nota ' + fmt(b) : 'Nota ' + fmt(b) + ': refaça para chegar a 6'));
-      return { since: c.since, grade: b === null ? '-' : fmt(b), decl: () => upd({ msg: 'Na plataforma de verdade, aqui abre a declaração de matrícula em PDF.' }), examLabel: b === null ? 'Fazer avaliação' : 'Ver avaliação', title: c.title, img: c.img, hours: c.hours, tag: c.kind === 'free' ? 'CURSO GRÁTIS' : 'CERTIFICADO INCLUSO', tagBg: c.kind === 'free' ? '#F5B83D' : '#D6EFE2', tagFg: c.kind === 'free' ? '#2A1D00' : '#0A3A2A', pct: pc, bar: Math.max(pc, 8) + '%', status: st, studyLabel: pc > 0 ? 'Continuar' : 'Estudar', study: () => openStudy(i, 0), exam: () => openExam(i), examOp: pc === 100 ? 1 : 0.45, cert: () => openCert(i), certOp: approved(i) ? 1 : 0.45 };
+      return { since: c.since, grade: b === null ? '-' : fmt(b), decl: () => toAl({ view: 'decl', c: i, msg: '' }), examLabel: b === null ? 'Fazer avaliação' : 'Ver avaliação', title: c.title, img: c.img, hours: c.hours, tag: c.kind === 'free' ? 'CURSO GRÁTIS' : 'CERTIFICADO INCLUSO', tagBg: c.kind === 'free' ? '#F5B83D' : '#D6EFE2', tagFg: c.kind === 'free' ? '#2A1D00' : '#0A3A2A', pct: pc, bar: Math.max(pc, 8) + '%', status: st, studyLabel: pc > 0 ? 'Continuar' : 'Estudar', study: () => openStudy(i, 0), exam: () => openExam(i), examOp: pc === 100 ? 1 : 0.45, cert: () => openCert(i), certOp: approved(i) ? 1 : 0.45 };
     });
     const tabs = cur.ch.map((t, k) => ({ label: (k + 1) + '. ' + t.t, idx: k, sel: k === al.ch, pick: () => openStudy(al.c, k) }));
     const navDefs = [['home', 'Minhas matrículas'], ['dados', 'Dados pessoais'], ['certs', 'Meus certificados'], ['sol', 'Minhas solicitações'], ['cred', 'Meus créditos'], ['cart', 'Carteira estudantil'], ['ebooks', 'Meus e-books'], ['normas', 'Termos e normas']];
-    const navGroup = (v) => v === 'home' ? ['home', 'study', 'quiz', 'result'] : v === 'certs' ? ['certs', 'cert'] : [v];
+    const navGroup = (v) => v === 'home' ? ['home', 'study', 'quiz', 'result', 'decl'] : v === 'certs' ? ['certs', 'cert'] : [v];
     const navItems = navDefs.map((d) => ({ label: d[1], bg: navGroup(d[0]).indexOf(al.view) >= 0 ? '#E3F4EA' : '#fff', pick: () => toAl({ view: d[0], msg: '' }) }));
     const solData = [
       { date: '16/01/2026', status: 'Aguardando pagamento', cor: '#B88A12', items: 'Certificado do ' + CR[0].title + ', R$ 39,90', total: 'R$ 39,90', act: () => upd({ msg: 'Demonstração: aqui abriria o pagamento por Pix ou cartão.' }), actDisp: 'inline-block', actLabel: 'Pagar agora' },
@@ -1086,7 +1093,8 @@ class Component extends DCLogic {
       alGoHome: () => toAl({ view: 'home', msg: '' }), alGoCerts: () => toAl({ view: 'certs', msg: '' }),
       alLogout: () => { this.setState({ logged: false, page: 'home' }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60); },
       showMsg: !!al.msg, alMsg: al.msg,
-      navItems: navItems, vDados: al.view === 'dados', vSol: al.view === 'sol', vCred: al.view === 'cred', vCart: al.view === 'cart', vEbooks: al.view === 'ebooks', vNormas: al.view === 'normas',
+      navItems: navItems, vDecl: al.view === 'decl', declName: alNameV.toUpperCase(), declTitle: cur.title, declHours: cur.hours, declSince: cur.since, declStatus: pctOf(al.c) >= 100 ? 'leitura concluída' : 'em andamento', declCode: 'DM-' + new Date().getFullYear() + '-' + String(1000 + al.c * 7),
+      declDate: new Date().toLocaleDateString('pt-BR'), declBack: () => toAl({ view: 'home', msg: '' }), declPrint: () => window.print(), vDados: al.view === 'dados', vSol: al.view === 'sol', vCred: al.view === 'cred', vCart: al.view === 'cart', vEbooks: al.view === 'ebooks', vNormas: al.view === 'normas',
       solRows: solData, ebooks: ebooks,
       studyNote: cur.kind === 'free' ? 'Todo o material de estudo deste curso é gratuito. Se quiser a versão em e-book para imprimir, o valor é R$ [INSERIR].' : 'Material completo do curso. O certificado digital já está incluso.',
       onChSel: (e) => openStudy(al.c, parseInt(e.target.value, 10) || 0),
@@ -1154,7 +1162,7 @@ class Component extends DCLogic {
     cartItems.forEach((i) => { const v = num(i.price); if (v === null) pend++; else total += v; });
     const dcourse = all.find((x) => x.name === s.detail);
     const dsel = dcourse ? build(dcourse) : null;
-    const dEmpty = { name: '', tag: '', cover: '', icon: '', price: '', desc: '', content: [], audience: '', certNote: '', hours: '', level: '', btnText: '', btnBg: '#12B76A', btnFg: '#06231A', add: () => {} };
+    const dEmpty = { hoursOpts: [], showHours: false, hoursNote: '', name: '', tag: '', cover: '', icon: '', price: '', desc: '', content: [], audience: '', certNote: '', hours: '', level: '', btnText: '', btnBg: '#12B76A', btnFg: '#06231A', add: () => {} };
     return {
       showDetail: !!dsel && !s.cartOpen && !s.login, showLogin: s.login, d: dsel || dEmpty,
       showCart: s.cartOpen, cartItems: cartItems, cartEmpty: cartItems.length === 0,
