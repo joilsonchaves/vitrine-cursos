@@ -1000,7 +1000,7 @@ class Component extends DCLogic {
         hours: hCur ? hCur + ' horas' : (c.hoursTxt || (c.meta && /hora/.test(c.meta) ? c.meta.split(' · ')[0] : '[INSERIR carga horária]')),
         level: c.level || 'Curso livre (básico)',
         desc: c.desc || (c.cat === 'pos' ? 'Especialização EAD com material completo, simulados e atividades avaliativas. Instituição certificadora e ementa completa: [INSERIR].' : 'Curso livre de qualificação profissional, 100% online, em material de leitura. Descrição completa do curso: [INSERIR].'),
-        content: c.content || ['[INSERIR conteúdo programático do curso]'],
+        content: c.content || ['Os assuntos e a lista de apostilas deste curso estão sendo preparados. Fale com a gente no WhatsApp para receber o resumo antes de comprar.'],
         audience: c.cat === 'pos' ? 'Para quem tem graduação e busca aprofundar-se em ' + l.tag.toLowerCase() + '. Confirme os requisitos de matrícula: [INSERIR].' : 'Para quem busca qualificação e atualização profissional em ' + l.tag.toLowerCase() + ', quer reforçar o currículo ou fechar horas complementares (confirme a regra da sua faculdade).',
         certNote: c.cat === 'pos' ? 'Instituição certificadora e validade: [INSERIR, confirmar por escrito].' : 'Curso livre, sem reconhecimento do MEC.',
         photo: photoFor(c.name),
