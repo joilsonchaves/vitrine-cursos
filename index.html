@@ -1081,7 +1081,7 @@ class Component extends DCLogic {
     const navGroup = (v) => v === 'home' ? ['home', 'study', 'quiz', 'result', 'decl'] : v === 'certs' ? ['certs', 'cert'] : [v];
     const navItems = navDefs.map((d) => ({ label: d[1], bg: navGroup(d[0]).indexOf(al.view) >= 0 ? '#E3F4EA' : '#fff', pick: () => toAl({ view: d[0], msg: '' }) }));
     const solData = [
-      { date: '16/01/2026', status: 'Aguardando pagamento', cor: '#B88A12', items: 'Certificado do ' + CR[0].title + ', R$ 39,90', total: 'R$ 39,90', act: () => upd({ msg: 'Demonstração: aqui abriria o pagamento por Pix ou cartão.' }), actDisp: 'inline-block', actLabel: 'Pagar agora' },
+      { date: '16/01/2026', status: 'Aguardando pagamento', cor: '#B88A12', items: 'Certificado do ' + CR[0].title + ', R$ 39,90', total: 'R$ 39,90', act: () => upd({ msg: 'Demonstração: aqui abriria o pagamento por Pix.' }), actDisp: 'inline-block', actLabel: 'Pagar agora' },
       { date: '28/12/2025', status: 'Pagamento confirmado', cor: '#0B7A55', items: 'Certificado do ' + CR[CR.length - 1].title + ', incluso no curso', total: 'R$ 0,00', act: () => {}, actDisp: 'none', actLabel: '' },
       { date: '27/12/2025', status: 'Pagamento cancelado', cor: '#B3261E', items: 'Certificado do ' + CR[0].title + ', R$ 39,90', total: 'R$ 39,90', act: () => upd({ msg: 'Demonstração: aqui você refaria o pedido.' }), actDisp: 'inline-block', actLabel: 'Refazer pedido' }
     ];
@@ -1143,9 +1143,9 @@ class Component extends DCLogic {
       digitalPrice: free ? 'Taxa do certificado: R$ 39,90' : 'Incluso no curso',
       printPrice: 'Taxa: R$ 72,90 (envio a confirmar)',
       pickDigital: () => upd({ ctype: 'digital' }), pickPrint: () => upd({ ctype: 'print' }),
-      payLabel: needPay ? 'Pagar com Pix ou cartão' : 'Emitir certificado digital',
+      payLabel: needPay ? 'Pagar com Pix' : 'Emitir certificado digital',
       payNote: needPay ? 'Pagamento de demonstração: nada é cobrado.' : 'Sem custo para este curso.',
-      payNow: () => { const pd = al.paid.slice(); pd[al.c] = true; upd({ paid: pd, msg: needPay ? 'Demonstração: aqui abriria o pagamento por Pix ou cartão. Pedido marcado como pago.' : 'Certificado digital emitido.' }); },
+      payNow: () => { const pd = al.paid.slice(); pd[al.c] = true; upd({ paid: pd, msg: needPay ? 'Demonstração: aqui abriria o pagamento por Pix. Pedido marcado como pago.' : 'Certificado digital emitido.' }); },
       bestText: al.best[al.c] === null ? '' : fmt(al.best[al.c]),
       dlDemo: () => upd({ msg: 'Na plataforma de verdade, o PDF do certificado é baixado aqui.' }),
       mailDemo: () => upd({ msg: 'Na plataforma de verdade, o certificado é enviado para o e-mail do aluno.' }),
@@ -1168,7 +1168,7 @@ class Component extends DCLogic {
     ];
     const steps = [
       { n: '01', title: 'Escolha o curso', text: 'Busque pelo nome ou pelo seu objetivo.' },
-      { n: '02', title: 'Estude de graça', text: 'Nos cursos grátis, você lê o material sem pagar. Nos completos, Pix ou cartão.' },
+      { n: '02', title: 'Estude de graça', text: 'Nos cursos grátis, você lê o material sem pagar. Nos completos, Pix.' },
       { n: '03', title: 'Faça a avaliação', text: '10 questões de múltipla escolha. Nota mínima 6.' },
       { n: '04', title: 'Peça o certificado', text: 'Digital em PDF ou impresso, com código para conferir a autenticidade.' }
     ];
@@ -1247,7 +1247,7 @@ class Component extends DCLogic {
         { d: 'M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM9 8h6', title: '+240 cursos', text: 'livres, em várias áreas' },
         { d: 'M5 4h14v12H5zM9 20l3-3 3 3M8 9h8M8 12h5', title: 'Certificado', text: 'em PDF, na hora' },
         { d: 'M4 5h16v11H4zM2 20h20', title: '100% online', text: 'estude no seu ritmo' },
-        { d: 'M3 6h18v12H3zM3 10h18', title: 'Pix ou cartão', text: 'pague do seu jeito' },
+        { d: 'M3 6h18v12H3zM3 10h18', title: 'Pagamento por Pix', text: 'cartão em breve' },
         { d: 'M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z', title: '7 dias', text: 'para cancelar' }
       ],
       posts: [
