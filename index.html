@@ -153,9 +153,9 @@ section h2,section .card,#como section>div>div>div,details,.rv{animation:revealI
 <div style="font-size:20px;font-weight:800;margin-top:2px">R$ 79,80</div>
 </div>
 <div class="fl3" style="position:absolute;right:0;top:496px;background:#0A1F1A;border:1px solid #1E5A3C;color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px rgba(0,0,0,.35)">
-<div style="font-size:12px;font-weight:700;color:#7CE8B0">ESPECIALIZAÇÃO EAD</div>
-<div style="font-size:15px;font-weight:600;max-width:190px;line-height:1.25">Atendimento na Unidade Básica de Saúde</div>
-<div style="font-size:13px;color:#9FB8AE;margin-top:2px">800h · R$ 1.799</div>
+<div style="font-size:12px;font-weight:700;color:#7CE8B0">CURSO GRÁTIS</div>
+<div style="font-size:15px;font-weight:600;max-width:190px;line-height:1.25">Primeiro Emprego e Currículo</div>
+<div style="font-size:13px;color:#9FB8AE;margin-top:2px">10h · estudo grátis</div>
 </div>
 </div>
 </div>
@@ -362,7 +362,7 @@ section h2,section .card,#como section>div>div>div,details,.rv{animation:revealI
 </section>
 
 <section style="padding:0 48px 72px;max-width:1200px;margin:0 auto">
-<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Curso grátis, curso completo ou especialização? Entenda a diferença</h2>
+<h2 style="font-size:clamp(28px,3vw,38px);font-weight:800">Curso grátis ou curso completo? Entenda a diferença</h2>
 <p style="margin:10px 0 28px;font-size:17px;color:#44605A">Clareza antes da compra evita frustração depois.</p>
 <div style="display:flex;flex-wrap:wrap;gap:18px">
 <div style="flex:1 1 360px;background:#fff;border:1px solid #E3DFD2;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px">
@@ -372,13 +372,8 @@ section h2,section .card,#como section>div>div>div,details,.rv{animation:revealI
 </div>
 <div style="flex:1 1 360px;background:#fff;border:1px solid #E3DFD2;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px">
 <strong style="font-family:'Sora',sans-serif;font-size:22px">Curso completo</strong>
-<span style="font-size:15px;line-height:1.6;color:#44605A">Carga horária de 60, 70 ou 80 horas, com material mais extenso e atividades. Você paga o curso e o certificado digital já vem incluso, sem taxa extra.</span>
+<span style="font-size:15px;line-height:1.6;color:#44605A">Carga horária de 40, 60 ou 80 horas, com material mais extenso e atividades. Você paga o curso e o certificado digital já vem incluso, sem taxa extra.</span>
 <strong style="color:#0B7A55">Lançamento: R$ 79,80 · depois R$ 199,80</strong>
-</div>
-<div style="flex:1 1 360px;background:#fff;border:1px solid #E3DFD2;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px">
-<strong style="font-family:'Sora',sans-serif;font-size:22px">Especialização EAD</strong>
-<span style="font-size:15px;line-height:1.6;color:#44605A">Carga horária maior (560 a 800 horas), material completo, atividades e avaliações, e 12 meses de acesso. Antes de contratar, confira por escrito qual instituição certifica e que validade o certificado tem.</span>
-<strong style="color:#0B7A55">Ex.: R$ 1.799 (Atendimento em UBS, 800h)</strong>
 </div>
 </div>
 </section>
@@ -931,9 +926,7 @@ class Component extends DCLogic {
       mk('humano', ['Recepcionista','Liderança','Operador de Caixa','Comunicação Interpessoal','Sucesso Profissional','Inteligência Emocional','Etiqueta à Mesa','Etiqueta Social','Como Conhecer o Cliente','Telefonista','Gestão em Call Center','Gestão de Conflitos'], 'R$ 79,80'),
       mk('adm', ['Construção Civil','Gestão de Qualidade','Mapas Mentais','Excelência ao Cliente','Almoxarifado','Apresentação de Sucesso','Arquivologia','Introdução à NR5','Atendimento de Excelência','Comunicação Assertiva','Conflito com o Cliente','Controle de Projetos'], 'R$ 79,80'),
       [{ name: '4 P\u2019s do Marketing', cat: 'adm', price: 'R$ 79,80', meta: '40 horas' }, { name: '8 P\u2019s do Marketing', cat: 'adm', price: 'R$ 79,80', meta: '40 horas' }],
-      mk('artes', ['Animação e Lazer','Básico Découpage','Ludicidade e Fantoches','Fotografia Avançado'], 'R$ 79,80'),
-      [{ name: 'Especialização em Atendimento na Unidade Básica de Saúde', cat: 'pos', price: 'R$ 1.799,00', meta: '800 horas · 12 meses', hoursTxt: '800 horas', access: '12 meses de acesso', desc: 'Prepara para atuar nas UBS, em qualquer especialidade da saúde ou na equipe técnico-administrativa. Público-alvo: quem é graduado em qualquer área. Conteúdo feito por mestres, doutores e especialistas, com material de estudo, trilha de aprendizagem, e-books, slides, simulados e atividades avaliativas.', content: ['Introdução à EAD','Pensamento científico','Farmácia clínica e atenção farmacêutica','Regulação, controle, avaliação e auditoria em saúde','Organização da atenção básica: saúde da mulher, da criança e do adolescente','Organização da atenção básica: saúde do homem, adulto e idoso','Gerenciamento de perigos e riscos à saúde (GPRS)','Controle e prevenção de infecção hospitalar','Política de saúde','Educação das relações étnico-raciais'], level: 'Especialização EAD (confirmar certificação)' }],
-      mk('pos', ['Especialização em Arbitragem e Mediação','Especialização em Compliance','Especialização em Direito Administrativo','Especialização em Direito Aduaneiro','Especialização em Direito Ambiental','Especialização em Direito Civil e Processual','Especialização em Direito Contratual','Especialização em Direito de Família e Sucessões','Especialização em Direito Digital','Especialização em Direito do Trabalho','Especialização em Direito dos Novos Negócios','Especialização em Direito Educacional'], 'Consulte').map((x) => ({ ...x, meta: '560 horas' }))
+      mk('artes', ['Animação e Lazer','Básico Découpage','Ludicidade e Fantoches','Fotografia Avançado'], 'R$ 79,80')
     );
     const look = {
       info: { tag: 'INFORMÁTICA', bg: '#12301F', fg: '#7CE8B0' },
@@ -1162,7 +1155,7 @@ class Component extends DCLogic {
       onName: (e) => this.setState({ stuName: e.target.value }),
       doLogin: () => { this.setState({ logged: true }); toAl({ view: 'home', msg: '' }); }
     };
-    const catDefs = [['top','Mais procurados','M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z'],['todos','Todos os cursos','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['free','Cursos grátis','M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0'],['info','Informática','M4 5h16v11H4zM2 20h20'],['humano','Desenvolvimento humano','M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 100-6M21 20c0-2-1.5-3.5-4-4'],['adm','Administração','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],['artes','Artes','M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-5-4-11-8-11z'],['pos','Especializações EAD','M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5']];
+    const catDefs = [['top','Mais procurados','M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z'],['todos','Todos os cursos','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['free','Cursos grátis','M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0'],['info','Informática','M4 5h16v11H4zM2 20h20'],['humano','Desenvolvimento humano','M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 100-6M21 20c0-2-1.5-3.5-4-4'],['adm','Administração','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],['artes','Artes','M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-5-4-11-8-11z']];
     const cats = catDefs.map((d) => {
       const on = s.cat === d[0];
       return { label: d[1], d: d[2], bg: on ? '#0B7A55' : '#fff', fg: on ? '#fff' : '#0A1F1A', border: on ? '#0B7A55' : '#E3DFD2', pick: () => this.setState({ cat: d[0], q: '' }) };
@@ -1172,8 +1165,7 @@ class Component extends DCLogic {
     const goals = [
       { d: 'M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z', bg: '#7CE8B0', title: 'Fechar horas complementares', text: 'Cursos curtos em texto para completar a carga que a faculdade pede.', pick: go('info') },
       { d: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6', bg: '#F5B83D', title: 'Atualizar o currículo', text: 'Certificados em atendimento, liderança, comunicação e marketing.', pick: go('humano') },
-      { d: 'M4 20V10M10 20V4M16 20v-7M22 20H2', bg: '#D6EFE2', title: 'Crescer no trabalho', text: 'Gestão, qualidade, projetos e atendimento de excelência.', pick: go('adm') },
-      { d: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5', bg: '#FBE3D3', title: 'Fazer uma especialização', text: 'Trilhas de 560 a 800 horas em Direito e Saúde, 100% EAD.', pick: go('pos') }
+      { d: 'M4 20V10M10 20V4M16 20v-7M22 20H2', bg: '#D6EFE2', title: 'Crescer no trabalho', text: 'Gestão, qualidade, projetos e atendimento de excelência.', pick: go('adm') }
     ];
     const steps = [
       { n: '01', title: 'Escolha o curso', text: 'Busque pelo nome ou pelo seu objetivo.' },
@@ -1212,7 +1204,7 @@ class Component extends DCLogic {
       showHome: s.page === 'home', showCert: s.page === 'cert', ...aluno,
       goAll: () => { this.setState({ page: 'home', cat: 'todos', q: '' }); jump('catalogo'); },
       onBlogSearch: (e) => this.setState({ bq: e.target.value }), bq: s.bq,
-      words: ['Marketing','Digital','Liderança','Atendimento','Comunicação','Gestão','Qualidade','Projetos','Informática','Word','Office','PowerPoint','Redes','PHP','E-commerce','Recepcionista','Etiqueta','Fotografia','Saúde','Direito'].map((w) => ({ label: w, pick: () => { this.setState({ page: 'home', q: w, cat: 'todos' }); jump('catalogo'); } })),
+      words: ['Marketing','Digital','Liderança','Atendimento','Comunicação','Gestão','Qualidade','Projetos','Informática','Word','Office','PowerPoint','Redes','PHP','E-commerce','Recepcionista','Etiqueta','Fotografia'].map((w) => ({ label: w, pick: () => { this.setState({ page: 'home', q: w, cat: 'todos' }); jump('catalogo'); } })),
       topInfo: topOf(['Google ADS','Introdução ao PHP','Apresentações no PowerPoint']),
       topAdm: topOf(['Gestão de Qualidade','Atendimento de Excelência','Controle de Projetos']),
       topHum: topOf(['Liderança','Inteligência Emocional','Comunicação Interpessoal']),
@@ -1248,10 +1240,10 @@ class Component extends DCLogic {
         { title: 'E-books de apoio', text: 'Materiais para estudar e para montar um bom currículo.' },
         { title: 'Carteirinha de estudante', text: 'Identificação do aluno disponível para baixar.' }
       ],
-      ticker: ['Marketing Digital','Liderança','Google ADS','Inteligência Emocional','Gestão de Qualidade','Introdução ao PHP','Comunicação Assertiva','Fotografia Avançado','Direito Digital','Atendimento de Excelência'],
+      ticker: ['Marketing Digital','Liderança','Google ADS','Inteligência Emocional','Gestão de Qualidade','Introdução ao PHP','Comunicação Assertiva','Fotografia Avançado','Atendimento de Excelência'],
       goals: goals, cats: cats, courses: courses, steps: steps, empty: courses.length === 0,
-      listTitle: { top: 'Mais procurados', todos: 'Todos os cursos', free: 'Cursos grátis', info: 'Informática', humano: 'Desenvolvimento humano', adm: 'Administração e negócios', artes: 'Artes e entretenimento', pos: 'Especializações EAD' }[s.cat] || 'Cursos',
-      resultText: courses.length + ' cursos nesta seleção. Promoção de lançamento: R$ 79,80 nos cursos completos.' + (s.cat === 'free' ? ' Quais cursos serão grátis e o valor do certificado: [INSERIR], a definir com o Araújo.' : ''),
+      listTitle: { top: 'Mais procurados', todos: 'Todos os cursos', free: 'Cursos grátis', info: 'Informática', humano: 'Desenvolvimento humano', adm: 'Administração e negócios', artes: 'Artes e entretenimento' }[s.cat] || 'Cursos',
+      resultText: courses.length + ' cursos nesta seleção. Promoção de lançamento: R$ 79,80 nos cursos completos.' + (s.cat === 'free' ? ' O estudo é grátis; o certificado é opcional.' : ''),
       trust: [
         { d: 'M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM9 8h6', title: '+240 cursos', text: 'livres, em várias áreas' },
         { d: 'M5 4h14v12H5zM9 20l3-3 3 3M8 9h8M8 12h5', title: 'Certificado', text: 'em PDF, na hora' },
