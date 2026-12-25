@@ -631,7 +631,7 @@ section[data-sem-depo]{display:none !important}
 </div>
 <div style="margin-top:22px;background:#F1F5F0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:600;color:#0A3A2A">Leia todo o material com atenção. Ao final, há uma avaliação de múltipla escolha com 10 questões. A nota mínima para pedir o certificado é 6. Se precisar, você pode refazer a avaliação: duas novas tentativas na hora e, depois disso, uma nova tentativa após 24 horas.</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
-<button class="btn" onClick="{{pdfDemo}}" style="background:#fff;border:1.5px solid #0B7A55;color:#0B7A55;font-weight:700;padding:12px 20px;border-radius:10px;font-size:15px">Ler em PDF</button>
+<button class="btn" onClick="{{pdfDemo}}" style="background:#fff;border:1.5px solid #0B7A55;color:#0B7A55;font-weight:700;padding:12px 20px;border-radius:10px;font-size:15px">Baixar PDF / Imprimir</button>
 <button class="btn" onClick="{{firstCh}}" style="opacity:{{prevOp}};background:#E3E8E0;color:#0A1F1A;border:0;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px">« Primeiro</button>
 <button class="btn" onClick="{{prevCh}}" style="opacity:{{prevOp}};background:#E3E8E0;color:#0A1F1A;border:0;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px">‹ Anterior</button>
 <button class="btn" onClick="{{nextCh}}" style="opacity:{{nextOp}};background:#0B7A55;color:#fff;border:0;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px">Próximo ›</button>
@@ -1138,7 +1138,7 @@ class Component extends DCLogic {
       navItems: navItems, vDecl: al.view === 'decl', declName: alNameV.toUpperCase(), declTitle: cur.title, declHours: cur.hours, declSince: cur.since, declStatus: pctOf(al.c) >= 100 ? 'leitura concluída' : 'em andamento', declCode: 'DM-' + new Date().getFullYear() + '-' + String(1000 + al.c * 7),
       declDate: new Date().toLocaleDateString('pt-BR'), declBack: () => toAl({ view: 'home', msg: '' }), declPrint: () => window.print(), vDados: al.view === 'dados', vSol: al.view === 'sol', vCred: al.view === 'cred', vCart: al.view === 'cart', vEbooks: al.view === 'ebooks', vNormas: al.view === 'normas',
       solRows: solData, ebooks: ebooks,
-      studyNote: cur.kind === 'free' ? 'Todo o material de estudo deste curso é gratuito. Se quiser a versão em e-book para imprimir, o valor é a definir.' : 'Material completo do curso. O certificado digital já está incluso.',
+      studyNote: cur.kind === 'free' ? 'Todo o material de estudo deste curso é gratuito. Você também pode baixar ou imprimir o material em PDF.' : 'Material completo do curso. O certificado digital já está incluso.',
       onChSel: (e) => openStudy(al.c, parseInt(e.target.value, 10) || 0),
       firstCh: () => { if (al.ch > 0) openStudy(al.c, 0); },
       saveDados: () => upd({ msg: 'Dados salvos (demonstração).' }),
@@ -1147,7 +1147,16 @@ class Component extends DCLogic {
       vHome: al.view === 'home', vStudy: al.view === 'study', vQuiz: al.view === 'quiz', vResult: al.view === 'result', vCert: al.view === 'cert', vCerts: al.view === 'certs',
       enrolled: enrolled, tabs: tabs, paras: paras, qrows: qrows, certRows: certRows,
       cTitle: cur.title, cHours: cur.hours, cPct: pctOf(al.c), cBar: Math.max(pctOf(al.c), 8) + '%', chTitle: (al.ch + 1) + '. ' + cur.ch[al.ch].t,
-      pdfDemo: () => upd({ msg: 'Na plataforma de verdade, este botão baixa o material do curso em PDF.' }),
+      pdfDemo: () => {
+        const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const body = cur.ch.map((ch, k) => '<section><h2>Capítulo ' + (k + 1) + '. ' + esc(ch.t) + '</h2>' + ch.p.map((x) => x.indexOf('§ ') === 0 ? '<h3>' + esc(x.slice(2)) + '</h3>' : (x.indexOf('• ') === 0 ? '<p class="li">' + esc(x) + '</p>' : '<p>' + esc(x) + '</p>')).join('') + '</section>').join('');
+        const css = '@page{margin:18mm}body{font-family:Georgia,serif;font-size:11.5pt;line-height:1.55;color:#111}h1{font-size:22pt;margin:0 0 6px}h2{font-size:15pt;margin:26px 0 8px;break-after:avoid}h3{font-size:12pt;margin:14px 0 4px;break-after:avoid}p{margin:0 0 8px}p.li{margin-left:14px}.sub{color:#444;border-bottom:1px solid #999;padding-bottom:10px}';
+        const old = document.getElementById('pdfFrame'); if (old) old.remove();
+        const f = document.createElement('iframe'); f.id = 'pdfFrame'; f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+        const d = f.contentWindow.document; d.open(); d.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>' + esc(cur.title) + ' - Cursa Aí</title><style>' + css + '</style></head><body><h1>' + esc(cur.title) + '</h1><p class="sub">Cursa Aí · material de estudo de curso livre · ' + cur.hours + ' horas. Este arquivo não é certificado.</p>' + body + '</body></html>'); d.close();
+        setTimeout(() => { if (window.cursaPrint) window.cursaPrint(f.contentWindow); else { f.contentWindow.focus(); f.contentWindow.print(); } }, 300);
+        upd({ msg: 'Na janela que abrir, escolha "Salvar como PDF" para baixar, ou sua impressora para imprimir.' });
+      },
       prevCh: () => { if (al.ch > 0) openStudy(al.c, al.ch - 1); }, prevOp: al.ch > 0 ? 1 : 0.4,
       nextCh: () => { if (al.ch < cur.ch.length - 1) openStudy(al.c, al.ch + 1); }, nextOp: al.ch < cur.ch.length - 1 ? 1 : 0.4,
       goExam: () => openExam(al.c), examOpS: pctOf(al.c) === 100 ? 1 : 0.45,
