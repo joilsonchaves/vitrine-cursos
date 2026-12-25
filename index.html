@@ -166,7 +166,8 @@ section[data-sem-depo]{display:none !important}
 <span style="align-self:flex-start;background:#12301F;color:#7CE8B0;border:1px solid #1E5A3C;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600">Cursos online com certificado digital</span>
 <h1 style="font-size:clamp(34px,4.6vw,58px);line-height:1.05;font-weight:800">Estude no seu ritmo. <span style="color:#12B76A">Certifique‑se hoje.</span></h1>
 <p style="margin:0;font-size:18px;line-height:1.6;color:#CFE3DA;max-width:560px">Mais de 240 cursos livres em texto, com leitura guiada e avaliação online, para atualizar o currículo, fechar horas complementares e crescer na carreira. Nos cursos grátis, você estuda sem pagar e só paga se quiser o certificado.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn pulse" href="#busca" onClick="{{navBusca}}" style="background:#12B76A;color:#06231A;font-weight:700;padding:16px 28px;border-radius:12px;font-size:17px">Buscar meu curso</a><a class="btn" href="#busca" onClick="{{goFree}}" style="background:transparent;color:#fff;border:1.5px solid #2A6B4A;font-weight:700;padding:15px 24px;border-radius:12px;font-size:17px">Ver cursos grátis</a>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" onClick="{{openLogin}}" style="background:#FFD23F;color:#06201A;border:0;font-weight:800;font-size:16px;padding:16px 28px;border-radius:999px">Cadastre-se grátis</button>
+<a class="btn pulse" href="#busca" onClick="{{navBusca}}" style="background:#12B76A;color:#06231A;font-weight:700;padding:16px 28px;border-radius:12px;font-size:17px">Buscar meu curso</a><a class="btn" href="#busca" onClick="{{goFree}}" style="background:transparent;color:#fff;border:1.5px solid #2A6B4A;font-weight:700;padding:15px 24px;border-radius:12px;font-size:17px">Ver cursos grátis</a>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:28px;padding-top:6px">
 <div><strong style="font-family:'Sora',sans-serif;font-size:28px;display:block">+240</strong><span style="font-size:14px;color:#9FB8AE">cursos livres</span></div>
@@ -711,7 +712,7 @@ section[data-sem-depo]{display:none !important}
 <div style="background:#E6F2FA;border-radius:12px;padding:12px 16px;font-size:14px;color:#0A3A55;line-height:1.5">Preencha só quando for pedir o certificado. Estes dados saem nele. Confira com atenção: nome completo, CPF, RG e data de nascimento. Para o certificado impresso, o endereço também é obrigatório. Usamos seus dados só para a finalidade educacional (LGPD).</div>
 <div style="background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 8px 24px rgba(10,31,26,.07);display:flex;flex-wrap:wrap;gap:14px">
 <div style="flex:1 1 100%;font-weight:800;font-size:17px;color:#0B7A55;border-bottom:2px solid #E3DFD2;padding-bottom:6px">Quem é você</div>
-<label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">E-mail (o mesmo do Google)<input type="email" autocomplete="email" placeholder="seu@email.com" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
+<label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">E-mail (o mesmo do Google)<input type="email" autocomplete="email" value="{{alEmail}}" onInput="{{onEmail}}" placeholder="seu@email.com" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
 <label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Nome completo<input type="text" autocomplete="name" value="{{alName}}" onInput="{{onName}}" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
 <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Telefone com DDD<input type="tel" autocomplete="tel" placeholder="(##) #####-####" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
 <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Nascimento<input type="text" autocomplete="bday" inputmode="numeric" placeholder="##/##/####" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
@@ -884,10 +885,10 @@ section[data-sem-depo]{display:none !important}
 <div style="flex:1 1 380px;padding:40px 36px;display:flex;flex-direction:column;gap:14px;justify-content:center;position:relative">
 <button onClick="{{closeAll}}" aria-label="Fechar" style="position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#E9E5D6;font-size:22px;font-weight:700">×</button>
 <h2 style="font-size:28px;font-weight:800;line-height:1.15;color:#6B6410;text-align:center">{{loginTitle}}</h2>
-<p style="margin:0;font-size:16px;line-height:1.55;color:#2A3A35;text-align:center">Entre com o seu Gmail. Você não precisa criar nem decorar outra senha.</p>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#2A3A35;text-align:center">Entre com o seu Gmail. Você não precisa criar nem decorar outra senha. Se for a primeira vez, o cadastro é feito no mesmo botão.</p>
 <button class="btn" onClick="{{doLogin}}" style="display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1F1F1F;border:1.5px solid #747775;font-weight:700;font-size:17px;padding:15px;border-radius:999px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 010-9.18l-7.98-6.19a24 24 0 000 21.56l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuar com o Google</button>
 <button onClick="{{closeAll}}" style="background:transparent;border:0;font-size:15px;text-decoration:underline;color:#2A3A35">Voltar</button>
-<span style="font-size:12px;color:#52665E;text-align:center;line-height:1.5">Demonstração: o botão abre uma área de exemplo. A ligação com a sua conta Google ainda não foi ativada e nenhum dado é salvo.</span>
+<span style="font-size:12px;color:#52665E;text-align:center;line-height:1.5">{{loginNote}}</span>
 </div>
 </div>
 </div>
@@ -895,6 +896,8 @@ section[data-sem-depo]{display:none !important}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6500}}'>
+const GOOGLE_CLIENT_ID = '';
+const loadGoogle = () => { if (!GOOGLE_CLIENT_ID || document.getElementById('gsi')) return; const el = document.createElement('script'); el.id = 'gsi'; el.src = 'https://accounts.google.com/gsi/client'; el.async = true; document.head.appendChild(el); };
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -1127,7 +1130,7 @@ class Component extends DCLogic {
     const avv = { skin: av.skin, hair: av.hair, shirt: av.shirt, short: av.style === 'short' ? 'inline' : 'none', long: av.style === 'long' ? 'inline' : 'none', curly: av.style === 'curly' ? 'inline' : 'none', none: av.style === 'none' ? 'inline' : 'none', glasses: av.acc === 'glasses' ? 'inline' : 'none', cap: av.acc === 'cap' ? 'inline' : 'none', phones: av.acc === 'phones' ? 'inline' : 'none' };
     const alNameV = (s.stuName || '').trim() || 'Aluno de exemplo';
     const aluno = {
-      showAluno: s.page === 'aluno', avPhoto: s.photo || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', avSvg: s.photo ? 'none' : 'block', avImg: s.photo ? 'inline-block' : 'none', photoNote: s.photoErr || 'Demonstração: a foto aparece só neste aparelho e não é enviada nem guardada. Ao recarregar a página, ela some.', clearPhoto: () => this.setState({ photo: null, photoErr: null }), onPhoto: (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024) { this.setState({ photoErr: 'Escolha uma foto JPG, PNG ou WebP de até 5 MB.' }); return; } const r = new FileReader(); r.onload = () => this.setState({ photo: r.result, photoErr: null }); r.readAsDataURL(f); }, av: avv, avRows: avRows, gLevel: gL + 1, gTitle: gSteps[gL][1], gXp: gXp, gPct: gPct, gBar: Math.max(gPct, 3) + '%', gNext: gN ? 'Faltam ' + (gN[0] - gXp) + ' XP para ' + gN[1] : 'Você chegou ao nível máximo', gMission: (pctOf(gI) >= 100 ? 'Faça a avaliação de: ' : 'Estude: ') + CR[gI].title, gGo: () => openStudy(gI, 0), gBadges: gBadges, gDone: gBadges.filter((g) => g.won).length + ' de ' + gBadges.length, alName: alNameV, alInitial: alNameV.charAt(0).toUpperCase(),
+      showAluno: s.page === 'aluno', alEmail: s.stuEmail || '', onEmail: (e) => this.setState({ stuEmail: e.target.value }), loginNote: s.loginErr || (GOOGLE_CLIENT_ID ? 'Usamos só o seu nome e e-mail do Google. Nesta versão de teste, nada fica guardado.' : 'Demonstração: o botão abre uma área de exemplo. A ligação com a sua conta Google ainda não foi ativada e nenhum dado é salvo.'), avPhoto: s.photo || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', avSvg: s.photo ? 'none' : 'block', avImg: s.photo ? 'inline-block' : 'none', photoNote: s.photoErr || 'Demonstração: a foto aparece só neste aparelho e não é enviada nem guardada. Ao recarregar a página, ela some.', clearPhoto: () => this.setState({ photo: null, photoErr: null }), onPhoto: (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024) { this.setState({ photoErr: 'Escolha uma foto JPG, PNG ou WebP de até 5 MB.' }); return; } const r = new FileReader(); r.onload = () => this.setState({ photo: r.result, photoErr: null }); r.readAsDataURL(f); }, av: avv, avRows: avRows, gLevel: gL + 1, gTitle: gSteps[gL][1], gXp: gXp, gPct: gPct, gBar: Math.max(gPct, 3) + '%', gNext: gN ? 'Faltam ' + (gN[0] - gXp) + ' XP para ' + gN[1] : 'Você chegou ao nível máximo', gMission: (pctOf(gI) >= 100 ? 'Faça a avaliação de: ' : 'Estude: ') + CR[gI].title, gGo: () => openStudy(gI, 0), gBadges: gBadges, gDone: gBadges.filter((g) => g.won).length + ' de ' + gBadges.length, alName: alNameV, alInitial: alNameV.charAt(0).toUpperCase(),
       navBg1: (al.view === 'certs') ? '#fff' : '#E3F4EA', navFg1: '#0A1F1A', navBg2: (al.view === 'certs') ? '#E3F4EA' : '#fff', navFg2: '#0A1F1A',
       alGoHome: () => toAl({ view: 'home', msg: '' }), alGoCerts: () => toAl({ view: 'certs', msg: '' }),
       alLogout: () => { this.setState({ logged: false, page: 'home' }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60); },
@@ -1172,7 +1175,19 @@ class Component extends DCLogic {
       showSignup: s.signup, loginTitle: 'Bem-vindo à Área do Aluno', loginBtn: s.signup ? 'Criar conta' : 'Fazer login', signupToggle: s.signup ? 'Já tenho conta' : 'Criar nova conta',
       toggleSignup: () => this.setState({ signup: !this.state.signup }),
       onName: (e) => this.setState({ stuName: e.target.value }),
-      doLogin: () => { this.setState({ logged: true }); toAl({ view: 'home', msg: '' }); }
+      doLogin: () => {
+        const enter = (extra) => { this.setState(Object.assign({ logged: true, loginErr: null }, extra)); toAl({ view: 'home', msg: '' }); };
+        if (!GOOGLE_CLIENT_ID) { enter({}); return; }
+        const g = window.google && window.google.accounts && window.google.accounts.oauth2;
+        if (!g) { loadGoogle(); this.setState({ loginErr: 'O Google ainda está carregando. Clique de novo em alguns segundos.' }); return; }
+        const fail = () => this.setState({ loginErr: 'Não foi possível entrar com o Google. Tente de novo.' });
+        g.initTokenClient({ client_id: GOOGLE_CLIENT_ID, scope: 'openid email profile', error_callback: fail, callback: (t) => {
+          if (!t.access_token) { fail(); return; }
+          fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + t.access_token } })
+            .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+            .then((u) => enter({ stuName: u.name || '', stuEmail: u.email || '' })).catch(fail);
+        } }).requestAccessToken();
+      }
     };
     const catDefs = [['top','Mais procurados','M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z'],['todos','Todos os cursos','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['free','Cursos grátis','M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0'],['info','Informática','M4 5h16v11H4zM2 20h20'],['humano','Desenvolvimento humano','M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 100-6M21 20c0-2-1.5-3.5-4-4'],['adm','Administração','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],['artes','Artes','M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-5-4-11-8-11z']];
     const cats = catDefs.map((d) => {
@@ -1211,7 +1226,7 @@ class Component extends DCLogic {
       showPop: false, pcBg: s.popTab === 'cert' ? '#FDEEE8' : '#C8380C', pcFg: s.popTab === 'cert' ? '#C8380C' : '#fff', puBg: s.popTab === 'cursos' ? '#C8380C' : '#FDEEE8', puFg: s.popTab === 'cursos' ? '#fff' : '#C8380C',
       popText: s.popTab === 'cert' ? 'Leve vários certificados e pague menos. Acesse a página de promoção e veja o combo. Regra e valores: a definir.' : 'Pacote de cursos: escolha vários cursos de uma vez e ganhe desconto. Regra e valores: a definir.',
       promoGo: () => { if (s.popTab === 'cert') { this.setState({ page: 'cert', pop: false }); setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); } else { this.setState({ page: 'home', cat: 'todos', q: '', pop: false }); setTimeout(() => { const el = document.getElementById('catalogo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); }, 80); } },
-      openLogin: () => { if (this.state.logged) { toAl({ view: 'home', msg: '' }); } else { this.setState({ login: true, cartOpen: false, detail: null }); } },
+      openLogin: () => { loadGoogle(); if (this.state.logged) { toAl({ view: 'home', msg: '' }); } else { this.setState({ login: true, cartOpen: false, detail: null }); } },
       goFree: () => { this.setState({ page: 'home', cat: 'free', q: '' }); jump('catalogo'); },
       certKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.state.page !== 'cert' && e.currentTarget.click(); } },
       goCert: () => { this.setState({ page: 'cert', cartOpen: false, detail: null, login: false }); setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); },
