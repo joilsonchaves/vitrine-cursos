@@ -285,9 +285,9 @@ section[data-sem-depo]{display:none !important}
 <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0B7A55;margin-top:2px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>CURSO ON-LINE</span>
 </div>
 <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-size:22px;font-family:'Sora',sans-serif">{{k.price}}</strong><span style="font-size:12px;color:#52665E">{{k.priceNote}}</span></div>
-<div style="display:flex;gap:8px">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
 <button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button>
-<button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button>
+<button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button><button class="btn" onClick="{{k.toCart}}" style="display:{{k.cartDisp}};flex:1 1 100%;background:#fff;color:#0A1F1A;border:1.5px solid #0B7A55;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">{{k.cartLabel}}</button>
 </div>
 </div>
 </article>
@@ -308,7 +308,7 @@ section[data-sem-depo]{display:none !important}
 <div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#44605A;border-bottom:2px solid #12B76A;align-self:flex-start">{{k.tagLow}}</span><h3 style="font-size:18px;line-height:1.25">{{k.name}}</h3><span style="font-size:13px;color:#52665E">{{k.chip}}</span></div>
 <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-size:20px;font-family:'Sora',sans-serif">{{k.price}}</strong><span style="font-size:12px;color:#52665E">{{k.priceNote}}</span></div>
-<div style="display:flex;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button><button class="btn" onClick="{{k.toCart}}" style="display:{{k.cartDisp}};flex:1 1 100%;background:#fff;color:#0A1F1A;border:1.5px solid #0B7A55;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">{{k.cartLabel}}</button></div>
 </div>
 </article>
 </sc-for>
@@ -324,7 +324,7 @@ section[data-sem-depo]{display:none !important}
 <div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#44605A;border-bottom:2px solid #12B76A;align-self:flex-start">{{k.tagLow}}</span><h3 style="font-size:18px;line-height:1.25">{{k.name}}</h3><span style="font-size:13px;color:#52665E">{{k.chip}}</span></div>
 <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-size:20px;font-family:'Sora',sans-serif">{{k.price}}</strong><span style="font-size:12px;color:#52665E">{{k.priceNote}}</span></div>
-<div style="display:flex;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button><button class="btn" onClick="{{k.toCart}}" style="display:{{k.cartDisp}};flex:1 1 100%;background:#fff;color:#0A1F1A;border:1.5px solid #0B7A55;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">{{k.cartLabel}}</button></div>
 </div>
 </article>
 </sc-for>
@@ -340,7 +340,7 @@ section[data-sem-depo]{display:none !important}
 <div style="padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#44605A;border-bottom:2px solid #12B76A;align-self:flex-start">{{k.tagLow}}</span><h3 style="font-size:18px;line-height:1.25">{{k.name}}</h3><span style="font-size:13px;color:#52665E">{{k.chip}}</span></div>
 <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><strong style="font-size:20px;font-family:'Sora',sans-serif">{{k.price}}</strong><span style="font-size:12px;color:#52665E">{{k.priceNote}}</span></div>
-<div style="display:flex;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" onClick="{{k.open}}" style="flex:none;background:#fff;color:#0A1F1A;border:1.5px solid #0A1F1A;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">Detalhes</button><button class="btn" onClick="{{k.add}}" style="flex:1;background:{{k.btnBg}};color:{{k.btnFg}};border:0;font-weight:700;padding:11px 14px;border-radius:10px;font-size:14px">{{k.btnText}}</button><button class="btn" onClick="{{k.toCart}}" style="display:{{k.cartDisp}};flex:1 1 100%;background:#fff;color:#0A1F1A;border:1.5px solid #0B7A55;font-weight:700;padding:10px 14px;border-radius:10px;font-size:14px">{{k.cartLabel}}</button></div>
 </div>
 </article>
 </sc-for>
@@ -854,6 +854,7 @@ section[data-sem-depo]{display:none !important}
 <sc-if value="{{d.showHours}}" hint-placeholder-val="{{false}}"><div style="border-top:1px solid #E3DFD2;padding-top:12px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:14px;color:#0A1F1A">Escolha a carga horária</strong><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{d.hoursOpts}}" as="ho" hint-placeholder-count="3"><button onClick="{{ho.pick}}" style="background:{{ho.bg}};color:{{ho.fg}};border:1.5px solid #0B7A55;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;cursor:pointer">{{ho.label}}</button></sc-for></div><span style="font-size:12.5px;color:#52665E;line-height:1.45">{{d.hoursNote}}</span></div></sc-if>
 <div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#44605A;border-top:1px solid #E3DFD2;padding-top:12px"><span>Carga horária: <strong style="color:#0A1F1A">{{d.hours}}</strong></span><span>Formato: <strong style="color:#0A1F1A">100% online</strong></span><span>Nível: <strong style="color:#0A1F1A">{{d.level}}</strong></span></div>
 <button class="btn" onClick="{{d.add}}" style="background:{{d.btnBg}};color:{{d.btnFg}};border:0;font-weight:700;padding:14px;border-radius:12px;font-size:16px">{{d.btnText}}</button>
+<button class="btn" onClick="{{d.toCart}}" style="display:{{d.cartDisp}};background:#fff;color:#0A1F1A;border:1.5px solid #0B7A55;font-weight:700;padding:13px;border-radius:12px;font-size:15px">{{d.cartLabel}}</button>
 <sc-if value="{{d.paid}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{openCart}}" style="background:#0A1F1A;color:#fff;border:0;font-weight:700;padding:13px;border-radius:12px;font-size:15px">Ver meu carrinho</button></sc-if>
 <a class="btn" href="https://wa.me/5591980486200?text=Ol%C3%A1%21%20Vim%20pelo%20site%20Cursa%20A%C3%AD%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20um%20curso." target="_blank" rel="noopener" onClick="{{closeAll}}" style="text-align:center;border:1.5px solid #0A1F1A;font-weight:700;padding:12px;border-radius:12px;font-size:15px">Tirar dúvida no WhatsApp</a>
 </div>
@@ -867,10 +868,11 @@ section[data-sem-depo]{display:none !important}
 <aside onClick="{{stop}}" style="width:100%;max-width:440px;height:100%;background:#F7F5EF;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.4);animation:fadeUp .3s ease both">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid #E3DFD2"><strong style="font-family:'Sora',sans-serif;font-size:22px">Seu carrinho</strong><button onClick="{{closeAll}}" aria-label="Fechar carrinho" style="width:40px;height:40px;border-radius:50%;border:0;background:#E9E5D6;font-size:22px;font-weight:700">×</button></div>
 <div style="flex:1;overflow:auto;padding:16px 24px;display:flex;flex-direction:column;gap:12px">
-<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{false}}"><div style="text-align:center;color:#52665E;padding:40px 10px;line-height:1.6">Seu carrinho está vazio. Escolha um curso e clique em "Adicionar".</div></sc-if>
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{false}}"><div style="text-align:center;color:#52665E;padding:40px 10px;line-height:1.6">Seu carrinho está vazio. Escolha um curso e clique em "Adicionar ao carrinho".</div></sc-if>
 <sc-for list="{{cartItems}}" as="ci" hint-placeholder-count="2">
 <div style="background:#fff;border:1px solid #E3DFD2;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between">
 <div style="min-width:0"><strong style="font-size:15px;line-height:1.3;display:block">{{ci.name}}</strong><span style="font-size:14px;color:#0B7A55;font-weight:700">{{ci.price}}</span></div>
+<button class="btn" onClick="{{ci.start}}" style="display:{{ci.startDisp}};flex:none;margin-left:auto;background:#12B76A;color:#06231A;border:0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700">Começar</button>
 <button onClick="{{ci.remove}}" style="flex:none;background:transparent;border:1px solid #D9D4C3;border-radius:8px;padding:7px 10px;font-size:13px;color:#44605A">Remover</button>
 </div>
 </sc-for>
@@ -879,7 +881,7 @@ section[data-sem-depo]{display:none !important}
 <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="color:#44605A">Total</span><strong style="font-family:'Sora',sans-serif;font-size:26px">{{cartTotal}}</strong></div>
 <span style="font-size:13px;color:#52665E">{{cartNote}}</span>
 <a class="btn" href="https://wa.me/5591980486200?text=Ol%C3%A1%21%20Vim%20pelo%20site%20Cursa%20A%C3%AD%20e%20quero%20finalizar%20a%20matr%C3%ADcula%20nos%20cursos%20que%20escolhi." target="_blank" rel="noopener" onClick="{{closeAll}}" style="text-align:center;background:#12B76A;color:#06231A;font-weight:700;padding:15px;border-radius:12px;font-size:16px">Finalizar pelo WhatsApp (91) 98048-6200</a>
-<button class="btn" onClick="{{closeAll}}" style="background:transparent;border:1.5px solid #0A1F1A;font-weight:700;padding:12px;border-radius:12px;font-size:15px">Continuar vendo cursos</button>
+<button class="btn" onClick="{{closeAll}}" style="background:transparent;border:1.5px solid #0A1F1A;font-weight:700;padding:12px;border-radius:12px;font-size:15px">Continuar comprando</button>
 </div>
 </aside>
 </div>
@@ -1053,8 +1055,10 @@ class Component extends DCLogic {
         name: c.name, price: free ? 'Grátis' : c.price, tag: l.tag, bg: l.bg, fg: l.fg, initial: c.name.replace(/^(Especialização em |Básico |Introdução ao |Introdução à )/, '').charAt(0),
         art: 'radial-gradient(circle at 88% 12%,rgba(255,255,255,.22) 0 34px,transparent 35px),radial-gradient(circle at 0% 100%,rgba(255,255,255,.14) 0 60px,transparent 61px),' + l.bg,
         meta: c.meta || 'Curso livre · material em texto',
-        btnText: free ? 'Começar grátis' : inCart ? 'Ver carrinho e finalizar' : c.price === 'Consulte' ? 'Pedir valor' : 'Adicionar',
-        btnBg: inCart ? '#D6EFE2' : '#12B76A', btnFg: '#06231A',
+        btnText: free ? 'Começar grátis' : inCart ? 'Ver carrinho e finalizar' : c.price === 'Consulte' ? 'Pedir valor' : 'Adicionar ao carrinho',
+        cartDisp: free ? 'block' : 'none', cartLabel: inCart ? 'Ver carrinho' : 'Adicionar ao carrinho',
+        toCart: () => this.setState({ cart: inCart ? s.cart : s.cart.concat([c.name]), cartOpen: true, detail: null, login: false }),
+        btnBg: inCart && !free ? '#D6EFE2' : '#12B76A', btnFg: '#06231A',
         paid: !free,
         add: () => { if (free) { startFree(c.name); return; } this.setState({ cart: inCart ? s.cart : s.cart.concat([c.name]), cartOpen: true, detail: null, login: false }); }
       };
@@ -1289,12 +1293,12 @@ class Component extends DCLogic {
     const num = (p) => { if (/gr[aá]tis/i.test(String(p))) return 0; const v = parseFloat(String(p).replace(/[^\d,]/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
     const money = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const byName = {}; all.forEach((c) => { byName[c.name] = { price: freeNames.indexOf(c.name) >= 0 ? 'Grátis' : c.price }; });
-    const cartItems = s.cart.map((n) => ({ name: n, price: (byName[n] || {}).price || '', remove: () => this.setState({ cart: s.cart.filter((x) => x !== n) }) }));
+    const cartItems = s.cart.map((n) => ({ name: n, price: (byName[n] || {}).price || '', startDisp: (byName[n] || {}).price === 'Grátis' ? 'inline-block' : 'none', start: () => { this.setState({ cart: s.cart.filter((x) => x !== n) }); startFree(n); }, remove: () => this.setState({ cart: s.cart.filter((x) => x !== n) }) }));
     let total = 0, pend = 0;
     cartItems.forEach((i) => { const v = num(i.price); if (v === null) pend++; else total += v; });
     const dcourse = all.find((x) => x.name === s.detail);
     const dsel = dcourse ? build(dcourse) : null;
-    const dEmpty = { paid: false, hoursOpts: [], showHours: false, hoursNote: '', name: '', tag: '', cover: '', icon: '', price: '', desc: '', content: [], audience: '', certNote: '', hours: '', level: '', btnText: '', btnBg: '#12B76A', btnFg: '#06231A', add: () => {} };
+    const dEmpty = { paid: false, hoursOpts: [], showHours: false, hoursNote: '', name: '', tag: '', cover: '', icon: '', price: '', desc: '', content: [], audience: '', certNote: '', hours: '', level: '', btnText: '', btnBg: '#12B76A', btnFg: '#06231A', add: () => {}, toCart: () => {}, cartDisp: 'none', cartLabel: '' };
     return {
       showDetail: !!dsel && !s.cartOpen && !s.login, showLogin: s.login, d: dsel || dEmpty,
       showCart: s.cartOpen, cartItems: cartItems, cartEmpty: cartItems.length === 0,
