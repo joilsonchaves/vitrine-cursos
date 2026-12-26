@@ -574,6 +574,7 @@ section[data-sem-depo]{display:none !important}
 </aside>
 <main style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px">
 <div style="background:#FFF7DD;border:1px solid #F0DC9A;border-radius:12px;padding:10px 16px;font-size:14px;color:#5A4600">Área de demonstração: os cursos, as notas e o pagamento são exemplos. Nos cursos reais, cada parte do material tem várias páginas e a carga horária bate com o conteúdo. Alguns valores ainda estão a definir.</div>
+<sc-if value="{{tourOn}}" hint-placeholder-val="{{false}}"><div role="dialog" aria-label="Apresentação da área do aluno" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;width:min(440px,calc(100vw - 32px));box-sizing:border-box;background:#0A1F1A;color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.45)"><div style="font-size:13px;color:#7CE8B0;font-weight:700">{{tourPos}}</div><div style="font-size:20px;font-weight:800;margin:4px 0">{{tourTitle}}</div><div style="font-size:15px;line-height:1.55">{{tourText}}</div><div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px"><button class="btn" onClick="{{tourSkip}}" style="background:transparent;border:1.5px solid #7CE8B0;color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;font-size:15px">Pular</button><button class="btn" onClick="{{tourNext}}" style="background:#F5B83D;border:0;color:#2A1D00;font-weight:800;padding:10px 22px;border-radius:10px;font-size:15px">{{tourBtn}}</button></div></div></sc-if>
 <sc-if value="{{showMsg}}" hint-placeholder-val="{{false}}"><div style="background:#E3F4EA;border:1px solid #9AD9B8;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;color:#0A3A2A">{{alMsg}}</div></sc-if>
 
 <sc-if value="{{vHome}}" hint-placeholder-val="{{true}}">
@@ -711,14 +712,15 @@ section[data-sem-depo]{display:none !important}
 </sc-if>
 
 <sc-if value="{{vDados}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{cadGate}}" hint-placeholder-val="{{false}}"><div style="background:#FDF0D0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;color:#5A3F00">Antes de começar o curso, complete o seu cadastro.</div></sc-if>
 <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px">Dados pessoais</h2>
-<div style="background:#E6F2FA;border-radius:12px;padding:12px 16px;font-size:14px;color:#0A3A55;line-height:1.5">Preencha só quando for pedir o certificado. Estes dados saem nele. Confira com atenção: nome completo, CPF, RG e data de nascimento. Para o certificado impresso, o endereço também é obrigatório. Usamos seus dados só para a finalidade educacional (LGPD).</div>
+<div style="background:#E6F2FA;border-radius:12px;padding:12px 16px;font-size:14px;color:#0A3A55;line-height:1.5">Os campos com * são obrigatórios e ficam salvos só neste aparelho. CPF, RG e endereço são para o certificado: deixe para quando for pedir.</div>
 <div style="background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 8px 24px rgba(10,31,26,.07);display:flex;flex-wrap:wrap;gap:14px">
 <div style="flex:1 1 100%;font-weight:800;font-size:17px;color:#0B7A55;border-bottom:2px solid #E3DFD2;padding-bottom:6px">Quem é você</div>
-<label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">E-mail (o mesmo do Google)<input type="email" autocomplete="email" value="{{alEmail}}" onInput="{{onEmail}}" placeholder="seu@email.com" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
-<label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Nome completo<input type="text" autocomplete="name" value="{{alName}}" onInput="{{onName}}" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
-<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Telefone com DDD<input type="tel" autocomplete="tel" placeholder="(##) #####-####" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
-<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Nascimento<input type="text" autocomplete="bday" inputmode="numeric" placeholder="##/##/####" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
+<label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">E-mail (o mesmo do Google) *<input type="email" autocomplete="email" value="{{alEmail}}" onInput="{{onEmail}}" placeholder="seu@email.com" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
+<label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Nome completo *<input type="text" autocomplete="name" value="{{alName}}" onInput="{{onName}}" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
+<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Telefone com DDD *<input type="tel" autocomplete="tel" value="{{stuTel}}" onInput="{{onTel}}" placeholder="(##) #####-####" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
+<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Nascimento *<input type="text" autocomplete="bday" inputmode="numeric" value="{{stuNasc}}" onInput="{{onNasc}}" placeholder="##/##/####" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
 <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">CPF<input type="text" inputmode="numeric" placeholder="###.###.###-##" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
 <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">RG e órgão expedidor<input type="text" placeholder="N° do RG" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
 <div style="flex:1 1 100%;font-weight:800;font-size:17px;color:#0B7A55;border-bottom:2px solid #E3DFD2;padding-bottom:6px">Endereço (só para o certificado impresso)</div>
@@ -727,7 +729,7 @@ section[data-sem-depo]{display:none !important}
 <label style="flex:1 1 120px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Número<input type="text" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
 <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Bairro<input type="text" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
 <label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">Cidade<input type="text" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
-<div style="flex:1 1 100%;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" onClick="{{saveDados}}" style="background:#0B7A55;color:#fff;border:0;font-weight:800;padding:13px 28px;border-radius:12px;font-size:16px">Salvar dados</button></div>
+<div style="flex:1 1 100%;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" onClick="{{saveDados}}" style="background:#0B7A55;color:#fff;border:0;font-weight:800;padding:13px 28px;border-radius:12px;font-size:16px">{{cadBtn}}</button><span role="alert" style="align-self:center;color:#B3261E;font-weight:700;font-size:15px">{{cadErr}}</span></div>
 </div>
 </sc-if>
 
@@ -905,7 +907,7 @@ const loadGoogle = () => { if (!GOOGLE_CLIENT_ID || document.getElementById('gsi
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { page: 'home', cat: 'free', q: '', bq: '', cart: [], detail: null, cartOpen: false, login: false, signup: false, logged: false, stuName: '', al: { view: 'home', c: 0, ch: 0, seen: [Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(36).fill(0),Array(24).fill(0),Array(24).fill(0),Array(24).fill(0),Array(24).fill(0),Array(24).fill(0),Array(36).fill(0),Array(24).fill(0),Array(36).fill(0),Array(24).fill(0),Array(24).fill(0),Array(36).fill(0),Array(36).fill(0),Array(24).fill(0),Array(24).fill(0),Array(24).fill(0),Array(36).fill(0),Array(36).fill(0),Array(24).fill(0),[0,0,0]], ans: Array(10).fill(-1), score: null, best: Array(60).fill(null), paid: Array(60).fill(false), ctype: 'digital', msg: '' }, sugOpen: false, pop: false, popTab: 'cert', lg: '', regQ: '', regRes: '', cvName: '', cvC: 0, hsel: {} };
+    this.state = { page: 'home', cat: 'free', q: '', bq: '', cart: [], detail: null, cartOpen: false, login: false, signup: false, logged: false, stuName: '', al: { view: 'home', c: 0, ch: 0, seen: [Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(12).fill(0),Array(36).fill(0),Array(24).fill(0),Array(24).fill(0),Array(24).fill(0),Array(24).fill(0),Array(24).fill(0),Array(36).fill(0),Array(24).fill(0),Array(36).fill(0),Array(24).fill(0),Array(24).fill(0),Array(36).fill(0),Array(36).fill(0),Array(24).fill(0),Array(24).fill(0),Array(24).fill(0),Array(36).fill(0),Array(36).fill(0),Array(24).fill(0),[0,0,0]], ans: Array(10).fill(-1), score: null, best: Array(60).fill(null), paid: Array(60).fill(false), ctype: 'digital', msg: '' }, sugOpen: false, pop: false, popTab: 'cert', lg: '', regQ: '', regRes: '', cvName: '', cvC: 0, hsel: {}, cadOk: false, cadErr: '', stuTel: '', stuNasc: '', tour: 0 };
     try { const vq = new URLSearchParams(window.location.search).get('validar'); if (vq) { this.state.lg = 'val'; this.state.regQ = vq; this.state.regRes = vq.toUpperCase() === 'CA-DEMO-0001' ? 'Registro válido (exemplo de demonstração): certificado de Educação Inclusiva: Fundamentos, 10 horas.' : 'Registro não encontrado. Confira o número e tente de novo.'; } } catch (e) {}
     if (typeof window !== 'undefined' && !window.__vidAuto) {
       window.__vidAuto = true;
@@ -1035,7 +1037,7 @@ class Component extends DCLogic {
     const topOf = (names) => names.map((n) => all.find((x) => x.name === n)).filter(Boolean).map((x, i) => Object.assign(build(x), { rank: 'Grátis' }));
     const norm = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const sugList = (s.sugOpen && q.length > 0) ? all.filter((c) => norm(c.name).indexOf(norm(q)) >= 0).slice(0, 6).map((c) => ({ name: c.name, tag: look[c.cat].tag, pick: () => { this.setState({ q: c.name, cat: 'todos', detail: c.name, sugOpen: false }); setTimeout(() => { const el = document.getElementById('catalogo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); }, 80); } })) : [];
-    const al = s.al;
+    const al = (s.logged && !s.cadOk) ? Object.assign({}, s.al, { view: 'dados' }) : s.al;
     const upd = (patch) => this.setState({ al: Object.assign({}, this.state.al, patch) });
     const toAl = (patch) => { this.setState({ page: 'aluno', login: false, cartOpen: false, detail: null, al: Object.assign({ msg: '' }, this.state.al, patch) }); setTimeout(() => { const el = document.getElementById('aluno-topo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); }, 80); };
     const markSeen = (c, k) => { const sn = this.state.al.seen.map((r) => r.slice()); sn[c][k] = 1; return sn; };
@@ -1108,7 +1110,9 @@ class Component extends DCLogic {
     const tabs = cur.ch.map((t, k) => ({ label: (k + 1) + '. ' + t.t, idx: k, sel: k === al.ch, pick: () => openStudy(al.c, k) }));
     const navDefs = [['home', 'Minhas matrículas'], ['dados', 'Dados pessoais'], ['certs', 'Meus certificados'], ['sol', 'Minhas solicitações'], ['cred', 'Meus créditos'], ['cart', 'Carteira estudantil'], ['ebooks', 'Meus e-books'], ['normas', 'Termos e normas']];
     const navGroup = (v) => v === 'home' ? ['home', 'study', 'quiz', 'result', 'decl'] : v === 'certs' ? ['certs', 'cert'] : [v];
-    const navItems = navDefs.map((d) => ({ label: d[1], bg: navGroup(d[0]).indexOf(al.view) >= 0 ? '#E3F4EA' : '#fff', pick: () => toAl({ view: d[0], msg: '' }) }));
+    const TOUR = [['home', 'Minhas matrículas', 'Aqui ficam os seus cursos. Toque em Estudar para ler o material e, no fim, fazer a avaliação.'], ['dados', 'Dados pessoais', 'Seu cadastro. Confira se o nome está certo, porque é ele que vai no certificado.'], ['certs', 'Meus certificados', 'Os certificados dos cursos em que você passar aparecem aqui. A emissão ainda está em preparação.'], ['sol', 'Minhas solicitações', 'Aqui você vai acompanhar seus pedidos e pagamentos. Por enquanto mostra exemplos.'], ['normas', 'Termos e normas', 'As regras de estudo, avaliação e certificado.']];
+    const tourAt = (s.cadOk && TOUR[s.tour - 1]) ? TOUR[s.tour - 1][0] : '';
+    const navItems = navDefs.map((d) => ({ label: d[1], bg: tourAt === d[0] ? '#F5B83D' : navGroup(d[0]).indexOf(al.view) >= 0 ? '#E3F4EA' : '#fff', pick: () => toAl({ view: d[0], msg: '' }) }));
     const solData = [
       { date: '16/01/2026', status: 'Aguardando pagamento', cor: '#B88A12', items: 'Certificado do ' + CR[0].title + ', R$ 39,90', total: 'R$ 39,90', act: () => upd({ msg: 'Demonstração: aqui abriria o pagamento por Pix.' }), actDisp: 'inline-block', actLabel: 'Pagar agora' },
       { date: '28/12/2025', status: 'Pagamento confirmado', cor: '#0B7A55', items: 'Certificado do ' + CR[CR.length - 1].title + ', incluso no curso', total: 'R$ 0,00', act: () => {}, actDisp: 'none', actLabel: '' },
@@ -1152,7 +1156,7 @@ class Component extends DCLogic {
       showAluno: s.page === 'aluno', alEmail: s.stuEmail || '', onEmail: (e) => this.setState({ stuEmail: e.target.value }), loginNote: s.loginErr || (GOOGLE_CLIENT_ID ? 'Usamos só o seu nome e e-mail do Google. Nesta versão de teste, nada fica guardado.' : 'Demonstração: o botão abre uma área de exemplo. A ligação com a sua conta Google ainda não foi ativada e nenhum dado é salvo.'), avPhoto: s.photo || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', avSvg: s.photo ? 'none' : 'block', avImg: s.photo ? 'inline-block' : 'none', photoNote: s.photoErr || 'Demonstração: a foto aparece só neste aparelho e não é enviada nem guardada. Ao recarregar a página, ela some.', clearPhoto: () => this.setState({ photo: null, photoErr: null }), onPhoto: (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024) { this.setState({ photoErr: 'Escolha uma foto JPG, PNG ou WebP de até 5 MB.' }); return; } const r = new FileReader(); r.onload = () => this.setState({ photo: r.result, photoErr: null }); r.readAsDataURL(f); }, av: avv, avRows: avRows, gLevel: gL + 1, gTitle: gSteps[gL][1], gXp: gXp, gPct: gPct, gBar: Math.max(gPct, 3) + '%', gNext: gN ? 'Faltam ' + (gN[0] - gXp) + ' XP para ' + gN[1] : 'Você chegou ao nível máximo', gMission: (pctOf(gI) >= 100 ? 'Faça a avaliação de: ' : 'Estude: ') + CR[gI].title, gGo: () => openStudy(gI, 0), gBadges: gBadges, gDone: gBadges.filter((g) => g.won).length + ' de ' + gBadges.length, alName: alNameV, alInitial: alNameV.charAt(0).toUpperCase(),
       navBg1: (al.view === 'certs') ? '#fff' : '#E3F4EA', navFg1: '#0A1F1A', navBg2: (al.view === 'certs') ? '#E3F4EA' : '#fff', navFg2: '#0A1F1A',
       alGoHome: () => toAl({ view: 'home', msg: '' }), alGoCerts: () => toAl({ view: 'certs', msg: '' }),
-      alLogout: () => { this.setState({ logged: false, page: 'home' }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60); },
+      alLogout: () => { this.setState({ logged: false, page: 'home', cadOk: false, cadErr: '', stuName: '', stuEmail: '', stuTel: '', stuNasc: '', tour: 0 }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60); },
       showMsg: !!al.msg, alMsg: al.msg,
       navItems: navItems, vDecl: al.view === 'decl', declName: alNameV.toUpperCase(), declTitle: cur.title, declHours: cur.hours, declSince: cur.since, declStatus: pctOf(al.c) >= 100 ? 'leitura concluída' : 'em andamento', declCode: 'DM-' + new Date().getFullYear() + '-' + String(1000 + al.c * 7),
       declDate: new Date().toLocaleDateString('pt-BR'), declBack: () => toAl({ view: 'home', msg: '' }), declPrint: () => window.print(), vDados: al.view === 'dados', vSol: al.view === 'sol', vCred: al.view === 'cred', vCart: al.view === 'cart', vEbooks: al.view === 'ebooks', vNormas: al.view === 'normas',
@@ -1160,7 +1164,23 @@ class Component extends DCLogic {
       studyNote: cur.kind === 'free' ? 'Todo o material de estudo deste curso é gratuito. Você também pode baixar ou imprimir o material em PDF.' : 'Material completo do curso. O certificado digital já está incluso.',
       onChSel: (e) => openStudy(al.c, parseInt(e.target.value, 10) || 0),
       firstCh: () => { if (al.ch > 0) openStudy(al.c, 0); },
-      saveDados: () => upd({ msg: 'Dados salvos (demonstração).' }),
+      saveDados: () => {
+        const nome = String(this.state.stuName || '').trim(), email = String(this.state.stuEmail || '').trim(), tel = String(this.state.stuTel || '').trim(), nasc = String(this.state.stuNasc || '').trim();
+        const d = nasc.match(/^(\d{2})\/?(\d{2})\/?(\d{4})$/); const dt = d ? new Date(+d[3], +d[2] - 1, +d[1]) : null;
+        const err = nome.split(/\s+/).length < 2 ? 'Escreva seu nome completo.' : !/^\S+@\S+\.\S+$/.test(email) ? 'Escreva um e-mail válido.' : tel.replace(/\D/g, '').length < 10 ? 'Escreva o telefone com DDD.' : (!dt || dt.getDate() !== +d[1] || +d[3] < 1900 || dt > new Date()) ? 'Escreva a data de nascimento assim: 25/12/1990.' : '';
+        if (err) { this.setState({ cadErr: err }); return; }
+        try { window.localStorage.setItem(this._cadKey || 'cursaai.cad.demo', JSON.stringify({ nome: nome, email: email, tel: tel, nasc: nasc })); } catch (e) {}
+        if (this.state.cadOk) { this.setState({ cadErr: '' }); upd({ msg: 'Cadastro salvo neste aparelho.' }); return; }
+        let viu = false; try { viu = !!window.localStorage.getItem('cursaai.tour'); } catch (e) {}
+        this.setState({ cadOk: true, cadErr: '', tour: viu ? 0 : 1 });
+        if (this._pend) { abrirCurso(this._pend); this._pend = null; }
+        setTimeout(() => { const el = document.getElementById('aluno-topo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' }); }, 80);
+      },
+      cadGate: s.logged && !s.cadOk, cadErr: s.cadErr, cadBtn: s.cadOk ? 'Salvar cadastro' : 'Salvar e continuar',
+      stuTel: s.stuTel, onTel: (e) => this.setState({ stuTel: e.target.value }), stuNasc: s.stuNasc, onNasc: (e) => this.setState({ stuNasc: e.target.value }),
+      tourOn: s.tour > 0 && s.cadOk, tourTitle: (TOUR[s.tour - 1] || [])[1] || '', tourText: (TOUR[s.tour - 1] || [])[2] || '', tourPos: s.tour + ' de ' + TOUR.length, tourBtn: s.tour >= TOUR.length ? 'Concluir' : 'Próximo',
+      tourNext: () => { if (s.tour >= TOUR.length) { try { window.localStorage.setItem('cursaai.tour', '1'); } catch (e) {} this.setState({ tour: 0 }); } else { this.setState({ tour: s.tour + 1 }); } },
+      tourSkip: () => { try { window.localStorage.setItem('cursaai.tour', '1'); } catch (e) {} this.setState({ tour: 0 }); },
       printCart: () => upd({ msg: 'Na plataforma de verdade, aqui abre a carteira para imprimir.' }),
       goCertPromo: () => { this.setState({ page: 'cert' }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60); },
       vHome: al.view === 'home', vStudy: al.view === 'study', vQuiz: al.view === 'quiz', vResult: al.view === 'result', vCert: al.view === 'cert', vCerts: al.view === 'certs',
@@ -1204,7 +1224,7 @@ class Component extends DCLogic {
       toggleSignup: () => this.setState({ signup: !this.state.signup }),
       onName: (e) => this.setState({ stuName: e.target.value }),
       doLogin: () => {
-        const enter = (extra) => { const pend = this.state.pend; this.setState(Object.assign({ logged: true, loginErr: null, pend: null }, extra)); if (pend) { abrirCurso(pend); } else { toAl({ view: 'home', msg: '' }); } };
+        const enter = (extra) => { const pend = this.state.pend; this._pend = pend; this._cadKey = 'cursaai.cad.' + String(extra.stuEmail || 'demo').toLowerCase(); let cad = null; try { cad = JSON.parse(window.localStorage.getItem(this._cadKey)); } catch (e) {} this.setState(Object.assign({ logged: true, loginErr: null, pend: null, cadOk: !!cad, cadErr: '' }, extra, cad ? { stuName: cad.nome, stuEmail: cad.email, stuTel: cad.tel, stuNasc: cad.nasc } : {})); if (pend) { abrirCurso(pend); } else { toAl({ view: 'home', msg: '' }); } };
         if (!GOOGLE_CLIENT_ID) { enter({}); return; }
         const g = window.google && window.google.accounts && window.google.accounts.oauth2;
         if (!g) { loadGoogle(); this.setState({ loginErr: 'O Google ainda está carregando. Clique de novo em alguns segundos.' }); return; }
