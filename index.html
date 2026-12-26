@@ -880,7 +880,7 @@ section[data-sem-depo]{display:none !important}
 <div style="padding:20px 24px;border-top:1px solid #E3DFD2;display:flex;flex-direction:column;gap:10px;background:#fff">
 <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="color:#44605A">Total</span><strong style="font-family:'Sora',sans-serif;font-size:26px">{{cartTotal}}</strong></div>
 <span style="font-size:13px;color:#52665E">{{cartNote}}</span>
-<a class="btn" href="https://wa.me/5591980486200?text=Ol%C3%A1%21%20Vim%20pelo%20site%20Cursa%20A%C3%AD%20e%20quero%20finalizar%20a%20matr%C3%ADcula%20nos%20cursos%20que%20escolhi." target="_blank" rel="noopener" onClick="{{closeAll}}" style="text-align:center;background:#12B76A;color:#06231A;font-weight:700;padding:15px;border-radius:12px;font-size:16px">Finalizar pelo WhatsApp (91) 98048-6200</a>
+<a class="btn" href="{{cartWa}}" target="_blank" rel="noopener" onClick="{{closeAll}}" style="text-align:center;background:#12B76A;color:#06231A;font-weight:700;padding:15px;border-radius:12px;font-size:16px">Finalizar pelo WhatsApp (91) 98048-6200</a>
 <button class="btn" onClick="{{closeAll}}" style="background:transparent;border:1.5px solid #0A1F1A;font-weight:700;padding:12px;border-radius:12px;font-size:15px">Continuar comprando</button>
 </div>
 </aside>
@@ -1340,7 +1340,7 @@ class Component extends DCLogic {
       showRegRes: !!s.regRes, regRes: s.regRes, regBg: /^Registro válido/.test(s.regRes) ? '#D6EFE2' : '#FDE8E6',
       closeAll: () => this.setState({ cartOpen: false, detail: null, login: false, pop: false }),
       stop: (e) => e.stopPropagation(),
-      cartCount: s.cart.length, query: s.q, onSearch: (e) => this.setState({ q: e.target.value, cat: 'todos', sugOpen: true }),
+      cartWa: 'https://wa.me/5591980486200?text=' + encodeURIComponent(cartItems.length ? 'Olá! Vim pelo site Cursa Aí e quero finalizar a matrícula nestes cursos:\n' + cartItems.map((i) => '- ' + i.name + ' (' + i.price + ')').join('\n') : 'Olá! Vim pelo site Cursa Aí e quero ajuda para escolher meu curso.'), cartCount: s.cart.length, query: s.q, onSearch: (e) => this.setState({ q: e.target.value, cat: 'todos', sugOpen: true }),
       playFull: () => { if (window.__vidFull) window.__vidFull(); },
       toggleSound: () => { if (window.__vidSound) window.__vidSound(); },
       showSug: sugList.length > 0, sugs: sugList,
