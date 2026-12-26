@@ -714,7 +714,7 @@ section[data-sem-depo]{display:none !important}
 <sc-if value="{{vDados}}" hint-placeholder-val="{{false}}">
 <sc-if value="{{cadGate}}" hint-placeholder-val="{{false}}"><div style="background:#FDF0D0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;color:#5A3F00">Antes de começar o curso, complete o seu cadastro.</div></sc-if>
 <h2 style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px">Dados pessoais</h2>
-<div style="background:#E6F2FA;border-radius:12px;padding:12px 16px;font-size:14px;color:#0A3A55;line-height:1.5">Os campos com * são obrigatórios e ficam salvos só neste aparelho. CPF, RG e endereço são para o certificado: deixe para quando for pedir.</div>
+<div style="background:#E6F2FA;border-radius:12px;padding:12px 16px;font-size:14px;color:#0A3A55;line-height:1.5">Os campos com * são obrigatórios. CPF, RG e endereço são para o certificado: deixe para quando for pedir.</div>
 <div style="background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 8px 24px rgba(10,31,26,.07);display:flex;flex-wrap:wrap;gap:14px">
 <div style="flex:1 1 100%;font-weight:800;font-size:17px;color:#0B7A55;border-bottom:2px solid #E3DFD2;padding-bottom:6px">Quem é você</div>
 <label style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700">E-mail (o mesmo do Google) *<input type="email" autocomplete="email" value="{{alEmail}}" onInput="{{onEmail}}" placeholder="seu@email.com" style="padding:12px;border:1.5px solid #D7DFD3;border-radius:10px;font-size:16px;font-family:inherit"></label>
@@ -903,6 +903,16 @@ section[data-sem-depo]{display:none !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6500}}'>
 const GOOGLE_CLIENT_ID = '64973420732-cb8jt3sr40lc5l5j7878a5c38mqmt3v8.apps.googleusercontent.com';
+const CADASTRO_URL = 'https://script.google.com/macros/s/AKfycbzfpkSB-D8JY-kZjJlyR8UX8AWOHHpvGxlQOtZWXs_h30b2waGuwccQjg-BztfaTfXl/exec';
+const planilha = (dados) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 15000); return fetch(CADASTRO_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados), signal: c.signal }).then((r) => r.json()).then((r) => { clearTimeout(t); if (!r.ok) throw new Error(r.erro); return r; }); };
+// A planilha manda; só o que ficou sem enviar neste aparelho vai por cima dela.
+const sincronizar = async (token, email) => {
+  const key = 'cursaai.cad.' + String(email || '').toLowerCase(); let local = null; try { local = JSON.parse(window.localStorage.getItem(key)); } catch (e) {}
+  try {
+    if (!(local && local.pendente)) { const r = await planilha({ acao: 'ler', token: token }); if (r.cadastro) { window.localStorage.setItem(key, JSON.stringify(r.cadastro)); return; } }
+    if (local) { await planilha(Object.assign({ acao: 'gravar', token: token }, local)); delete local.pendente; window.localStorage.setItem(key, JSON.stringify(local)); }
+  } catch (e) {}
+};
 const loadGoogle = () => { if (!GOOGLE_CLIENT_ID || document.getElementById('gsi')) return; const el = document.createElement('script'); el.id = 'gsi'; el.src = 'https://accounts.google.com/gsi/client'; el.async = true; document.head.appendChild(el); };
 class Component extends DCLogic {
   constructor(props) {
@@ -1153,10 +1163,10 @@ class Component extends DCLogic {
     const avv = { skin: av.skin, hair: av.hair, shirt: av.shirt, short: av.style === 'short' ? 'inline' : 'none', long: av.style === 'long' ? 'inline' : 'none', curly: av.style === 'curly' ? 'inline' : 'none', none: av.style === 'none' ? 'inline' : 'none', glasses: av.acc === 'glasses' ? 'inline' : 'none', cap: av.acc === 'cap' ? 'inline' : 'none', phones: av.acc === 'phones' ? 'inline' : 'none' };
     const alNameV = (s.stuName || '').trim() || 'Aluno de exemplo';
     const aluno = {
-      showAluno: s.page === 'aluno', alEmail: s.stuEmail || '', onEmail: (e) => this.setState({ stuEmail: e.target.value }), loginNote: s.loginErr || (GOOGLE_CLIENT_ID ? 'Usamos só o seu nome e e-mail do Google. Nesta versão de teste, nada fica guardado.' : 'Demonstração: o botão abre uma área de exemplo. A ligação com a sua conta Google ainda não foi ativada e nenhum dado é salvo.'), avPhoto: s.photo || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', avSvg: s.photo ? 'none' : 'block', avImg: s.photo ? 'inline-block' : 'none', photoNote: s.photoErr || 'Demonstração: a foto aparece só neste aparelho e não é enviada nem guardada. Ao recarregar a página, ela some.', clearPhoto: () => this.setState({ photo: null, photoErr: null }), onPhoto: (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024) { this.setState({ photoErr: 'Escolha uma foto JPG, PNG ou WebP de até 5 MB.' }); return; } const r = new FileReader(); r.onload = () => this.setState({ photo: r.result, photoErr: null }); r.readAsDataURL(f); }, av: avv, avRows: avRows, gLevel: gL + 1, gTitle: gSteps[gL][1], gXp: gXp, gPct: gPct, gBar: Math.max(gPct, 3) + '%', gNext: gN ? 'Faltam ' + (gN[0] - gXp) + ' XP para ' + gN[1] : 'Você chegou ao nível máximo', gMission: (pctOf(gI) >= 100 ? 'Faça a avaliação de: ' : 'Estude: ') + CR[gI].title, gGo: () => openStudy(gI, 0), gBadges: gBadges, gDone: gBadges.filter((g) => g.won).length + ' de ' + gBadges.length, alName: alNameV, alInitial: alNameV.charAt(0).toUpperCase(),
+      showAluno: s.page === 'aluno', alEmail: s.stuEmail || '', onEmail: (e) => this.setState({ stuEmail: e.target.value }), loginNote: s.loginErr || (GOOGLE_CLIENT_ID ? 'Usamos só o seu nome e e-mail do Google. Seu cadastro é guardado para você não precisar preencher de novo.' : 'Demonstração: o botão abre uma área de exemplo. A ligação com a sua conta Google ainda não foi ativada e nenhum dado é salvo.'), avPhoto: s.photo || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', avSvg: s.photo ? 'none' : 'block', avImg: s.photo ? 'inline-block' : 'none', photoNote: s.photoErr || 'Demonstração: a foto aparece só neste aparelho e não é enviada nem guardada. Ao recarregar a página, ela some.', clearPhoto: () => this.setState({ photo: null, photoErr: null }), onPhoto: (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 5 * 1024 * 1024) { this.setState({ photoErr: 'Escolha uma foto JPG, PNG ou WebP de até 5 MB.' }); return; } const r = new FileReader(); r.onload = () => this.setState({ photo: r.result, photoErr: null }); r.readAsDataURL(f); }, av: avv, avRows: avRows, gLevel: gL + 1, gTitle: gSteps[gL][1], gXp: gXp, gPct: gPct, gBar: Math.max(gPct, 3) + '%', gNext: gN ? 'Faltam ' + (gN[0] - gXp) + ' XP para ' + gN[1] : 'Você chegou ao nível máximo', gMission: (pctOf(gI) >= 100 ? 'Faça a avaliação de: ' : 'Estude: ') + CR[gI].title, gGo: () => openStudy(gI, 0), gBadges: gBadges, gDone: gBadges.filter((g) => g.won).length + ' de ' + gBadges.length, alName: alNameV, alInitial: alNameV.charAt(0).toUpperCase(),
       navBg1: (al.view === 'certs') ? '#fff' : '#E3F4EA', navFg1: '#0A1F1A', navBg2: (al.view === 'certs') ? '#E3F4EA' : '#fff', navFg2: '#0A1F1A',
       alGoHome: () => toAl({ view: 'home', msg: '' }), alGoCerts: () => toAl({ view: 'certs', msg: '' }),
-      alLogout: () => { this.setState({ logged: false, page: 'home', cadOk: false, cadErr: '', stuName: '', stuEmail: '', stuTel: '', stuNasc: '', tour: 0 }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60); },
+      alLogout: () => { this._token = null; this.setState({ logged: false, page: 'home', cadOk: false, cadErr: '', stuName: '', stuEmail: '', stuTel: '', stuNasc: '', tour: 0 }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60); },
       showMsg: !!al.msg, alMsg: al.msg,
       navItems: navItems, vDecl: al.view === 'decl', declName: alNameV.toUpperCase(), declTitle: cur.title, declHours: cur.hours, declSince: cur.since, declStatus: pctOf(al.c) >= 100 ? 'leitura concluída' : 'em andamento', declCode: 'DM-' + new Date().getFullYear() + '-' + String(1000 + al.c * 7),
       declDate: new Date().toLocaleDateString('pt-BR'), declBack: () => toAl({ view: 'home', msg: '' }), declPrint: () => window.print(), vDados: al.view === 'dados', vSol: al.view === 'sol', vCred: al.view === 'cred', vCart: al.view === 'cart', vEbooks: al.view === 'ebooks', vNormas: al.view === 'normas',
@@ -1169,8 +1179,11 @@ class Component extends DCLogic {
         const d = nasc.match(/^(\d{2})\/?(\d{2})\/?(\d{4})$/); const dt = d ? new Date(+d[3], +d[2] - 1, +d[1]) : null;
         const err = nome.split(/\s+/).length < 2 ? 'Escreva seu nome completo.' : !/^\S+@\S+\.\S+$/.test(email) ? 'Escreva um e-mail válido.' : tel.replace(/\D/g, '').length < 10 ? 'Escreva o telefone com DDD.' : (!dt || dt.getDate() !== +d[1] || +d[3] < 1900 || dt > new Date()) ? 'Escreva a data de nascimento assim: 25/12/1990.' : '';
         if (err) { this.setState({ cadErr: err }); return; }
-        try { window.localStorage.setItem(this._cadKey || 'cursaai.cad.demo', JSON.stringify({ nome: nome, email: email, tel: tel, nasc: nasc })); } catch (e) {}
-        if (this.state.cadOk) { this.setState({ cadErr: '' }); upd({ msg: 'Cadastro salvo neste aparelho.' }); return; }
+        const chaveCad = this._cadKey || 'cursaai.cad.demo'; const cad = { nome: nome, email: email, tel: tel, nasc: nasc };
+        const guardar = (extra) => { try { window.localStorage.setItem(chaveCad, JSON.stringify(Object.assign({}, cad, extra))); } catch (e) {} };
+        guardar(this._token ? { pendente: true } : {});
+        if (this._token) { planilha(Object.assign({ acao: 'gravar', token: this._token }, cad)).then(() => guardar({})).catch(() => upd({ msg: 'O cadastro ficou salvo neste aparelho. Vamos tentar enviar de novo na próxima entrada.' })); }
+        if (this.state.cadOk) { this.setState({ cadErr: '' }); upd({ msg: 'Cadastro salvo.' }); return; }
         let viu = false; try { viu = !!window.localStorage.getItem('cursaai.tour'); } catch (e) {}
         this.setState({ cadOk: true, cadErr: '', tour: viu ? 0 : 1 });
         if (this._pend) { abrirCurso(this._pend); this._pend = null; }
@@ -1233,7 +1246,7 @@ class Component extends DCLogic {
           if (!t.access_token) { fail(); return; }
           fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + t.access_token } })
             .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-            .then((u) => enter({ stuName: u.name || '', stuEmail: u.email || '' })).catch(fail);
+            .then((u) => { this._token = t.access_token; this.setState({ loginErr: 'Entrando...' }); return sincronizar(t.access_token, u.email).then(() => enter({ stuName: u.name || '', stuEmail: u.email || '' })); }).catch(fail);
         } }).requestAccessToken();
       }
     };
